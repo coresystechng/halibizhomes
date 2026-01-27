@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Halibiz Homes - Discover premium real estate listings and expert property services. Your dream home awaits." />
+        <meta name="author" content="CORE-TECH" />
+        <title>Coming Soon - Halibiz Homes</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="shortcut icon" href="assets/img/halibz_logo.PNG" type="image/x-icon">
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet">
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Background Video-->
+        <video class="bg-video" playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop"><source src="assets/mp4/bg.mp4" type="video/mp4" /></video>
+        <!-- Masthead-->
+        <div class="masthead">
+            <div class="masthead-content text-white">
+                <div class="container-fluid px-4 px-lg-0">
+                    <h1 class="lh-1 mb-4">Halibiz Homes</h1>
+                    <p class="mb-5">We're working hard behind the scenes to complete the development of this site.</p>
+                    <div id="countdown" class="d-flex mb-5">
+                        <div class="text-center me-4"><div id="days" class="fw-bold h2 mb-0"></div><div class="text-uppercase small">Days</div></div>
+                        <div class="text-center me-4"><div id="hours" class="fw-bold h2 mb-0"></div><div class="text-uppercase small">Hours</div></div>
+                        <div class="text-center me-4"><div id="minutes" class="fw-bold h2 mb-0"></div><div class="text-uppercase small">Minutes</div></div>
+                        <div class="text-center"><div id="seconds" class="fw-bold h2 mb-0"></div><div class="text-uppercase small">Seconds</div></div>
+                    </div>
+                </div>
+                <div class="container-fluid px-4 px-lg-0">
+                  <hr>
+                    <div class="">Built by <a class="text-white" href="https://github.com/coresystechng" target="_blank">CORE-TECH</a><i class="fa fa-arrow-up-right-from-square ms-1"></i></div>
+                </div>
+
+            </div>
+        </div>
+        <!-- Social Icons-->
+        <div class="social-icons">
+            <div class="d-flex flex-row flex-lg-column justify-content-center align-items-center h-100 mt-3 mt-lg-0">
+                <a class="btn btn-dark m-3" href="#!"><i class="fab fa-twitter"></i></a>
+                <a class="btn btn-dark m-3" href="#!"><i class="fab fa-facebook-f"></i></a>
+                <a class="btn btn-dark m-3" href="#!"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Countdown JS-->
+        <script>
+          const countdownDate = new Date("March 1, 2026 00:00:00").getTime();
+          const update = () => {
+              const now = new Date().getTime();
+              const diff = countdownDate - now;
+              if (diff < 0) return document.getElementById("countdown").innerHTML = "WE ARE LIVE!";
+              document.getElementById("days").innerText = Math.floor(diff / 864e5);
+              document.getElementById("hours").innerText = Math.floor((diff % 864e5) / 36e5);
+              document.getElementById("minutes").innerText = Math.floor((diff % 36e5) / 6e4);
+              document.getElementById("seconds").innerText = Math.floor((diff % 6e4) / 1e3);
+          };
+          setInterval(update, 1000);
+          update();
+      </script>
+    </body>
+</html>
