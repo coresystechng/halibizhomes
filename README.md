@@ -1,2 +1,3 @@
-# halibizhomes
-providing sustainable, secure, and modern housing solutions to the next generation of homeowners and investors.
+# HALIBIZ Website
+
+Project documentation and information goes here.

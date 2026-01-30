@@ -1,0 +1,3 @@
+<?php
+// Manage blog posts
+?>
