@@ -1,1 +1,272 @@
-/* Main stylesheet */
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&display=swap');
+  
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --bg-primary: #2C5F2D;
+    --bg-secondary: #B85042;
+  }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+  }
+
+  /* Navigation Styling */
+  .navbar-brand {
+    font-weight: 400;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+    box-sizing: border-box;
+  }
+  .nav-link {
+    color: white !important;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-left: 1.5rem;
+  }
+
+  /* Typography */
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    max-width: 450px;
+    font-weight: 300;
+  }
+
+  /* Button Styling */
+  .btn-start {
+    background-color: white;
+    color: black;
+    border-radius: 4px;
+    font-weight: 500;
+    border: none;
+    transition: 0.3s ease;
+    margin-top: 2rem;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-start:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+  }
+
+  /* Bottom Stats Section */
+  .hero-footer {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 2rem;
+  }
+  .footer-desc {
+    font-size: 0.95rem;
+    max-width: 400px;
+    line-height: 1.5;
+  }
+  .stat-item h3 {
+    font-size: 2rem;
+    margin-bottom: 0;
+    font-weight: 500;
+  }
+  .stat-item p {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Navbar / Mobile Nav */
+  .main-navbar {
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+  }
+  .navbar-toggler {
+    border: 1px solid rgba(255,255,255,0.7);
+    padding: 0.25rem 0.5rem;
+  }
+  .navbar-toggler:focus {
+    box-shadow: none;
+  }
+  .navbar-toggler .bi {
+    font-size: 1.5rem;
+    color: #fff;
+  }
+
+  @media (max-width: 768px) {
+    .hero-footer .row > div {
+        margin-bottom: 2rem;
+    }
+  }
+
+  /* Content Sections Styling */
+  .content-section {
+    background: #000;
+    color: white;
+    padding: 4rem 0;
+  }
+  .content-section-alt {
+    background: #0a0a0a;
+    color: white;
+    padding: 4rem 0;
+  }
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    opacity: 0.95;
+  }
+  .section-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0.8;
+    margin-bottom: 3rem;
+    max-width: 700px;
+  }
+  .section-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    opacity: 0.9;
+    font-weight: 300;
+  }
+
+  /* Card Styling */
+  .value-card, .feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.3s ease;
+  }
+  .value-card:hover, .feature-card:hover, .project-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-4px);
+  }
+  .value-card h3, .feature-card h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    opacity: 0.95;
+  }
+  .value-card p, .feature-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    opacity: 0.8;
+    font-weight: 300;
+  }
+  .value-icon {
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    opacity: 0.7;
+  }
+
+  /* Vision/Mission Cards */
+  .vision-mission-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 2.5rem;
+    height: 100%;
+  }
+  .vision-mission-card h3 {
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    opacity: 0.95;
+  }
+  .vision-mission-card p {
+    font-size: 1rem;
+    line-height: 1.8;
+    opacity: 0.85;
+    font-weight: 300;
+  }
+
+  /* Feature List Styling */
+  .feature-list {
+    list-style: none;
+    padding: 0;
+  }
+  .feature-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
+  }
+  .feature-list li:last-child {
+    border-bottom: none;
+  }
+  .feature-list li::before {
+    content: "→";
+    margin-right: 1rem;
+    opacity: 0.6;
+  }
+
+  /* Contact Section */
+  .contact-info {
+    font-size: 1rem;
+    line-height: 2;
+    opacity: 0.9;
+  }
+  .contact-info strong {
+    opacity: 1;
+    font-weight: 500;
+  }
+  .contact-detail {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Responsive Styles */
+  @media (max-width: 992px) {
+    .content-section, .content-section-alt {
+        padding: 3rem 0;
+    }
+    .value-card, .feature-card, .vision-mission-card {
+        margin-bottom: 2rem;
+    }
+    .main-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1030;
+        background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.7));
+        backdrop-filter: blur(12px);
+    }
+    .hero-section {
+        padding-top: 5rem;
+    }
+  }
+  @media (max-width: 768px) {
+    .content-section, .content-section-alt {
+        padding: 2.5rem 0;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .section-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+  }
+
+  .project-card {
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+  }

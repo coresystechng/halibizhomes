@@ -3,9 +3,482 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HALIBIZ - Home</title>
+    <title>Home - Halibiz Flexible & Smart Homes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+    <link rel="shortcut icon" href="assets/images/logo/logo_cropped.ico" type="image/x-icon">
+    
+    <style>
+      /* Hero Background Wrapper */
+      .hero-section {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        /* Replace the URL below with your actual image path */
+        background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)),url('./assets/images/hero/hero_img_alt.jpg') no-repeat center center;
+        background-size: cover;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2rem 0;
+      }
+
+      /* Underline Effect on Nav Links on Hover */
+      .main-navbar .nav-link{
+        position: relative;
+        display: inline-block;
+        padding-bottom: 4px;
+        transition: color .2s ease;
+      }
+      .main-navbar .nav-link::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s ease;
+      }
+      .main-navbar .nav-link:hover::after,
+      .main-navbar .nav-link:focus::after{
+        transform: scaleX(1);
+      }
+    </style>
 </head>
 <body>
-    <!-- Home page -->
+
+<!-- Hero Section -->
+<header>
+  <section class="hero-section">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
+        <div class="container">
+          <a class="navbar-brand" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="100px"></a>
+          <!-- <a class="navbar-brand" href="#">Halibiz Smart Homes<sup>®</sup></a> -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav align-items-lg-center ms-lg-4">
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Projects</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Investments</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                        •
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="#">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7">
+                <h1 class="hero-title">Where Vision <br> Meets Structure</h1>
+                <p class="hero-subtitle">
+                    Providing sustainable, secure, and modern housing solutions. 
+                </p>
+                <a href="#" class="btn btn-light p-3 me-2">Get Started<i class="bi bi-arrow-right ms-2"></i></a>
+                <a href="#" class="btn btn-outline-light p-3">View Projects</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hero-footer">
+        <div class="row align-items-end">
+            <div class="col-md-5">
+                <p class="footer-desc">We specialize in bridging the gap between traditional luxury and modern technology, focusing on creating living & office spaces that are both energy-efficient and highly automated.</p>
+            </div>
+            <div class="col-md-7">
+                <div class="row text-md-center">
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-office-chair"></i></h3>
+                        <p>Modern Office Spaces</p>
+                    </div>
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-electric-home-01"></i></h3>
+                        <p>Smart Apartments</p>
+                    </div>
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-store-location-02"></i></h3>
+                        <p>Commercial Suites</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+</header>
+
+<main>
+  <!-- Projects Section -->
+  <section class="content-section-alt">
+      <div class="container">
+          <h2 class="section-title mb-4">Our Projects</h2>
+          <p class="section-subtitle mb-5">
+              Explore our premium portfolio of residential, commercial, and mixed-use developments designed with cutting-edge smart technology and flexibility in mind.
+          </p>
+          <div class="row g-4">
+              <!-- Project 1: Halibiz XBOX -->
+              <div class="col-lg-4 col-md-6">
+                  <div class="project-card rounded-2">
+                      <div class="project-header">
+                        <img src="assets/images/projects/IMG_5641.jpg" alt="" class="img-fluid rounded-2">
+                      </div>
+                      <div class="project-body p-4">
+                          <h3 class="mb-2">Halibiz XBOX</h3>
+                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>2 Arusha Crescent, Wuse Zone 1</p>
+                          <p class="mb-3"><i class="bi bi-house me-1"></i> 4-Unit 6-Bedroom Terrace Duplex</p>
+                          <p class="mb-3"><span class="badge bg-success">COMPLETED</span></p>
+                          <p class="section-text mb-3">
+                              Premium residential project featuring privacy, vertical convenience, and contemporary aesthetics in an established neighborhood.
+                          </p>
+                          <a href="#" class="btn btn-sm btn-primary">View Details <i class="bi bi-arrow-right ms-2"></i></a>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Project 2: Halibiz XPLUG -->
+              <div class="col-lg-4 col-md-6">
+                  <div class="project-card">
+                      <div class="project-header">
+                        <img src="assets/images/projects/xplug 9.jpg" alt="" class="img-fluid rounded-2">
+                      </div>
+                      <div class="project-body p-4">
+                          <h3 class="mb-2">Halibiz XPLUG</h3>
+                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> 54 Nouakchott Street, Wuse Zone 1</p>
+                          <p class="mb-3"><i class="bi bi-house me-1"></i> Smart Office Suites (5 suites per floor)</p>
+                          <p class="mb-3"><span class="badge bg-success">COMPLETED</span></p>
+                          <p class="section-text mb-3">
+                              Modern office space featuring smart infrastructure and modular layouts designed for high-efficiency professional use.
+                          </p>
+                          <a href="#" class="btn btn-sm btn-primary">View Details<i class="bi bi-arrow-right ms-2"></i></a>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Project 3: Halibiz Mall -->
+              <div class="col-lg-4 col-md-6">
+                  <div class="project-card">
+                      <div class="project-header">
+                        <img src="assets/images/projects/Halibiz mall 1.jpeg" alt="" class="img-fluid rounded-2">
+                      </div>
+                      <div class="project-body p-4">
+                          <h3 class="mb-2">Halibiz Mall</h3>
+                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> Wuse Zone 5, Abuja</p>
+                          <p class="mb-3"><i class="bi bi-house me-1"></i>Mixed-Use Development (Shops & Suites)</p>
+                          <p class="mb-3"><span class="badge bg-warning text-dark">CONSTRUCTION</span></p>
+                          <p class="section-text mb-3">
+                              Expansive multi-level complex featuring retail storefronts and high-end corporate suites creating a vibrant all-in-one business ecosystem.
+                          </p>
+                          <a href="#" class="btn btn-sm btn-primary disabled">Coming Soon</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="content-section">
+  <div class="container">
+      <div class="row align-items-center">
+          <div class="col-lg-6">
+              <h2 class="section-title">Who We Are</h2>
+              <p class="section-text">
+                  Halibiz Flexible and Smart Homes is a forward-thinking real estate development and
+                  management firm based in Nigeria, primarily operating in Abuja.
+                  We specialize in bridging the gap between traditional luxury and modern technology,
+                  focusing on creating living & office spaces that are both energy-efficient and highly
+                  automated.
+              </p>
+              <p class="section-text mt-4">
+                  At its heart, Halibiz is a prop-tech (property technology) developer. We don't just build shells
+                  of houses; We design integrated environments where the building's infrastructure is "smart"
+                  from the ground up. Our mission is to provide sustainable, secure, and modern housing
+                  solutions for the "next generation" of homeowners and investors. Halibiz Homes is known
+                  for offering structured and customizable payment options (mortgages or installments) to
+                  make homeownership more accessible, while creating adaptive living. Our designs often
+                  emphasize multifunctional spaces that can adapt to the changing needs of a family or
+                  business.
+              </p>
+          </div>
+          <div class="col-lg-1"></div>
+          <div class="col-lg-5">
+              <img src="assets/images/projects/IMG_5999.jpeg" alt="" class="img-fluid rounded-2">
+          </div>
+      </div>
+  </div>
+  </section>
+
+  <!-- Vision & Mission Section -->
+  <section class="content-section-alt">
+      <div class="container">
+          <div class="row">
+              <div class="col-lg-6 mb-4 mb-lg-0">
+                  <div class="vision-mission-card">
+                      <h3 class="d-flex align-content-center"><i class="hgi hgi-stroke hgi-eye me-2"></i><span>Vision</span></h3>
+                      <p>
+                          HALIBIZ aims to become a leading developer of future-ready real estate assets. Strategic
+                          objectives include delivering landmark projects, building brand trust beyond individual
+                          developments, dominating the modern workspace and mixed-use niche, creating multiple
+                          income streams, and maintaining financial discipline.
+                      </p>
+                  </div>
+              </div>
+              <div class="col-lg-6">
+                  <div class="vision-mission-card">
+                      <h3 class="d-flex align-content-center"><i class="hgi hgi-stroke hgi-rocket-01 me-2"></i><span>Mission</span></h3>
+                      <p>
+                          To deliver innovative, high-quality, and energy-efficient spaces by integrating advanced
+                          smart-home technology and flexible financial solutions, ensuring every client experience
+                          ultimate comfort and security.
+                      </p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Core Values Section -->
+  <section class="content-section">
+      <div class="container">
+          <h2 class="section-title text-center mb-2">Our Core Values</h2>
+          <p class="section-subtitle text-center mx-auto mb-5">
+              Everything we do is defined by our FILES (Flexibility, Integrity, Learn Innovation, Excellence, and Sustainability)
+          </p>
+          <div class="row g-4">
+              <div class="col-lg-5 col-md-6">
+                  <div class="value-card">
+                      <div class="value-icon"><i class="hgi hgi-stroke hgi-filter-horizontal"></i></div>
+                      <h3>Flexibility</h3>
+                      <p>It reflects our commitment to adaptable payment structures and versatile architectural designs.</p>
+                  </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                  <div class="value-card">
+                      <div class="value-icon"><i class="hgi hgi-stroke hgi-checkmark-badge-02"></i></div>
+                      <h3>Integrity</h3>
+                      <p>Our focus on construction updates suggests a value for transparency and building trust with investors.</p>
+                  </div>
+              </div>
+              <div class="col-lg-4 col-md-6">
+                  <div class="value-card">
+                      <div class="value-icon"><i class="hgi hgi-stroke hgi-bulb-charging"></i></div>
+                      <h3>Learn Innovation</h3>
+                      <p>We prioritize the "Smart" in our name. Every project emphasizes automation, from voice-controlled lighting to AI security.</p>
+                  </div>
+              </div>
+              <div class="col-lg-6 col-md-6">
+                  <div class="value-card">
+                      <div class="value-icon"><i class="hgi hgi-stroke hgi-award-04"></i></div>
+                      <h3>Excellence</h3>
+                      <p> Our aesthetic is high-end. We value a premium feel in everything, from foundation to interior finishes.</p>
+                  </div>
+              </div>
+              <div class="col-lg-6 col-md-6">
+                  <div class="value-card">
+                      <div class="value-icon"><i class="hgi hgi-stroke hgi-green-house"></i></div>
+                      <h3>Sustainability</h3>
+                      <p> By focusing on solar energy and eco-friendly designs, we value long-term environmental and financial efficiency for our homeowners.</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Strategic Focus Areas Section -->
+  <section class="content-section">
+    <div class="container">
+        <hr class="bg-white">
+          <h2 class="section-title mb-2">Strategic Focus Areas</h2>
+          <p class="section-subtitle mb-5">
+              Key focus areas include modern office complexes, smart apartments, commercial and
+              retail assets, and mixed-use developments. Each project must be location-driven,
+              financially viable, scalable, and aligned with long-term value creation.
+          </p>
+          <div class="row g-4">
+              <div class="col-lg-3 col-md-6">
+                  <div class="feature-card">
+                      <h3 class="d-flex align-items-center"><i class="hgi hgi-stroke hgi-office-chair me-2"></i><span>Office Complexes</span></h3>
+                      <p>Grade-A office spaces designed for modern businesses with flexible layouts and smart technology.</p>
+                  </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                  <div class="feature-card">
+                      <h3  class="d-flex align-items-center"><i class="hgi hgi-stroke hgi-electric-home-01 me-2"></i><span>Smart Apartments</span></h3>
+                      <p>Future-ready residential units with integrated automation systems and energy-efficient designs.</p>
+                  </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                  <div class="feature-card">
+                      <h3  class="d-flex align-items-center"><i class="hgi hgi-stroke hgi-store-location-02 me-2"></i><span>Commercial Suites</span></h3>
+                      <p>Prime commercial assets in strategic locations, designed for maximum foot traffic and business success.</p>
+                  </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                  <div class="feature-card">
+                      <h3  class="d-flex align-items-center"><i class="hgi hgi-stroke hgi-new-office me-2"></i><span>Mixed-Use Projects</span></h3>
+                      <p>Combining residential, commercial, and retail spaces for comprehensive living experiences.</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Our Team Section -->
+  <section class="content-section-alt">
+    <div class="container">
+      <h2 class="section-title mb-4">Our Team</h2>
+      <p class="section-subtitle mb-5">A small team of architects, engineers and product thinkers building smart, resilient homes.</p>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="card bg-transparent h-100 text-center border-1 border-light-subtle">
+            <div class="card-body">
+              <img src="assets/images/team/person1.jpg" alt="Aisha Bello — CEO" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover;">
+              <h5 class="card-title mb-1">Aisha Bello</h5>
+              <p class="text-muted small mb-2">Chief Executive Officer</p>
+              <p class="small mb-3">Visionary leader driving Halibiz's strategy, design direction and investor relations.</p>
+              <div class="d-flex justify-content-center gap-2">
+                <a href="#" class="btn btn-outline-secondary btn-sm" aria-label="Aisha LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="mailto:aisha@halibiz.com" class="btn btn-outline-secondary btn-sm" aria-label="Email Aisha"><i class="bi bi-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card h-100 text-center border-0">
+            <div class="card-body">
+              <img src="assets/images/team/person2.jpg" alt="Emeka Okafor — Head of Design" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover;">
+              <h5 class="card-title mb-1">Emeka Okafor</h5>
+              <p class="text-muted small mb-2">Head of Design</p>
+              <p class="small mb-3">Lead architect focused on flexible layouts and human-centered smart-home integrations.</p>
+              <div class="d-flex justify-content-center gap-2">
+                <a href="#" class="btn btn-outline-secondary btn-sm" aria-label="Emeka LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="mailto:emeka@halibiz.com" class="btn btn-outline-secondary btn-sm" aria-label="Email Emeka"><i class="bi bi-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card h-100 text-center border-0">
+            <div class="card-body">
+              <img src="assets/images/team/person3.jpg" alt="Chioma Nwosu — CTO" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover;">
+              <h5 class="card-title mb-1">Chioma Nwosu</h5>
+              <p class="text-muted small mb-2">Chief Technology Officer</p>
+              <p class="small mb-3">Responsible for smart-home systems, automation and on-site tech delivery.</p>
+              <div class="d-flex justify-content-center gap-2">
+                <a href="#" class="btn btn-outline-secondary btn-sm" aria-label="Chioma LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="mailto:chioma@halibiz.com" class="btn btn-outline-secondary btn-sm" aria-label="Email Chioma"><i class="bi bi-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card h-100 text-center border-0">
+            <div class="card-body">
+              <img src="assets/images/team/person4.jpg" alt="Daniel Peters — Head of Projects" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover;">
+              <h5 class="card-title mb-1">Daniel Peters</h5>
+              <p class="text-muted small mb-2">Head of Projects</p>
+              <p class="small mb-3">Oversees construction delivery, quality control and project timelines.</p>
+              <div class="d-flex justify-content-center gap-2">
+                <a href="#" class="btn btn-outline-secondary btn-sm" aria-label="Daniel LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="mailto:daniel@halibiz.com" class="btn btn-outline-secondary btn-sm" aria-label="Email Daniel"><i class="bi bi-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- Contact Section -->
+<footer class="text-white  ">
+  <section class="content-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="contact-info">
+                    <img src="assets/images/logo/halibz_logo.PNG" alt="" width="100px">
+                    <p>Providing sustainable, secure, and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center">
+                          <i class="hgi hgi-stroke hgi-location-01 me-2"></i>
+                          <span>No 54, Nouakchott Street, Wuse Zone 1, Abuja, Nigeria.</span>
+                      </div>
+                      <div class="contact-detail d-flex align-items-center">
+                        <i class="hgi hgi-stroke hgi-call-02 me-2"></i>
+                          +234 706 760 1555
+                      </div>
+                      <div class="contact-detail d-flex align-items-center">
+                          <i class="hgi hgi-stroke hgi-certificate-01 me-2"></i>
+                          1678597
+                      </div>
+                  </div>
+              </div>
+              <div class="col-lg-7">
+                  <!-- Map or contact form placeholder -->
+              <div class="contact-links">
+                <div class="row">
+                  <div class="col-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="#" class="text-white text-decoration-none">Company</a></li>
+                      <li class="mb-2"><a href="#" class="text-white text-decoration-none">Projects</a></li>
+                      <li class="mb-2"><a href="#" class="text-white text-decoration-none">Book an Appointment</a></li>
+                      <li class="mb-2"><a href="#" class="text-white text-decoration-none">Request a Demo</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="#" class="text-white text-decoration-none">Investment Opportunities</a></li>
+                      <li class="mb-2"><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+                      <li class="mb-2"><a href="#" class="text-white text-decoration-none">Terms of Use</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-4">
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="text-white text-decoration-none" aria-label="Instagram">Instagram</a></li>
+                      <li><a href="#" class="text-white text-decoration-none" aria-label="Facebook">Facebook</a></li>
+                      <li><a href="#" class="text-white text-decoration-none" aria-label="Facebook">Email Us</a></li>
+                    </ul>                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+  </section>
+
+  <div class="text-center container py-4">
+      <hr>
+        <p class="mb-0">&copy; 2026 Halibiz Flexible Homes. All rights reserved. Built by <a class="text-white" href="https://coresystech.ng">CORE-TECH <i class="bi bi-link-45deg"></i></a></p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
