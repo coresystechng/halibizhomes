@@ -3,9 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - HALIBIZ</title>
+    <title>Projects - Halibiz Flexible & Smart Homes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+    <link rel="shortcut icon" href="assets/images/logo/logo_cropped.ico" type="image/x-icon">
+    
+    <style>
+      /* Hero Background Wrapper */
+      .hero-section {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)),url('./assets/images/hero/hero_img_alt.jpg') no-repeat center center;
+        background-size: cover;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2rem 0;
+      }
+
+      /* Underline Effect on Nav Links on Hover */
+      .main-navbar .nav-link{
+        position: relative;
+        display: inline-block;
+        padding-bottom: 4px;
+        transition: color .2s ease;
+      }
+      .main-navbar .nav-link::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s ease;
+      }
+      .main-navbar .nav-link:hover::after,
+      .main-navbar .nav-link:focus::after{
+        transform: scaleX(1);
+      }
+    </style>
 </head>
 <body>
+
+<header>
+  <section class="hero-section">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
+        <div class="container">
+          <a class="navbar-brand d-none d-md-block" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
+          <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="75px"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="hgi hgi-stroke hgi-more-01"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav align-items-end align-items-lg-center ms-lg-4">
+                    <li class="nav-item">
+                      <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="investment.html">Investments</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                        •
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 mt-5 mt-md-0">
+                <h1 class="hero-title mt-4 mt-md-0">Our Projects</h1>
+                <p class="hero-subtitle">
+                    Premium residential, commercial, and mixed-use developments built for comfort, security, and the future.
+                </p>
+                <a href="contact.html" class="btn btn-light p-3 me-2">Get Started<i class="bi bi-arrow-right ms-2"></i></a>
+                <a href="what-we-build.html" class="btn btn-outline-light p-3">What We Build</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hero-footer">
+        <div class="row align-items-end">
+            <div class="col-md-5">
+                <p class="footer-desc">We specialize in bridging the gap between traditional luxury and modern technology, focusing on creating living & office spaces that are both energy-efficient and highly automated.</p>
+            </div>
+            <div class="col-md-7">
+                <div class="row text-md-center">
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-office-chair"></i></h3>
+                        <p>Modern Office Spaces</p>
+                    </div>
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-electric-home-01"></i></h3>
+                        <p>Smart Apartments</p>
+                    </div>
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-store-location-02"></i></h3>
+                        <p>Commercial Suites</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+</header>
+
+<main>
     <!-- Projects portfolio -->
+
+  <section class="content-section-alt">
+      <div class="container">
+          <h2 class="section-title mb-4">Our Projects</h2>
+          <p class="section-subtitle mb-5">
+              Explore our premium portfolio of residential, commercial, and mixed-use developments designed with cutting-edge smart technology and flexibility in mind.
+          </p>
+          <div class="row g-4">
+              <div class="col-lg-4 col-md-6">
+                  <div class="project-card rounded-2">
+                      <div class="project-header">
+                        <img src="assets/images/projects/IMG_5641.jpg" alt="" class="img-fluid rounded-2">
+                      </div>
+                      <div class="project-body p-4">
+                          <h3 class="mb-2">Halibiz XBOX</h3>
+                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>2 Arusha Crescent, Wuse Zone 1</p>
+                          <p class="mb-3"><i class="bi bi-house me-1"></i> 4-Unit 6-Bedroom Terrace Duplex</p>
+                          <p class="mb-3"><span class="badge bg-success">COMPLETED</span></p>
+                          <p class="section-text mb-3">
+                              Premium residential project featuring privacy, vertical convenience, and contemporary aesthetics in an established neighborhood.
+                          </p>
+                          <a href="projects/xbox.html" class="btn btn-sm btn-primary">View Details <i class="bi bi-arrow-right ms-2"></i></a>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="col-lg-4 col-md-6">
+                  <div class="project-card">
+                      <div class="project-header">
+                        <img src="assets/images/projects/xplug 9.jpg" alt="" class="img-fluid rounded-2">
+                      </div>
+                      <div class="project-body p-4">
+                          <h3 class="mb-2">Halibiz XPLUG</h3>
+                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> 54 Nouakchott Street, Wuse Zone 1</p>
+                          <p class="mb-3"><i class="bi bi-house me-1"></i> Smart Office Suites (5 suites per floor)</p>
+                          <p class="mb-3"><span class="badge bg-success">COMPLETED</span></p>
+                          <p class="section-text mb-3">
+                              Modern office space featuring smart infrastructure and modular layouts designed for high-efficiency professional use.
+                          </p>
+                          <a href="projects/xplug.html" class="btn btn-sm btn-primary">View Details<i class="bi bi-arrow-right ms-2"></i></a>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="col-lg-4 col-md-6">
+                  <div class="project-card">
+                      <div class="project-header">
+                        <img src="assets/images/projects/Halibiz mall 1.jpeg" alt="" class="img-fluid rounded-2">
+                      </div>
+                      <div class="project-body p-4">
+                          <h3 class="mb-2">Halibiz Mall</h3>
+                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> Wuse Zone 5, Abuja</p>
+                          <p class="mb-3"><i class="bi bi-house me-1"></i>Mixed-Use Development (Shops & Suites)</p>
+                          <p class="mb-3"><span class="badge bg-warning text-dark">CONSTRUCTION</span></p>
+                          <p class="section-text mb-3">
+                              Expansive multi-level complex featuring retail storefronts and high-end corporate suites creating a vibrant all-in-one business ecosystem.
+                          </p>
+                          <a href="projects/halibiz_mall.html" class="btn btn-sm btn-primary disabled">Coming Soon</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container text-center">
+      <h2 class="section-title mb-3">Want to Build With Us?</h2>
+      <p class="section-subtitle mx-auto mb-4">Share your requirements and we’ll recommend the best development approach for your budget and timeline.</p>
+      <a href="contact.html" class="btn btn-primary px-5 py-3">Contact Us <i class="bi bi-arrow-right ms-2"></i></a>
+    </div>
+  </section>
+</main>
+
+<footer class="text-white">
+  <section class="content-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="contact-info">
+                    <h4>Halibiz Flexible & Smart Homes</h4>
+                    <p>Providing sustainable, secure, and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center">
+                        <a href="" class="btn btn-outline-light p-3 d-flex align-items-center">
+                          <i class="hgi hgi-stroke hgi-location-01 me-2"></i>
+                          <span>Visit Us Today</span>
+                        </a>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-lg-7">
+                  <div class="contact-links">
+                    <h4 class="d-md-none mt-2">Quick Links</h4>
+                    <div class="row">
+                      <div class="col-md-4">
+                        <ul class="list-unstyled">
+                          <li class="mb-2"><a href="#" class="text-white text-decoration-none">Company</a></li>
+                          <li class="mb-2"><a href="#" class="text-white text-decoration-none">Projects</a></li>
+                          <li class="mb-2"><a href="#" class="text-white text-decoration-none">Book an Appointment</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-md-4">
+                        <ul class="list-unstyled">
+                          <li class="mb-2"><a href="#" class="text-white text-decoration-none">Investment Opportunities</a></li>
+                          <li class="mb-2"><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+                          <li class="mb-2"><a href="#" class="text-white text-decoration-none">Terms of Use</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-md-4">
+                        <ul class="list-unstyled">
+                          <li><a href="#" class="text-white text-decoration-none" aria-label="Instagram">Instagram</a></li>
+                          <li><a href="#" class="text-white text-decoration-none" aria-label="Facebook">Facebook</a></li>
+                        </ul>                   
+                      </div>
+                    </div>
+                  </div>
+            </div>
+          </div>
+      </div>
+  </section>
+
+  <div class="text-center container py-4">
+      <hr>
+        <p class="mb-0">&copy; 2026 Halibiz Flexible Homes. All rights reserved. <br class="d-md-none"> Built by <a class="text-white" href="https://coresystech.ng">CORE-TECH <i class="bi bi-link-45deg"></i></a></p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
