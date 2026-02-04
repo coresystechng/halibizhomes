@@ -146,7 +146,11 @@
     height: 100%;
     transition: all 0.3s ease;
   }
-  .value-card:hover, .feature-card:hover, .project-card:hover {
+
+  .feature-card {
+    padding: 0;
+  }
+  .value-card:hover, .feature-card:hover, .project-card:hover, .vision-mission-card:hover {
     background: rgba(255, 255, 255, 0.08);
     border-color: rgba(255, 255, 255, 0.2);
     transform: translateY(-4px);
@@ -183,6 +187,7 @@
     border-radius: 4px;
     padding: 2.5rem;
     height: 100%;
+    transition: all 0.3s ease;
   }
   .vision-mission-card h3 {
     font-size: 1.75rem;
