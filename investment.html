@@ -3,9 +3,497 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Investment Opportunities - HALIBIZ</title>
+    <title>Investment Opportunities - Halibiz Flexible & Smart Homes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+    <link rel="shortcut icon" href="assets/images/logo/logo_cropped.ico" type="image/x-icon">
+    
+    <style>
+      /* Hero Background Wrapper */
+      .hero-section {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)),url('./assets/images/hero/2151317280.jpg') no-repeat center center;
+        background-size: cover;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2rem 0;
+      }
+
+      /* Underline Effect on Nav Links on Hover */
+      .main-navbar .nav-link{
+        position: relative;
+        display: inline-block;
+        padding-bottom: 4px;
+        transition: color .2s ease;
+      }
+      .main-navbar .nav-link::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s ease;
+      }
+      .main-navbar .nav-link:hover::after,
+      .main-navbar .nav-link:focus::after{
+        transform: scaleX(1);
+      }
+
+      /* Investment Cards */
+      .investment-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 2rem;
+        height: 100%;
+        transition: all 0.3s ease;
+      }
+      .investment-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-4px);
+      }
+      .roi-badge {
+        background: linear-gradient(45deg, #2C5F2D, #4CAF50);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .investment-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(44, 95, 45, 0.2);
+        border: 2px solid rgba(44, 95, 45, 0.5);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+        color: #4CAF50;
+      }
+    </style>
 </head>
 <body>
-    <!-- Investment opportunities -->
+
+<!-- Hero Section -->
+<header>
+  <section class="hero-section">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
+        <div class="container">
+          <a class="navbar-brand d-none d-md-block" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
+          <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="75px"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="hgi hgi-stroke hgi-more-01"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav align-items-end align-items-lg-center ms-lg-4">
+                    <li class="nav-item">
+                      <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link active" href="investment.html">Investments</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                        •
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 mt-5 mt-md-0">
+                <h1 class="hero-title mt-4 mt-md-0">Invest in <br> Future-Ready Real Estate</h1>
+                <p class="hero-subtitle">
+                    Join us in shaping the future of smart living with high-yield investment opportunities in Abuja's prime real estate market.
+                </p>
+                <a href="#opportunities" class="btn btn-light p-3 me-2">Explore Opportunities<i class="bi bi-arrow-right ms-2"></i></a>
+                <a href="contact.html" class="btn btn-outline-light p-3">Get Started</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hero-footer">
+        <div class="row align-items-end">
+            <div class="col-md-5">
+                <p class="footer-desc">Our investment portfolio offers competitive returns through strategically located, technology-driven real estate developments in Nigeria's fastest-growing urban centers.</p>
+            </div>
+            <div class="col-md-7">
+                <div class="row text-md-center">
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-trending-up"></i></h3>
+                        <p>15-25% ROI</p>
+                    </div>
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-shield-check"></i></h3>
+                        <p>Secure Investments</p>
+                    </div>
+                    <div class="col-4 stat-item">
+                        <h3><i class="hgi hgi-stroke hgi-calendar"></i></h3>
+                        <p>2-5 Year Terms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+</header>
+
+<main>
+  <!-- Investment Overview Section -->
+  <section class="content-section-alt" id="opportunities">
+      <div class="container">
+          <h2 class="section-title mb-4">Investment Opportunities</h2>
+          <p class="section-subtitle mb-5">
+              Discover our carefully curated investment options designed to deliver consistent returns while contributing to Nigeria's urban development.
+          </p>
+          
+          <div class="row g-4">
+              <!-- Residential Investment -->
+              <div class="col-lg-4 col-md-6">
+                  <div class="investment-card">
+                      <div class="investment-icon">
+                          <i class="hgi hgi-stroke hgi-electric-home-01"></i>
+                      </div>
+                      <h3 class="mb-3">Smart Residential</h3>
+                      <div class="roi-badge mb-3">18-22% Annual ROI</div>
+                      <p class="section-text mb-3">
+                          Invest in premium smart apartments and terrace duplexes equipped with cutting-edge automation systems and sustainable energy solutions.
+                      </p>
+                      <ul class="feature-list">
+                          <li>Minimum Investment: ₦10M</li>
+                          <li>2-3 year lock-in period</li>
+                          <li>Quarterly profit distribution</li>
+                          <li>Capital appreciation potential</li>
+                      </ul>
+                      <a href="contact.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
+                  </div>
+              </div>
+
+              <!-- Commercial Investment -->
+              <div class="col-lg-4 col-md-6">
+                  <div class="investment-card">
+                      <div class="investment-icon">
+                          <i class="hgi hgi-stroke hgi-office-chair"></i>
+                      </div>
+                      <h3 class="mb-3">Commercial Spaces</h3>
+                      <div class="roi-badge mb-3">20-25% Annual ROI</div>
+                      <p class="section-text mb-3">
+                          High-yield commercial office suites and retail spaces in prime Abuja locations with guaranteed long-term leases.
+                      </p>
+                      <ul class="feature-list">
+                          <li>Minimum Investment: ₦15M</li>
+                          <li>3-5 year lock-in period</li>
+                          <li>Monthly rental income</li>
+                          <li>Professional property management</li>
+                      </ul>
+                      <a href="contact.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
+                  </div>
+              </div>
+
+              <!-- Mixed-Use Investment -->
+              <div class="col-lg-4 col-md-6">
+                  <div class="investment-card">
+                      <div class="investment-icon">
+                          <i class="hgi hgi-stroke hgi-store-location-02"></i>
+                      </div>
+                      <h3 class="mb-3">Mixed-Use Developments</h3>
+                      <div class="roi-badge mb-3">22-28% Annual ROI</div>
+                      <p class="section-text mb-3">
+                          Diversified investment in mixed-use projects combining residential, commercial, and retail spaces for balanced returns.
+                      </p>
+                      <ul class="feature-list">
+                          <li>Minimum Investment: ₦20M</li>
+                          <li>4-5 year lock-in period</li>
+                          <li>Multiple income streams</li>
+                          <li>High growth potential</li>
+                      </ul>
+                      <a href="contact.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Why Invest Section -->
+  <section class="content-section">
+      <div class="container">
+          <h2 class="section-title mb-4">Why Invest With Halibiz</h2>
+          <p class="section-subtitle mb-5">
+              We combine real estate expertise with technological innovation to create investment opportunities that deliver exceptional value.
+          </p>
+          
+          <div class="row g-4">
+              <div class="col-lg-6">
+                  <div class="d-flex mb-4">
+                      <div class="investment-icon me-4" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                          <i class="hgi hgi-stroke hgi-map-pin"></i>
+                      </div>
+                      <div>
+                          <h4 class="mb-2">Prime Locations</h4>
+                          <p class="section-text">Strategic positioning in Abuja's high-growth corridors with excellent infrastructure and accessibility.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="d-flex mb-4">
+                      <div class="investment-icon me-4" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                          <i class="hgi hgi-stroke hgi-shield-check"></i>
+                      </div>
+                      <div>
+                          <h4 class="mb-2">Secure & Transparent</h4>
+                          <p class="section-text">Full legal compliance, transparent reporting, and secure investment structures protecting your capital.</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="col-lg-6">
+                  <div class="d-flex mb-4">
+                      <div class="investment-icon me-4" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                          <i class="hgi hgi-stroke hgi-bulb-charging"></i>
+                      </div>
+                      <div>
+                          <h4 class="mb-2">Technology-Driven</h4>
+                          <p class="section-text">Smart home automation and energy-efficient systems increase property values and rental yields.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="d-flex mb-4">
+                      <div class="investment-icon me-4" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                          <i class="hgi hgi-stroke hgi-users-01"></i>
+                      </div>
+                      <div>
+                          <h4 class="mb-2">Expert Management</h4>
+                          <p class="section-text">Professional property management and maintenance ensuring optimal performance of your investment.</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Investment Process Section -->
+  <section class="content-section-alt">
+      <div class="container">
+          <h2 class="section-title mb-4">Investment Process</h2>
+          <p class="section-subtitle mb-5">
+              Our streamlined investment process ensures a smooth and transparent journey from initial inquiry to returns realization.
+          </p>
+          
+          <div class="row g-4">
+              <div class="col-lg-3 col-md-6">
+                  <div class="text-center">
+                      <div class="investment-icon mx-auto mb-3">
+                          <i class="hgi hgi-stroke hgi-search"></i>
+                      </div>
+                      <h4 class="mb-3">1. Discovery</h4>
+                      <p class="section-text">Explore available opportunities and discuss your investment goals with our advisors.</p>
+                  </div>
+              </div>
+              
+              <div class="col-lg-3 col-md-6">
+                  <div class="text-center">
+                      <div class="investment-icon mx-auto mb-3">
+                          <i class="hgi hgi-stroke hgi-file-check"></i>
+                      </div>
+                      <h4 class="mb-3">2. Due Diligence</h4>
+                      <p class="section-text">Review detailed project documentation, financial projections, and legal frameworks.</p>
+                  </div>
+              </div>
+              
+              <div class="col-lg-3 col-md-6">
+                  <div class="text-center">
+                      <div class="investment-icon mx-auto mb-3">
+                          <i class="hgi hgi-stroke hgi-hand-coins"></i>
+                      </div>
+                      <h4 class="mb-3">3. Investment</h4>
+                      <p class="section-text">Complete investment documentation and transfer funds through secure channels.</p>
+                  </div>
+              </div>
+              
+              <div class="col-lg-3 col-md-6">
+                  <div class="text-center">
+                      <div class="investment-icon mx-auto mb-3">
+                          <i class="hgi hgi-stroke hgi-chart-line-up"></i>
+                      </div>
+                      <h4 class="mb-3">4. Returns</h4>
+                      <p class="section-text">Receive regular returns and updates on your investment performance.</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="content-section">
+      <div class="container">
+          <h2 class="section-title mb-4 text-center">What Our Investors Say</h2>
+          <p class="section-subtitle mx-auto mb-5 text-center">
+              Join hundreds of satisfied investors who have chosen Halibiz for their real estate investment journey.
+          </p>
+          
+          <div class="row g-4">
+              <div class="col-lg-4">
+                  <div class="investment-card">
+                      <div class="mb-3">
+                          <i class="bi bi-quote" style="font-size: 2rem; color: #4CAF50;"></i>
+                      </div>
+                      <p class="section-text mb-3">
+                          "Investing with Halibiz has been one of my best financial decisions. The returns are consistent and the team is professional and transparent."
+                      </p>
+                      <div class="d-flex align-items-center">
+                          <div class="investment-icon me-3" style="width: 40px; height: 40px; font-size: 1rem;">
+                              <i class="hgi hgi-stroke hgi-user"></i>
+                              </div>
+                          <div>
+                              <h6 class="mb-0">Ahmed Ibrahim</h6>
+                              <small class="text-light-emphasis">Commercial Investor</small>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="col-lg-4">
+                  <div class="investment-card">
+                      <div class="mb-3">
+                          <i class="bi bi-quote" style="font-size: 2rem; color: #4CAF50;"></i>
+                      </div>
+                      <p class="section-text mb-3">
+                          "The smart home technology and sustainable design approach really sets Halibiz apart. My property value has appreciated significantly."
+                      </p>
+                      <div class="d-flex align-items-center">
+                          <div class="investment-icon me-3" style="width: 40px; height: 40px; font-size: 1rem;">
+                              <i class="hgi hgi-stroke hgi-user"></i>
+                              </div>
+                          <div>
+                              <h6 class="mb-0">Chioma Okonkwo</h6>
+                              <small class="text-light-emphasis">Residential Investor</small>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="col-lg-4">
+                  <div class="investment-card">
+                      <div class="mb-3">
+                          <i class="bi bi-quote" style="font-size: 2rem; color: #4CAF50;"></i>
+                      </div>
+                      <p class="section-text mb-3">
+                          "The mixed-use development investment provided diversified income streams. Excellent management and regular updates keep me confident."
+                      </p>
+                      <div class="d-flex align-items-center">
+                          <div class="investment-icon me-3" style="width: 40px; height: 40px; font-size: 1rem;">
+                              <i class="hgi hgi-stroke hgi-user"></i>
+                              </div>
+                          <div>
+                              <h6 class="mb-0">Tunde Adebayo</h6>
+                              <small class="text-light-emphasis">Mixed-Use Investor</small>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="content-section-alt">
+      <div class="container">
+          <div class="text-center">
+              <h2 class="section-title mb-4">Ready to Start Your Investment Journey?</h2>
+              <p class="section-subtitle mx-auto mb-4">
+                  Take the first step towards building wealth through smart real estate investments. Our team is ready to guide you through available opportunities.
+              </p>
+              <div class="d-flex justify-content-center gap-3 flex-wrap">
+                  <a href="contact.html" class="btn btn-primary px-5 py-3">Schedule Consultation <i class="bi bi-arrow-right ms-2"></i></a>
+                  <a href="projects.html" class="btn btn-outline-light px-5 py-3">View Projects</a>
+              </div>
+          </div>
+      </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="text-white">
+  <section class="content-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="contact-info">
+                    <h4>Halibiz Flexible & Smart Homes</h4>
+                    <p>Providing sustainable, secure, and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center">
+                        <a href="contact.html" class="btn btn-outline-light p-3 d-flex align-items-center">
+                          <span>Get Started <i class="bi bi-arrow-right ms-2"></i></span>
+                        </a>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-lg-7">
+                  <div class="contact-links">
+                <h4 class="d-md-none mt-2">Quick Links</h4>
+                <div class="row">
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="about.html" class="text-white text-decoration-none underline-on-hover">Company</a></li>
+                      <li class="mb-2"><a href="projects.html" class="text-white text-decoration-none underline-on-hover">Projects</a></li>
+                      <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none underline-on-hover">Book an Appointment</a></li>
+                      <li class="mb-2"><a href="investment.html" class="text-white text-decoration-none underline-on-hover">Investment Opportunities</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="resources.html" class="text-white text-decoration-none underline-on-hover">Resources</a></li>
+                      <li class="mb-2"><a href="privacy-policy.html" class="text-white text-decoration-none underline-on-hover">Privacy Policy</a></li>
+                      <li class="mb-2"><a href="terms-of-use.html" class="text-white text-decoration-none underline-on-hover">Terms of Use</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-white text-decoration-none underline-on-hover" aria-label="Instagram">Instagram</a></li>
+                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-white text-decoration-none underline-on-hover" aria-label="Facebook">Facebook</a></li>
+                    </ul>                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+  </section>
+
+  <div class="text-center container py-4">
+      <hr>
+        <p class="mb-0">&copy; 2026 Halibiz Flexible Homes. All rights reserved. <br class="d-md-none"> Built by <a class="text-white" href="https://coresystech.ng">CORE-TECH <i class="bi bi-link-45deg"></i></a></p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
