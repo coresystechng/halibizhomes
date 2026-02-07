@@ -14,9 +14,9 @@
       /* Hero Background Wrapper */
       .hero-section {
         position: relative;
-        height: 100vh;
+        height: 80vh;
         width: 100%;
-        background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)),url('./assets/images/hero/view-modern-construction-site.jpg') no-repeat center center;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,1)),url('./assets/images/hero/view-modern-construction-site.jpg') no-repeat center center;
         background-size: cover;
         color: white;
         display: flex;
@@ -31,6 +31,11 @@
         display: inline-block;
         padding-bottom: 4px;
         transition: color .2s ease;
+      }
+
+      .main-navbar .nav-link.active {
+        color: #B85042 !important;
+        font-weight: bold !important;
       }
       .main-navbar .nav-link::after{
         content: "";
@@ -71,7 +76,7 @@
                       •
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" href="projects.html">Projects</a>
+                      <a class="nav-link active" href="projects.html">Projects</a>
                     </li>
                     <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
                       •
@@ -83,7 +88,7 @@
                         •
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-bold" href="contact.html">Contact Us</a>
+                        <a class="nav-link" href="contact.html">Contact Us</a>
                     </li>
                 </ul>
             </div>
@@ -110,71 +115,84 @@
 <main>
     <!-- Projects portfolio -->
 
-  <section class="content-section-alt">
+  <section class="content-section">
       <div class="container">
           <h2 class="section-title mb-4">Our Projects</h2>
           <p class="section-subtitle mb-5">
               Explore our premium portfolio of residential, commercial, and mixed-use developments designed with cutting-edge smart technology and flexibility in mind.
           </p>
           <div class="row g-4">
-              <div class="col-lg-4 col-md-6">
-                  <div class="project-card rounded-2">
-                      <div class="project-header">
-                        <img src="assets/images/projects/IMG_5641.jpg" alt="" class="img-fluid rounded-2">
-                      </div>
-                      <div class="project-body p-4">
+            <!-- Project 1: Halibiz XBOX -->
+            <div class="col-lg-4 col-md-6">
+                <div class="project-card rounded-2">
+                    <div class="project-header">
+                      <img src="assets/images/projects/IMG_5641.jpg" alt="" class="img-fluid rounded-2">
+                    </div>
+                    <div class="project-body p-4">
+                        <div class="d-flex align-items-center justify-content-between">
                           <h3 class="mb-2">Halibiz XBOX</h3>
-                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>2 Arusha Crescent, Wuse Zone 1</p>
-                          <p class="mb-3"><i class="bi bi-house me-1"></i> 4-Unit 6-Bedroom Terrace Duplex</p>
-                          <p class="mb-3"><span class="badge bg-success">COMPLETED</span></p>
-                          <p class="section-text mb-3">
-                              Premium residential project featuring privacy, vertical convenience, and contemporary aesthetics in an established neighborhood.
-                          </p>
-                          <a href="projects/xbox.html" class="btn btn-sm btn-primary">View Details <i class="bi bi-arrow-right ms-2"></i></a>
-                      </div>
-                  </div>
-              </div>
+                          <p class="mb-3"><span class="badge bg-white text-success">COMPLETED</span></p>
+                        </div>
+                        <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>2 Arusha Crescent, Wuse Zone 1</p>
+                        <p class="mb-3"><i class="bi bi-house me-1"></i> 4-Unit 6-Bedroom Terrace Duplex</p>
+                        <hr class="bg-white">
+                        <p class="section-text mb-3">
+                            Premium residential project featuring privacy, vertical convenience, and contemporary aesthetics in an established neighborhood.
+                        </p>
+                        <a href="projects/xbox.html" class="btn btn-sm btn-primary">View Details <i class="bi bi-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
 
-              <div class="col-lg-4 col-md-6">
-                  <div class="project-card">
-                      <div class="project-header">
-                        <img src="assets/images/projects/xplug 9.jpg" alt="" class="img-fluid rounded-2">
-                      </div>
-                      <div class="project-body p-4">
+            <!-- Project 2: Halibiz XPLUG -->
+            <div class="col-lg-4 col-md-6">
+                <div class="project-card">
+                    <div class="project-header">
+                      <img src="assets/images/projects/xplug 9.jpg" alt="" class="img-fluid rounded-2">
+                    </div>
+                    <div class="project-body p-4">
+                        <div class="d-flex align-items-center justify-content-between">
                           <h3 class="mb-2">Halibiz XPLUG</h3>
-                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> 54 Nouakchott Street, Wuse Zone 1</p>
-                          <p class="mb-3"><i class="bi bi-house me-1"></i> Smart Office Suites (5 suites per floor)</p>
-                          <p class="mb-3"><span class="badge bg-success">COMPLETED</span></p>
-                          <p class="section-text mb-3">
-                              Modern office space featuring smart infrastructure and modular layouts designed for high-efficiency professional use.
-                          </p>
-                          <a href="projects/xplug.html" class="btn btn-sm btn-primary">View Details<i class="bi bi-arrow-right ms-2"></i></a>
-                      </div>
-                  </div>
-              </div>
+                          <p class="mb-3"><span class="badge bg-white text-success">COMPLETED</span></p>
+                        </div>
+                        <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> 54 Nouakchott Street, Wuse Zone 1</p>
+                        <p class="mb-3"><i class="bi bi-house me-1"></i> Smart Office Suites (5 suites per floor)</p>
+                        
+                        <hr class="bg-white">
+                        <p class="section-text mb-3">
+                            Modern office space featuring smart infrastructure and modular layouts designed for high-efficiency professional use.
+                        </p>
+                        <a href="projects/xplug.html" class="btn btn-sm btn-primary">View Details<i class="bi bi-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
 
-              <div class="col-lg-4 col-md-6">
-                  <div class="project-card">
-                      <div class="project-header">
-                        <img src="assets/images/projects/Halibiz mall 1.jpeg" alt="" class="img-fluid rounded-2">
-                      </div>
-                      <div class="project-body p-4">
+            <!-- Project 3: Halibiz Mall -->
+            <div class="col-lg-4 col-md-6">
+                <div class="project-card">
+                    <div class="project-header">
+                      <img src="assets/images/projects/Halibiz mall 1.jpeg" alt="" class="img-fluid rounded-2">
+                    </div>
+                    <div class="project-body p-4">
+                        <div class="d-flex align-items-center justify-content-between">
                           <h3 class="mb-2">Halibiz Mall</h3>
-                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> Wuse Zone 5, Abuja</p>
-                          <p class="mb-3"><i class="bi bi-house me-1"></i>Mixed-Use Development (Shops & Suites)</p>
                           <p class="mb-3"><span class="badge bg-warning text-dark">CONSTRUCTION</span></p>
-                          <p class="section-text mb-3">
-                              Expansive multi-level complex featuring retail storefronts and high-end corporate suites creating a vibrant all-in-one business ecosystem.
-                          </p>
-                          <a href="projects/halibiz_mall.html" class="btn btn-sm btn-primary disabled">Coming Soon</a>
-                      </div>
-                  </div>
-              </div>
-          </div>
+                        </div>
+                        <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> Wuse Zone 5, Abuja</p>
+                        <p class="mb-3"><i class="bi bi-house me-1"></i>Mixed-Use Development (Shops & Suites)</p>
+                        <hr class="bg-white">
+                        <p class="section-text mb-3">
+                            Multi-level complex featuring retail storefronts and high-end suites creating a vibrant all-in-one business ecosystem.
+                        </p>
+                        <a href="projects/halibiz_mall.html" class="btn btn-sm btn-primary disabled">Coming Soon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
       </div>
   </section>
 
-  <section class="content-section">
+  <section class="content-section-alt">
     <div class="container text-center">
       <h2 class="section-title mb-3">Want to Build With Us?</h2>
       <p class="section-subtitle mx-auto mb-4">Share your requirements and we’ll recommend the best development approach for your budget and timeline.</p>

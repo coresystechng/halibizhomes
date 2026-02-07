@@ -11,16 +11,47 @@
     <link rel="shortcut icon" href="assets/images/logo/logo_cropped.ico" type="image/x-icon">
     
     <style>
+            /* Hero Background Wrapper */
       .hero-section {
         position: relative;
         height: 60vh;
         width: 100%;
-        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),url('./assets/images/hero/2151317280.jpg') no-repeat center center;
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,1)),url('./assets/images/hero/2147710929.jpg') no-repeat center center;
         background-size: cover;
         color: white;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        justify-content: space-between;
         padding: 2rem 0;
+      }
+
+      /* Underline Effect on Nav Links on Hover */
+      .main-navbar .nav-link{
+        position: relative;
+        display: inline-block;
+        padding-bottom: 4px;
+        transition: color .2s ease;
+      }
+
+      .main-navbar .nav-link.active {
+        color: #B85042 !important;
+        font-weight: bold !important;
+      }
+      .main-navbar .nav-link::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s ease;
+      }
+      .main-navbar .nav-link:hover::after,
+      .main-navbar .nav-link:focus::after{
+        transform: scaleX(1);
       }
       
       .terms-section {

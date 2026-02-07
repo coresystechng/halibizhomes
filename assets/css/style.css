@@ -2,8 +2,116 @@
   
   :root {
     --glass-bg: rgba(255, 255, 255, 0.1);
-    --bg-primary: #2C5F2D;
+    --bg-primary: #4CAF50;
     --bg-secondary: #B85042;
+  }
+
+  /* Primary color enforcement */
+  .bg-primary {
+    background-color: var(--bg-primary) !important;
+  }
+
+  .text-primary {
+    color: var(--bg-primary) !important;
+  }
+
+  .btn-primary {
+    background-color: var(--bg-primary) !important;
+    border-color: var(--bg-primary) !important;
+    color: white !important;
+  }
+
+  .btn-primary:hover {
+    background-color: #45a049 !important;
+    border-color: #45a049 !important;
+  }
+
+  .btn-primary:focus,
+  .btn-primary:active {
+    background-color: #3d8b40 !important;
+    border-color: #3d8b40 !important;
+  }
+
+  /* Additional primary color utilities */
+  .border-primary {
+    border-color: var(--bg-primary) !important;
+  }
+
+  .badge-primary {
+    background-color: var(--bg-primary) !important;
+  }
+
+  .alert-primary {
+    background-color: var(--bg-primary) !important;
+    border-color: var(--bg-primary) !important;
+    color: white !important;
+  }
+
+  .progress-bar-primary {
+    background-color: var(--bg-primary) !important;
+  }
+
+  .form-control:focus {
+    border-color: #3d8b40 !important;
+    box-shadow: 0 0 0 0.2rem rgba(61, 139, 64, 0.25) !important;
+  }
+
+  .nav-link.active {
+    color: #3d8b40 !important;
+  }
+
+  .section-title {
+    color: var(--bg-primary) !important;
+  }
+
+  /* Secondary color enforcement */
+  .bg-secondary {
+    background-color: var(--bg-secondary) !important;
+  }
+
+  .text-secondary {
+    color: var(--bg-secondary) !important;
+  }
+
+  .btn-secondary {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--bg-secondary) !important;
+    color: white !important;
+  }
+
+  .btn-secondary:hover {
+    background-color: #a6483a !important;
+    border-color: #a6483a !important;
+  }
+
+  .btn-secondary:focus,
+  .btn-secondary:active {
+    background-color: #914033 !important;
+    border-color: #914033 !important;
+  }
+
+  /* Additional secondary color utilities */
+  .border-secondary {
+    border-color: var(--bg-secondary) !important;
+  }
+
+  .badge-secondary {
+    background-color: var(--bg-secondary) !important;
+  }
+
+  .alert-secondary {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--bg-secondary) !important;
+    color: white !important;
+  }
+
+  .progress-bar-secondary {
+    background-color: var(--bg-secondary) !important;
+  }
+
+  .form-control:focus.secondary {
+    border-color: var(--bg-secondary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(184, 80, 66, 0.25) !important;
   }
 
   body {
@@ -170,7 +278,8 @@
   .value-icon {
     width: 60px;
     height: 60px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(44, 95, 45, 0.2);
+    border: 1px solid rgba(44, 95, 45, 0.5);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -178,6 +287,7 @@
     margin-bottom: 1.5rem;
     font-size: 1.5rem;
     opacity: 0.7;
+    color: var(--bg-primary);
   }
 
   /* Vision/Mission Cards */

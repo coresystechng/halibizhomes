@@ -1,3 +1,3 @@
-# HALIBIZ Website
-
-Project documentation and information goes here.
+# HALIBIZ Flexible & Smart Home
+---
+Providing sustainable, secure, and modern housing solutions. 

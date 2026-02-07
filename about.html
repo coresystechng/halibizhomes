@@ -14,9 +14,9 @@
       /* Hero Background Wrapper */
       .hero-section {
         position: relative;
-        height: 100vh;
+        height: 80vh;
         width: 100%;
-        background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)),url('./assets/images/hero/2148233715.jpg') no-repeat center center;
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,1)),url('./assets/images/hero/2148233715.jpg') no-repeat center center;
         background-size: cover;
         color: white;
         display: flex;
@@ -31,6 +31,11 @@
         display: inline-block;
         padding-bottom: 4px;
         transition: color .2s ease;
+      }
+
+      .main-navbar .nav-link.active {
+        color: #B85042 !important;
+        font-weight: bold !important;
       }
       .main-navbar .nav-link::after{
         content: "";
@@ -52,6 +57,7 @@
 </head>
 <body>
 
+  <!-- Hero Section -->
  <header>
    <section class="hero-section">
      <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
@@ -65,7 +71,7 @@
              <div class="collapse navbar-collapse justify-content-end" id="mainNav">
                  <ul class="navbar-nav align-items-end align-items-lg-center ms-lg-4">
                      <li class="nav-item">
-                       <a class="nav-link" href="about.html">About Us</a>
+                       <a class="nav-link active" href="about.html">About Us</a>
                      </li>
                      <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
                        •
@@ -129,34 +135,37 @@
            </div>
        </div>
    </section>
+
    <!-- Our Numbers -->
    <section class="content-section">
        <div class="container">
         <hr class="bg-white">
-           <h2 class="section-title text-center mt-3">Our Numbers</h2>
-           <div class="row text-center my-4">
-               <div class="col-lg-4 col-6">
-                   <h3>100+</h3>
-                   <p>Projects Completed</p>
-               </div>
-               <div class="col-lg-4 col-6">
-                   <h3>1000+</h3>
-                   <p>Happy Clients</p>
-               </div>
-               <div class="col-lg-4 col-6">
-                   <h3>500+</h3>
-                   <p>Engineers & Designers</p>
-               </div>
-           </div>
-       </div>
+        <h2 class="section-title text-center mt-3">Our Numbers</h2>
+        <div class="row text-center my-4">
+          <div class="col-lg-4 col-6">
+              <h1>50+</h1>
+              <p>Projects Completed</p>
+          </div>
+          <div class="col-lg-4 col-6">
+              <h1>500+</h1>
+              <p>Happy Clients</p>
+          </div>
+          <div class="col-lg-4 col-6">
+              <h1>200+</h1>
+              <p>Builders & Engineers</p>
+          </div>
+        </div>
+        <hr class="bg-white">
+      </div>
    </section>
 
+   <!-- Mission & Vision -->
    <section class="content-section-alt">
        <div class="container">
            <div class="row">
                <div class="col-lg-6 mb-4 mb-lg-0">
                    <div class="vision-mission-card">
-                       <h3 class="d-flex align-content-center"><i class="hgi hgi-stroke hgi-eye me-2"></i><span>Vision</span></h3>
+                       <h3 class="d-flex align-content-center text-primary"><i class="hgi hgi-stroke hgi-eye me-2"></i><span>Vision</span></h3>
                        <p>
                            We aim to become the leading developer of future-ready real estate assets. Our strategic
                            objectives include delivering landmark projects, building brand trust beyond individual
@@ -166,7 +175,7 @@
                </div>
                <div class="col-lg-6">
                    <div class="vision-mission-card">
-                       <h3 class="d-flex align-content-center"><i class="hgi hgi-stroke hgi-rocket-01 me-2"></i><span>Mission</span></h3>
+                       <h3 class="d-flex align-content-center text-primary"><i class="hgi hgi-stroke hgi-rocket-01 me-2"></i><span>Mission</span></h3>
                        <p>
                            To deliver innovative, high-quality, and energy-efficient spaces by integrating advanced
                            smart-home technology and flexible financial solutions, ensuring every client experience
@@ -178,6 +187,36 @@
        </div>
    </section>
 
+   <!-- Founder Mandate -->
+   <section class="content-section-alt">
+       <div class="container">
+           <h2 class="section-title mb-5">Read the CEO's Mandate</h2>
+           <div class="row d-flex align-items-center">
+               <div class="col-lg-6 mb-4 mb-lg-0">
+                   <img src="assets/images/team/ceo.jpg" alt="Portrait of Halibiz Flexible & Smart Homes Founder" class="img-fluid rounded-2">
+               </div>
+               <div class="col-lg-6">
+                   <p>
+                       " As the Founder of Halibiz Flexible & Smart Homes, I have been responsible for translating vision into execution. My leadership style emphasizes discipline, managing growth, and representing Halibiz Flexible & Smart Homes to investors and partners.
+                   </p>
+                   <p>
+                       I have a passion for creating innovative and sustainable living spaces, and I am committed to delivering exceptional quality and service to our clients. With a strong background in building and construction, I understand the importance of attention to detail, efficient project management, and ensuring the highest standards of construction excellence.
+                   </p>
+                   <p>
+                       In addition to leading Halibiz Flexible & Smart Homes, I am also a registered quantity surveyor, architect, and engineer. This allows me to bring a unique blend of technical expertise and creative vision to our projects, ensuring that we deliver truly exceptional homes and workspaces. "
+                   </p>
+                   <h4 class="text-primary mt-4">QS Adamu Aliyu</h4>
+                   <p class="small mt-0">CEO, Halibiz Flexible & Smart Homes</p>
+               </div>
+           </div>
+       </div>
+   </section>
+   
+   <hr class="bg-white">
+   
+
+
+   <!-- Our Team -->
    <section class="content-section">
        <div class="container text-center">
            <h2 class="section-title mb-5">Our Team</h2>
@@ -187,8 +226,8 @@
                  <div class="feature-card">
                      <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
                     <div class="py-3">
-                      <h3 class="mb-0">CEO</h3>
-                      <p class="mb-0">Name</p>
+                      <h3 class="mb-0">Name</h3>
+                      <p class="mb-0 text-primary">CEO</p>
                     </div>
                  </div>
              </div>
@@ -198,8 +237,8 @@
                    <div class="feature-card">
                        <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
                       <div class="py-3">
-                         <h3 class="mb-0">Business Manager</h3>
-                         <p class="mb-0">Name</p>
+                         <h3 class="mb-0">Name</h3>
+                         <p class="mb-0 text-primary">Development & Projects</p>
                       </div>
                    </div>
                </div>
@@ -207,8 +246,8 @@
                    <div class="feature-card">
                        <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
                        <div class="py-3">
-                         <h3 class="mb-0">Head of Projects</h3>
-                         <p class="mb-0">Name</p>
+                         <h3 class="mb-0">Name</h3>
+                         <p class="mb-0 text-primary">Finance & Investments</p>
                        </div>
                    </div>
                </div>
@@ -216,8 +255,8 @@
                    <div class="feature-card">
                        <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
                        <div class="py-3">
-                        <h3 class="mb-0">Accounts</h3>
-                        <p class="mb-0">Name</p>
+                        <h3 class="mb-0">Name</h3>
+                        <p class="mb-0 text-primary">Operations & Asset Management</p>
                        </div>
                    </div>
                </div>
@@ -225,8 +264,8 @@
                    <div class="feature-card">
                        <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
                        <div class="py-3">
-                        <h3 class="mb-0">Legal</h3>
-                        <p class="mb-0">Name</p>
+                        <h3 class="mb-0">Name</h3>
+                        <p class="mb-0 text-primary">Sales, Marketing & Partnerships</p>
                        </div>
                    </div>
                </div>
@@ -234,8 +273,8 @@
                    <div class="feature-card">
                       <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
                       <div class="py-3">
-                        <h3 class="mb-0">ICT</h3>
-                        <p class="mb-0">Name</p>
+                        <h3 class="mb-0">Name</h3>
+                        <p class="mb-0 text-primary">Legal Services</p>
                       </div>
                    </div>
                </div>
@@ -243,36 +282,9 @@
                    <div class="feature-card">
                        <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
                        <div class="py-3">
-                        <h3 class="mb-0">Media</h3>
-                        <p class="mb-0">Name</p>
+                        <h3 class="mb-0">Name</h3>
+                        <p class="mb-0 text-primary">ICT & Media</p>
                        </div>
-                   </div>
-               </div>
-               <div class="col-lg-3">
-                   <div class="feature-card">
-                       <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
-                       <div class="py-3">
-                        <h3 class="mb-0">Project Manager</h3>
-                        <p class="mb-0">Name</p>
-                       </div> 
-                   </div>
-               </div>
-               <div class="col-lg-3">
-                   <div class="feature-card">
-                       <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
-                       <div class="py-3">
-                        <h3 class="mb-0">Project Manager</h3>
-                        <p class="mb-0">Name</p>
-                       </div>
-                   </div>
-               </div>
-               <div class="col-lg-3">
-                   <div class="feature-card">
-                      <img src="assets/images/team/2148440600.jpg" alt="" class="img-fluid w-75 m-2 rounded-circle">
-                      <div class="py-3">
-                        <h3 class="mb-0">Project Manager</h3>
-                        <p class="mb-0">Name</p>
-                      </div>
                    </div>
                </div>
            </div>

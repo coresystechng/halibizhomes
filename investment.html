@@ -14,9 +14,9 @@
       /* Hero Background Wrapper */
       .hero-section {
         position: relative;
-        height: 100vh;
+        height: 80vh;
         width: 100%;
-        background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)),url('./assets/images/hero/2151317280.jpg') no-repeat center center;
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,1)),url('./assets/images/hero/2151317280.jpg') no-repeat center center;
         background-size: cover;
         color: white;
         display: flex;
@@ -31,6 +31,11 @@
         display: inline-block;
         padding-bottom: 4px;
         transition: color .2s ease;
+      }
+
+      .main-navbar .nav-link.active {
+        color: #B85042 !important;
+        font-weight: bold !important;
       }
       .main-navbar .nav-link::after{
         content: "";
@@ -75,7 +80,7 @@
         width: 80px;
         height: 80px;
         background: rgba(44, 95, 45, 0.2);
-        border: 2px solid rgba(44, 95, 45, 0.5);
+        border: 1px solid rgba(44, 95, 45, 0.5);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -130,7 +135,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-7 mt-5 mt-md-0">
-                <h1 class="hero-title mt-4 mt-md-0">Invest in <br> Future-Ready Real Estate</h1>
+                <h1 class="hero-title mt-4 mt-md-0">Invest in <br> Future-Ready <br> Real Estate</h1>
                 <p class="hero-subtitle">
                     Join us in shaping the future of smart living with high-yield investment opportunities in Abuja's prime real estate market.
                 </p>
@@ -140,29 +145,7 @@
         </div>
     </div>
 
-    <div class="container hero-footer">
-        <div class="row align-items-end">
-            <div class="col-md-5">
-                <p class="footer-desc">Our investment portfolio offers competitive returns through strategically located, technology-driven real estate developments in Nigeria's fastest-growing urban centers.</p>
-            </div>
-            <div class="col-md-7">
-                <div class="row text-md-center">
-                    <div class="col-4 stat-item">
-                        <h3><i class="hgi hgi-stroke hgi-trending-up"></i></h3>
-                        <p>15-25% ROI</p>
-                    </div>
-                    <div class="col-4 stat-item">
-                        <h3><i class="hgi hgi-stroke hgi-shield-check"></i></h3>
-                        <p>Secure Investments</p>
-                    </div>
-                    <div class="col-4 stat-item">
-                        <h3><i class="hgi hgi-stroke hgi-calendar"></i></h3>
-                        <p>2-5 Year Terms</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div class="container hero-footer"></div>
   </section>
 </header>
 
@@ -249,57 +232,32 @@
           <p class="section-subtitle mb-5">
               We combine real estate expertise with technological innovation to create investment opportunities that deliver exceptional value.
           </p>
-          
-          <div class="row g-4">
-              <div class="col-lg-6">
-                  <div class="d-flex mb-4">
-                      <div class="investment-icon me-4" style="width: 60px; height: 60px; font-size: 1.5rem;">
-                          <i class="hgi hgi-stroke hgi-map-pin"></i>
-                      </div>
-                      <div>
-                          <h4 class="mb-2">Prime Locations</h4>
-                          <p class="section-text">Strategic positioning in Abuja's high-growth corridors with excellent infrastructure and accessibility.</p>
-                      </div>
-                  </div>
-                  
-                  <div class="d-flex mb-4">
-                      <div class="investment-icon me-4" style="width: 60px; height: 60px; font-size: 1.5rem;">
-                          <i class="hgi hgi-stroke hgi-shield-check"></i>
-                      </div>
-                      <div>
-                          <h4 class="mb-2">Secure & Transparent</h4>
-                          <p class="section-text">Full legal compliance, transparent reporting, and secure investment structures protecting your capital.</p>
-                      </div>
-                  </div>
-              </div>
-              
-              <div class="col-lg-6">
-                  <div class="d-flex mb-4">
-                      <div class="investment-icon me-4" style="width: 60px; height: 60px; font-size: 1.5rem;">
-                          <i class="hgi hgi-stroke hgi-bulb-charging"></i>
-                      </div>
-                      <div>
-                          <h4 class="mb-2">Technology-Driven</h4>
-                          <p class="section-text">Smart home automation and energy-efficient systems increase property values and rental yields.</p>
-                      </div>
-                  </div>
-                  
-                  <div class="d-flex mb-4">
-                      <div class="investment-icon me-4" style="width: 60px; height: 60px; font-size: 1.5rem;">
-                          <i class="hgi hgi-stroke hgi-users-01"></i>
-                      </div>
-                      <div>
-                          <h4 class="mb-2">Expert Management</h4>
-                          <p class="section-text">Professional property management and maintenance ensuring optimal performance of your investment.</p>
-                      </div>
-                  </div>
-              </div>
+            <hr class="bg-white">
+          <div class="row g-5 py-5">
+            <div class="col-lg-3">
+                <h4 class="mb-2 d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-location-01 me-2"></i><span>Prime Locations</span></h4>
+                <p class="section-text">Strategic positioning in Abuja's high-growth corridors with excellent infrastructure and accessibility.</p>
+            </div>
+            <div class="col-lg-3">
+                <h4 class="mb-2 d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-id-verified me-2"></i><span>Expert Management</span></h4>
+                <p class="section-text">Professional property management and maintenance ensuring optimal performance of your investment.</p>
+            </div>
+            <div class="col-lg-3">
+                <h4 class="mb-2 d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-id-verified me-2"></i><span>Secure & Transparent</span></h4>
+                <p class="section-text">Full legal compliance, transparent reporting, and secure investment structures protecting your capital.</p>
+            </div>
+              <div class="col-lg-3">
+                <h4 class="mb-2 d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-chip me-2"></i><span>Technology-Driven</span></h4>
+                <p class="section-text">Smart home automation and energy-efficient systems increase property values and rental yields.</p>
+              </div> 
+            </div>
+            <hr class="bg-white">
           </div>
       </div>
   </section>
 
   <!-- Investment Process Section -->
-  <section class="content-section-alt">
+  <!-- <section class="content-section-alt">
       <div class="container">
           <h2 class="section-title mb-4">Investment Process</h2>
           <p class="section-subtitle mb-5">
@@ -348,7 +306,7 @@
               </div>
           </div>
       </div>
-  </section>
+  </section> -->
 
   <!-- Testimonials Section -->
   <section class="content-section">
