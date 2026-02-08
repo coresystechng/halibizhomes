@@ -31,6 +31,11 @@
         padding-bottom: 4px;
         transition: color .2s ease;
       }
+
+      .main-navbar .nav-link.active {
+        color: #B85042 !important;
+        font-weight: bold !important;
+      }
       .main-navbar .nav-link::after{
         content: "";
         position: absolute;
@@ -164,7 +169,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
         <div class="container">
           <a class="navbar-brand d-none d-md-block" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
-          <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
+          <a class="navbar-brand d-md-none" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                <i class="hgi hgi-stroke hgi-more-02 text-white p-2"></i>
             </button>
@@ -178,7 +183,7 @@
                       •
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" href="../projects.html">Projects</a>
+                      <a class="nav-link active" href="../projects.html">Projects</a>
                     </li>
                     <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
                       •
@@ -198,12 +203,13 @@
     </nav>
 
     <div class="container">
-        <div class="row">
-            <div class="col-lg-8">
-                <div class="d-flex align-items-center mb-3">
-                    <h1 class="hero-title me-3">Halibiz Mall</h1>
-                    <span class="status-upcoming">COMING SOON</span>
+        <div class="row mt-5 mt-md-0">
+            <div class="col-lg-8 mt-5 mt-md-0">
+                <div class="d-flex align-items-center mt-5 mt-md-0">
+                  <h1 class="hero-title">Halibiz Mall</h1>
+                  <span class="badge bg-secondary d-none d-md-block ms-4">CONSTRUCTION</span>
                 </div>
+                <p class="badge bg-secondary d-md-none">CONSTRUCTION</p>
                 <p class="hero-subtitle">
                     Premier commercial complex featuring modern retail spaces, entertainment facilities, and business centers in the heart of Abuja.
                 </p>
@@ -219,7 +225,7 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-8">
-          <h2 class="section-title mb-4">Project Overview</h2>
+          <h2 class="section-title text-secondary mb-4">Project Overview</h2>
           <p class="section-text mb-4">
             Halibiz Mall represents a new paradigm in commercial development, combining world-class retail spaces with entertainment facilities and business centers. This ambitious project is designed to become Abuja's premier shopping and business destination, offering an unparalleled experience for visitors and tenants alike.
           </p>
@@ -227,29 +233,29 @@
             Strategically located in a high-traffic area, the mall will feature over 150 retail outlets, a multiplex cinema, food court, and modern office spaces. The development incorporates cutting-edge technology, sustainable design principles, and flexible layouts to accommodate the evolving needs of modern businesses and consumers.
           </p>
           
-          <h3 class="text-primary mb-4">Key Features</h3>
+          <h3 class="text-primary mb-4 text-secondary">Key Features</h3>
           <div class="row g-4">
             <div class="col-md-6">
               <div class="feature-highlight">
-                <h4 class="text-primary mb-3"><i class="bi bi-shop me-2"></i>Premium Retail Spaces</h4>
+                <h4 class="text-primary mb-3 text-secondary"><i class="bi bi-shop me-2"></i>Premium Retail Spaces</h4>
                 <p>Over 150 retail outlets with flexible floor plans, modern fixtures, and high foot traffic potential for optimal business performance.</p>
               </div>
             </div>
             <div class="col-md-6">
               <div class="feature-highlight">
-                <h4 class="text-primary mb-3"><i class="bi bi-film me-2"></i>Entertainment Complex</h4>
+                <h4 class="text-primary mb-3 text-secondary"><i class="bi bi-film me-2"></i>Entertainment Complex</h4>
                 <p>State-of-the-art multiplex cinema, gaming zones, and family entertainment centers creating a complete leisure destination.</p>
               </div>
             </div>
             <div class="col-md-6">
               <div class="feature-highlight">
-                <h4 class="text-primary mb-3"><i class="bi bi-building me-2"></i>Business Center</h4>
+                <h4 class="text-primary mb-3 text-secondary"><i class="bi bi-building me-2"></i>Business Center</h4>
                 <p>Modern office spaces, conference facilities, and business lounges designed for corporate excellence and productivity.</p>
               </div>
             </div>
             <div class="col-md-6">
               <div class="feature-highlight">
-                <h4 class="text-primary mb-3"><i class="bi bi-palette me-2"></i>Food & Dining</h4>
+                <h4 class="text-primary mb-3 text-secondary"><i class="bi bi-palette me-2"></i>Food & Dining</h4>
                 <p>Diverse food court with international cuisines, fine dining restaurants, and casual cafes catering to all tastes and preferences.</p>
               </div>
             </div>
@@ -258,9 +264,9 @@
         
         <div class="col-lg-4">
           <div class="feature-highlight">
-            <h3 class="text-primary mb-4">Quick Facts</h3>
+            <h3 class="text-primary mb-4 text-secondary">Quick Facts</h3>
             <div class="spec-item">
-              <div class="spec-icon">
+              <div class="spec-icon text-secondary">
                 <i class="bi bi-building"></i>
               </div>
               <div>
@@ -269,7 +275,7 @@
               </div>
             </div>
             <div class="spec-item">
-              <div class="spec-icon">
+              <div class="spec-icon text-secondary">
                 <i class="bi bi-shop"></i>
               </div>
               <div>
@@ -278,7 +284,7 @@
               </div>
             </div>
             <div class="spec-item">
-              <div class="spec-icon">
+              <div class="spec-icon text-secondary">
                 <i class="bi bi-car-front"></i>
               </div>
               <div>
@@ -287,7 +293,7 @@
               </div>
             </div>
             <div class="spec-item">
-              <div class="spec-icon">
+              <div class="spec-icon text-secondary">
                 <i class="bi bi-geo-alt"></i>
               </div>
               <div>
@@ -298,12 +304,12 @@
           </div>
           
           <div class="feature-highlight mt-4">
-            <h4 class="text-primary mb-3">Investment Highlights</h4>
+            <h4 class="text-primary mb-3 text-secondary">Investment Highlights</h4>
             <ul class="list-unstyled">
-              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>High rental yield potential</li>
-              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Prime commercial location</li>
-              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Growing retail demand</li>
-              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Mixed-use revenue streams</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-secondary me-2"></i>High rental yield potential</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-secondary me-2"></i>Prime commercial location</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-secondary me-2"></i>Growing retail demand</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-secondary me-2"></i>Mixed-use revenue streams</li>
             </ul>
           </div>
         </div>
@@ -314,7 +320,7 @@
   <!-- Gallery Section -->
   <section class="content-section-alt">
     <div class="container">
-      <h2 class="section-title mb-5">Project Gallery</h2>
+      <h2 class="section-title mb-5 text-secondary">Project Gallery</h2>
       <div class="row g-4">
         <div class="col-lg-7 col-md-6">
           <div class="gallery-item">
@@ -348,12 +354,12 @@
   <!-- Specifications -->
   <section class="project-details">
     <div class="container">
-      <h2 class="section-title mb-5">Technical Specifications</h2>
+      <h2 class="section-title mb-5 text-secondary">Technical Specifications</h2>
       <div class="row">
         <div class="col-lg-6">
-          <h3 class="text-primary mb-4">Building Specifications</h3>
+          <h3 class="text-primary mb-4 text-secondary">Building Specifications</h3>
           <div class="spec-item">
-            <div class="spec-icon">
+            <div class="spec-icon text-secondary">
               <i class="bi bi-rulers"></i>
             </div>
             <div>
@@ -362,7 +368,7 @@
             </div>
           </div>
           <div class="spec-item">
-            <div class="spec-icon">
+            <div class="spec-icon text-secondary">
               <i class="bi bi-layers"></i>
             </div>
             <div>
@@ -371,8 +377,8 @@
             </div>
           </div>
           <div class="spec-item">
-            <div class="spec-icon">
-              <i class="bi bi-elevator"></i>
+            <div class="spec-icon text-secondary">
+              <i class="hgi hgi-stroke hgi-carousel-vertical"></i>
             </div>
             <div>
               <h5 class="mb-1">8 Elevators</h5>
@@ -380,7 +386,7 @@
             </div>
           </div>
           <div class="spec-item">
-            <div class="spec-icon">
+            <div class="spec-icon text-secondary">
               <i class="bi bi-lightning-charge"></i>
             </div>
             <div>
@@ -391,7 +397,7 @@
         </div>
         
         <div class="col-lg-6">
-          <h3 class="text-primary mb-4">Map Location</h3>
+          <h3 class="text-primary mb-4 text-secondary">Map Location</h3>
           <div class="map-wrapper mt-3">
             <div class="ratio ratio-16x9 rounded-4 overflow-hidden">
               <iframe
@@ -414,12 +420,12 @@
   <section class="project-details content-section-alt">
     <div class="container">
       <div class="text-center">
-        <h2 class="section-title mb-4">Invest in Halibiz Mall?</h2>
+        <h2 class="section-title mb-4 text-secondary">Invest in Halibiz Mall?</h2>
         <p class="section-subtitle mx-auto text-center mb-5">
           Be part of Abuja's premier commercial destination. Contact us to learn about retail space leasing and investment opportunities.
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-          <a href="../contact.html" class="btn btn-primary btn-lg px-4 py-3">
+          <a href="../contact.html" class="btn btn-secondary btn-lg px-4 py-3">
             <i class="bi bi-calendar-check me-2"></i>Schedule Tour
           </a>
           <a href="../investment.html" class="btn btn-outline-light btn-lg px-4 py-3">

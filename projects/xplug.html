@@ -31,6 +31,12 @@
         padding-bottom: 4px;
         transition: color .2s ease;
       }
+
+      .main-navbar .nav-link.active {
+        color: #B85042 !important;
+        font-weight: bold !important;
+      }
+
       .main-navbar .nav-link::after{
         content: "";
         position: absolute;
@@ -164,7 +170,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
         <div class="container">
           <a class="navbar-brand d-none d-md-block" href="../index.html"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
-          <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
+          <a class="navbar-brand d-md-none" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                <i class="hgi hgi-stroke hgi-more-02 text-white p-2"></i>
             </button>
@@ -178,7 +184,7 @@
                       •
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" href="../projects.html">Projects</a>
+                      <a class="nav-link active" href="../projects.html">Projects</a>
                     </li>
                     <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
                       •
@@ -198,12 +204,13 @@
     </nav>
 
     <div class="container">
-        <div class="row">
-            <div class="col-lg-8">
-                <div class="d-flex align-items-center mb-3">
-                    <h1 class="hero-title me-3">Halibiz XPLUG</h1>
-                    <span class="status-completed">COMPLETED</span>
-                </div>
+        <div class="row mt-5 mt-md-0">
+            <div class="col-lg-8 mt-5 mt-md-0">
+                <div class="d-flex align-items-center mt-5 mt-md-0">
+                    <h1 class="hero-title">Halibiz XPLUG</h1>
+                    <span class="status-completed d-none d-md-block ms-4">COMPLETED</span>
+                  </div>
+                  <p class="badge bg-primary d-md-none">COMPLETED</p>
                 <p class="hero-subtitle">
                     Modern office space featuring smart infrastructure and modular layouts designed for high-efficiency professional use.
                 </p>
@@ -384,7 +391,7 @@
               <i class="hgi hgi-stroke hgi-carousel-vertical"></i>
             </div>
             <div>
-              <h5 class="mb-1">1 Elevator</h5>
+              <h5 class="mb-1">Elevator</h5>
               <p class="mb-0 opacity-75">High-Speed Access</p>
             </div>
           </div>
