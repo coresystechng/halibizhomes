@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halibiz Mall - Premier Commercial Complex | Halibiz Flexible & Smart Homes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+    <link rel="shortcut icon" href="../assets/images/logo/logo_cropped.ico" type="image/x-icon">
+    
+    <style>
+      .hero-section {
+        position: relative;
+        height: 70vh;
+        width: 100%;
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,1)), url('../assets/images/projects/2151551214.jpg') no-repeat center center;
+        background-size: cover;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2rem 0;
+      }
+
+      /* Underline Effect on Nav Links on Hover */
+      .main-navbar .nav-link{
+        position: relative;
+        display: inline-block;
+        padding-bottom: 4px;
+        transition: color .2s ease;
+      }
+      .main-navbar .nav-link::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s ease;
+      }
+      .main-navbar .nav-link:hover::after,
+      .main-navbar .nav-link:focus::after{
+        transform: scaleX(1);
+      }
+      
+      .project-details {
+        color: white;
+        padding: 4rem 0;
+      }
+      
+      .feature-highlight {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+      }
+      
+      .feature-highlight:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+      
+      .spec-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+      
+      .spec-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+      
+      .spec-icon {
+        width: 50px;
+        height: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        font-size: 1.2rem;
+        color: var(--bg-primary);
+      }
+      
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .gallery-item:hover {
+        transform: scale(1.02);
+      }
+      
+      .gallery-item img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: all 0.3s ease;
+      }
+      
+      .gallery-item:hover img {
+        filter: brightness(1.1);
+      }
+      
+      .timeline-item {
+        position: relative;
+        padding-left: 3rem;
+        margin-bottom: 2rem;
+      }
+      
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--bg-primary);
+      }
+      
+      .timeline-dot {
+        position: absolute;
+        left: -5px;
+        top: 0;
+        width: 12px;
+        height: 12px;
+        background: var(--bg-primary);
+        border-radius: 50%;
+        border: 2px solid #000;
+      }
+      
+      .status-upcoming {
+        background: var(--bg-secondary);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+    </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<header>
+  <section class="hero-section">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
+        <div class="container">
+          <a class="navbar-brand d-none d-md-block" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
+          <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+               <i class="hgi hgi-stroke hgi-more-02 text-white p-2"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav align-items-end align-items-lg-center ms-lg-4">
+                    <li class="nav-item">
+                      <a class="nav-link" href="../about.html">About Us</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../investment.html">Investments</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                        •
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="../contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="d-flex align-items-center mb-3">
+                    <h1 class="hero-title me-3">Halibiz Mall</h1>
+                    <span class="status-upcoming">COMING SOON</span>
+                </div>
+                <p class="hero-subtitle">
+                    Premier commercial complex featuring modern retail spaces, entertainment facilities, and business centers in the heart of Abuja.
+                </p>
+            </div>
+        </div>
+    </div>
+  </section>
+</header>
+
+<main>
+  <!-- Project Overview -->
+  <section class="project-details">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <h2 class="section-title mb-4">Project Overview</h2>
+          <p class="section-text mb-4">
+            Halibiz Mall represents a new paradigm in commercial development, combining world-class retail spaces with entertainment facilities and business centers. This ambitious project is designed to become Abuja's premier shopping and business destination, offering an unparalleled experience for visitors and tenants alike.
+          </p>
+          <p class="section-text mb-4">
+            Strategically located in a high-traffic area, the mall will feature over 150 retail outlets, a multiplex cinema, food court, and modern office spaces. The development incorporates cutting-edge technology, sustainable design principles, and flexible layouts to accommodate the evolving needs of modern businesses and consumers.
+          </p>
+          
+          <h3 class="text-primary mb-4">Key Features</h3>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="feature-highlight">
+                <h4 class="text-primary mb-3"><i class="bi bi-shop me-2"></i>Premium Retail Spaces</h4>
+                <p>Over 150 retail outlets with flexible floor plans, modern fixtures, and high foot traffic potential for optimal business performance.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-highlight">
+                <h4 class="text-primary mb-3"><i class="bi bi-film me-2"></i>Entertainment Complex</h4>
+                <p>State-of-the-art multiplex cinema, gaming zones, and family entertainment centers creating a complete leisure destination.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-highlight">
+                <h4 class="text-primary mb-3"><i class="bi bi-building me-2"></i>Business Center</h4>
+                <p>Modern office spaces, conference facilities, and business lounges designed for corporate excellence and productivity.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-highlight">
+                <h4 class="text-primary mb-3"><i class="bi bi-palette me-2"></i>Food & Dining</h4>
+                <p>Diverse food court with international cuisines, fine dining restaurants, and casual cafes catering to all tastes and preferences.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4">
+          <div class="feature-highlight">
+            <h3 class="text-primary mb-4">Quick Facts</h3>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="bi bi-building"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">5 Floors</h5>
+                <p class="mb-0 opacity-75">Mixed-Use Complex</p>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="bi bi-shop"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">150+ Shops</h5>
+                <p class="mb-0 opacity-75">Retail Outlets</p>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="bi bi-car-front"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">500+ Parking</h5>
+                <p class="mb-0 opacity-75">Spacious Parking</p>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Central Abuja</h5>
+                <p class="mb-0 opacity-75">Prime Location</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="feature-highlight mt-4">
+            <h4 class="text-primary mb-3">Investment Highlights</h4>
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>High rental yield potential</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Prime commercial location</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Growing retail demand</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Mixed-use revenue streams</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="content-section-alt">
+    <div class="container">
+      <h2 class="section-title mb-5">Project Gallery</h2>
+      <div class="row g-4">
+        <div class="col-lg-7 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/2151551214.jpg" alt="Halibiz Mall Exterior Rendering">
+          </div>
+        </div>
+        <div class="col-lg-5 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/2150528537.jpg" alt="Modern Shopping Interior">
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/1790.jpg" alt="Food Court Area">
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/2151349283.jpg" alt="Entertainment Zone">
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/2150528537.jpg" alt="Business Center">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specifications -->
+  <section class="project-details">
+    <div class="container">
+      <h2 class="section-title mb-5">Technical Specifications</h2>
+      <div class="row">
+        <div class="col-lg-6">
+          <h3 class="text-primary mb-4">Building Specifications</h3>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <i class="bi bi-rulers"></i>
+            </div>
+            <div>
+              <h5 class="mb-1">25,000 sqm</h5>
+              <p class="mb-0 opacity-75">Total Building Area</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <i class="bi bi-layers"></i>
+            </div>
+            <div>
+              <h5 class="mb-1">5 Floors</h5>
+              <p class="mb-0 opacity-75">Ground + Four Upper</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <i class="bi bi-elevator"></i>
+            </div>
+            <div>
+              <h5 class="mb-1">8 Elevators</h5>
+              <p class="mb-0 opacity-75">High-Speed Access</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <i class="bi bi-lightning-charge"></i>
+            </div>
+            <div>
+              <h5 class="mb-1">Backup Power</h5>
+              <p class="mb-0 opacity-75">24/7 Power Supply</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6">
+          <h3 class="text-primary mb-4">Map Location</h3>
+          <div class="map-wrapper mt-3">
+            <div class="ratio ratio-16x9 rounded-4 overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps?q=Central+Business+District+Abuja+Nigeria&output=embed"
+                style="border:0;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="mt-2 mb-0">
+              <a href="https://www.google.com/maps/search/?api=1&query=Central+Business+District+Abuja+Nigeria" target="_blank" rel="noopener" class="text-white text-decoration-underline">Open in Google Maps <i class="bi bi-link-45deg ms-1"></i></a>
+            </p>
+          </div>
+        </div>
+         
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="project-details content-section-alt">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title mb-4">Invest in Halibiz Mall?</h2>
+        <p class="section-subtitle mx-auto text-center mb-5">
+          Be part of Abuja's premier commercial destination. Contact us to learn about retail space leasing and investment opportunities.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="../contact.html" class="btn btn-primary btn-lg px-4 py-3">
+            <i class="bi bi-calendar-check me-2"></i>Schedule Tour
+          </a>
+          <a href="../investment.html" class="btn btn-outline-light btn-lg px-4 py-3">
+            <i class="bi bi-graph-up me-2"></i>Investment Info
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="text-white">
+  <section class="content-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="contact-info">
+                    <h4>Halibiz Flexible & Smart Homes</h4>
+                    <p>Providing sustainable, secure, and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center">
+                        <a href="../contact.html" class="btn btn-outline-light p-3 d-flex align-items-center">
+                          <span>Get Started <i class="bi bi-arrow-right ms-2"></i></span>
+                        </a>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-lg-7">
+                  <div class="contact-links">
+                <h4 class="d-md-none mt-2">Quick Links</h4>
+                <div class="row">
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="../about.html" class="text-white text-decoration-none underline-on-hover">Company</a></li>
+                      <li class="mb-2"><a href="../projects.html" class="text-white text-decoration-none underline-on-hover">Projects</a></li>
+                      <li class="mb-2"><a href="../contact.html" class="text-white text-decoration-none underline-on-hover">Book an Appointment</a></li>
+                      <li class="mb-2"><a href="../investment.html" class="text-white text-decoration-none underline-on-hover">Investment Opportunities</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="../resources.html" class="text-white text-decoration-none underline-on-hover">Resources</a></li>
+                      <li class="mb-2"><a href="../privacy-policy.html" class="text-white text-decoration-none underline-on-hover">Privacy Policy</a></li>
+                      <li class="mb-2"><a href="../terms-of-use.html" class="text-white text-decoration-none underline-on-hover">Terms of Use</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-white text-decoration-none underline-on-hover" aria-label="Instagram">Instagram</a></li>
+                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-white text-decoration-none underline-on-hover" aria-label="Facebook">Facebook</a></li>
+                    </ul>                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+  </section>
+
+  <div class="text-center container py-4">
+      <hr>
+        <p class="mb-0">&copy; 2026 Halibiz Flexible Homes. All rights reserved. <br class="d-md-none"> Built by <a class="text-white" href="https://coresystech.ng">CORE-TECH <i class="bi bi-link-45deg"></i></a></p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
