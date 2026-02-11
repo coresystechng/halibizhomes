@@ -427,7 +427,7 @@
         left: 0;
         right: 0;
         z-index: 1030;
-        background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.7));
+        background: var(--nav-bg);
         backdrop-filter: blur(12px);
     }
     .hero-section {
