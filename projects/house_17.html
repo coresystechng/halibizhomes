@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House 17 - Premium Residential Project | Halibiz Flexible & Smart Homes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+    <link rel="shortcut icon" href="../assets/images/logo/logo_cropped.ico" type="image/x-icon">
+    
+    <style>
+    :root {
+        --bg-color: #f8f9fa;
+      --text-color: #343a40;
+        --overlay-color: linear-gradient(rgba(255,255,255,0.0), rgba(255,255,255,0.2), rgba(255,255,255,1));
+      }
+
+      [data-theme="dark"] {
+        --bg-color: #000000;
+        --text-color: #f8f9fa;
+        --overlay-color: linear-gradient(rgba(0,0,0,0.0), rgba(0,0,0,0.5), rgba(0,0,0,1)); /* dark overlay */
+      }
+
+      .hero-section {
+        position: relative;
+        height: 60vh;
+        width: 100%;
+        background:
+          var(--overlay-color),
+          url('../assets/images/projects/IMG_7831.PNG') center center / cover no-repeat;
+        color: var(--text-color);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2rem 0;
+      }
+
+      /* Underline Effect on Nav Links on Hover */
+      .main-navbar .nav-link{
+        position: relative;
+        display: inline-block;
+        padding-bottom: 4px;
+        transition: color .2s ease;
+      }
+
+      .main-navbar .nav-link.active {
+        color: #B85042 !important;
+        font-weight: bold !important;
+      }
+      .main-navbar .nav-link::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s ease;
+      }
+      .main-navbar .nav-link:hover::after,
+      .main-navbar .nav-link:focus::after{
+        transform: scaleX(1);
+      }
+      
+      .project-details {
+        color: var(--text-color);
+        padding: 4rem 0;
+      }
+      
+      .feature-highlight {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+      }
+      
+      .feature-highlight:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+      
+      .spec-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+      
+      .spec-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+      
+      .spec-icon {
+        width: 50px;
+        height: 50px;
+        border: 1px solid var(--text-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        font-size: 1.2rem;
+        color: var(--bg-primary);
+      }
+      
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .gallery-item:hover {
+        transform: scale(1.02);
+      }
+      
+      .gallery-item img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: all 0.3s ease;
+      }
+      
+      .gallery-item:hover img {
+        filter: brightness(1.1);
+      }
+      
+      .timeline-item {
+        position: relative;
+        padding-left: 3rem;
+        margin-bottom: 2rem;
+      }
+      
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--bg-primary);
+      }
+      
+      .timeline-dot {
+        position: absolute;
+        left: -5px;
+        top: 0;
+        width: 12px;
+        height: 12px;
+        background: var(--bg-primary);
+        border-radius: 50%;
+        border: 2px solid #000;
+      }
+      
+      .status-completed {
+        background: var(--bg-primary);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+    </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<header>
+  <section class="hero-section">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
+        <div class="container">
+          <a class="navbar-brand d-none d-md-block" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
+          <a class="navbar-brand d-md-none" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+               <i class="hgi hgi-stroke hgi-more-02 text-white p-2"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav align-items-end align-items-lg-center ms-lg-4">
+                    <li class="nav-item">
+                      <a class="nav-link" href="../about.html">About Us</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link active" href="../projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                      •
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="../investment.html">Investments</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                        •
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="../contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row mt-5 mt-md-0">
+            <div class="col-lg-8 mt-5 mt-md-0">
+                <div class="d-flex align-items-center mb-3 mt-5 mt-md-0">
+                    <h1 class="hero-title me-3">House 17</h1>
+                    <span class="status-completed">COMPLETED</span>
+                </div>
+                <p class="hero-subtitle">
+                    Elegant residential masterpiece combining modern architecture with sustainable living in a prime location.
+                </p>
+            </div>
+        </div>
+    </div>
+  </section>
+</header>
+
+<main>
+  <!-- Project Overview -->
+  <section class="project-details">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <h2 class="section-title mb-4">Project Overview</h2>
+          <p class="section-text mb-4">
+            House 17 stands as a testament to innovative residential design, seamlessly blending contemporary aesthetics with functional living spaces. This exceptional property offers a unique combination of luxury, comfort, and sustainability, setting new standards in modern housing.
+          </p>
+          <p class="section-text mb-4">
+            Designed with meticulous attention to detail, House 17 features spacious interiors, natural lighting optimization, and energy-efficient systems. The property represents the perfect balance between sophisticated urban living and environmental responsibility, making it an ideal choice for the modern homeowner.
+          </p>
+          
+          <h3 class="text-primary mb-4">Key Features</h3>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="feature-highlight">
+                <h4 class="text-primary mb-3"><i class="bi bi-house-heart me-2"></i>Modern Design</h4>
+                <p>Contemporary architectural design with open-plan living spaces and premium finishes throughout.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-highlight">
+                <h4 class="text-primary mb-3"><i class="bi bi-tree me-2"></i>Sustainable Living</h4>
+                <p>Eco-friendly features including rainwater harvesting, solar panels, and energy-efficient systems.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-highlight">
+                <h4 class="text-primary mb-3"><i class="bi bi-shield-lock me-2"></i>Advanced Security</h4>
+                <p>State-of-the-art security system with smart locks, surveillance cameras, and 24/7 monitoring.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-highlight">
+                <h4 class="text-primary mb-3"><i class="bi bi-wind me-2"></i>Smart Climate</h4>
+                <p>Intelligent climate control system with automated temperature regulation and air quality monitoring.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4">
+          <div class="feature-highlight">
+            <h3 class="text-primary mb-4">Quick Facts</h3>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="bi bi-house"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">5 Bedrooms</h5>
+                <p class="mb-0 opacity-75">Luxury Living Spaces</p>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="bi bi-rulers"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">380 sqm</h5>
+                <p class="mb-0 opacity-75">Total Area</p>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="bi bi-car-front"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">3 Car Parks</h5>
+                <p class="mb-0 opacity-75">Secure Parking</p>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <div>
+                <h5 class="mb-1">Asokoro District</h5>
+                <p class="mb-0 opacity-75">Premium Location</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="feature-highlight mt-4">
+            <h4 class="text-primary mb-3">Investment Highlights</h4>
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Prime real estate value</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Strong appreciation potential</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>High rental demand</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Sustainable design premium</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="content-section-alt">
+    <div class="container">
+      <h2 class="section-title mb-5">Project Gallery</h2>
+      <div class="row g-4">
+        <div class="col-lg-7 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/IMG_5641.jpg" alt="House 17 Exterior View">
+          </div>
+        </div>
+        <div class="col-lg-5 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/IMG_5641.jpg" alt="Living Room Interior">
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/IMG_5641.jpg" alt="Modern Kitchen">
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/IMG_5641.jpg" alt="Master Bedroom">
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-item">
+            <img src="../assets/images/projects/IMG_5641.jpg" alt="Luxury Bathroom">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specifications -->
+  <section class="project-details">
+    <div class="container">
+      <h2 class="section-title mb-5">Technical Specifications</h2>
+      <div class="row">
+        <div class="col-lg-6">
+          <h3 class="text-primary mb-4">Property Specifications</h3>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <i class="bi bi-layers"></i>
+            </div>
+            <div>
+              <h5 class="mb-1">2 Floors</h5>
+              <p class="mb-0 opacity-75">Ground + Upper Level</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <i class="bi bi-droplet-half"></i>
+            </div>
+            <div>
+              <h5 class="mb-1">Rainwater System</h5>
+              <p class="mb-0 opacity-75">Sustainable Water Management</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <i class="bi bi-sun"></i>
+            </div>
+            <div>
+              <h5 class="mb-1">Solar Panels</h5>
+              <p class="mb-0 opacity-75">Clean Energy Solution</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <i class="bi bi-wifi"></i>
+            </div>
+            <div>
+              <h5 class="mb-1">Smart Home</h5>
+              <p class="mb-0 opacity-75">Fully Integrated System</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6">
+          <h3 class="text-primary mb-4">Map Location</h3>
+          <div class="map-wrapper mt-3">
+            <div class="ratio ratio-16x9 rounded-4 overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps?q=Asokoro+District+Abuja+Nigeria&output=embed"
+                style="border:0;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="mt-2 mb-0">
+              <a href="https://www.google.com/maps/search/?api=1&query=Asokoro+District+Abuja+Nigeria" target="_blank" rel="noopener" class="text-white text-decoration-underline">Open in Google Maps <i class="bi bi-link-45deg ms-1"></i></a>
+            </p>
+          </div>
+        </div>
+         
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="project-details content-section-alt">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title mb-4">Interested in House 17?</h2>
+        <p class="section-subtitle mx-auto text-center mb-5">
+          Contact us to schedule a viewing or learn more about this exceptional property.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="../contact.html" class="btn btn-primary btn-lg px-4 py-3">
+            <i class="bi bi-calendar-check me-2"></i>Schedule Viewing
+          </a>
+          <a href="../investment.html" class="btn btn-outline-primary btn-lg px-4 py-3">
+            <i class="bi bi-graph-up me-2"></i>Investment Info
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="text-white">
+  <section class="content-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="contact-info">
+                    <h4>Halibiz Flexible & Smart Homes</h4>
+                    <p>Providing sustainable, secure, and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center">
+                        <a href="contact.html" class="btn btn-outline-primary p-3 d-flex align-items-center">
+                          <span>Get Started <i class="bi bi-arrow-right ms-2"></i></span>
+                        </a>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-lg-7">
+                  <!-- Map or contact form placeholder -->
+              <div class="contact-links">
+                <h4 class="d-md-none mt-2 text-primary">Quick Links</h4>
+                <div class="row g-4 g-lg-0">
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="../about.html" class="text-color text-decoration-none underline-on-hover">Company</a></li>
+                      <li class="mb-2"><a href="../projects.html" class="text-color text-decoration-none underline-on-hover">Projects</a></li>
+                      <li class="mb-2"><a href="../contact.html" class="text-color text-decoration-none underline-on-hover">Book an Appointment</a></li>
+                      <li class="mb-2"><a href="../investment.html" class="text-color text-decoration-none underline-on-hover">Investment Opportunities</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="../resources.html" class="text-color text-decoration-none underline-on-hover">Resources</a></li>
+                      <li class="mb-2"><a href="../privacy-policy.html" class="text-color text-decoration-none underline-on-hover">Privacy Policy</a></li>
+                      <li class="mb-2"><a href="../terms-of-use.html" class="text-color text-decoration-none underline-on-hover">Terms of Use</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Instagram">Instagram</a></li>
+                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook">Facebook</a></li>
+                    </ul>                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+  </section>
+
+  <div class="text-center container py-4">
+      <hr class="text-color">
+        <p class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved. <br class="d-md-none"> Built by <a class="" href="https://coresystech.ng">CORE-TECH <i class="bi bi-link-45deg"></i></a></p>
+    </div>
+    
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span class="icon" id="themeIcon">
+        <i class="bi bi-moon-fill"></i>
+      </span>
+    </button>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/theme-toggle.js"></script>
+</body>
+</html>
