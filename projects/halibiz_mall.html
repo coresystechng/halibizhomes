@@ -11,13 +11,26 @@
     <link rel="shortcut icon" href="../assets/images/logo/logo_cropped.ico" type="image/x-icon">
     
     <style>
+          :root {
+        --bg-color: #f8f9fa;
+        --text-color: #343a40;
+        --overlay-color: linear-gradient(rgba(255,255,255,0.0), rgba(255,255,255,0.2), rgba(255,255,255,1));
+      }
+
+      [data-theme="dark"] {
+        --bg-color: #000000;
+        --text-color: #f8f9fa;
+        --overlay-color: linear-gradient(rgba(0,0,0,0.0), rgba(0,0,0,0.3), rgba(0,0,0,1)); /* dark overlay */
+      }
+
       .hero-section {
         position: relative;
         height: 70vh;
         width: 100%;
-        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,1)), url('../assets/images/projects/2151551214.jpg') no-repeat center center;
-        background-size: cover;
-        color: white;
+        background:
+          var(--overlay-color),
+          url('../assets/images/projects/2151551214.jpg') center center / cover no-repeat;
+        color: var(--text-color);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -54,12 +67,10 @@
       }
       
       .project-details {
-        color: white;
         padding: 4rem 0;
       }
       
       .feature-highlight {
-        background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 8px;
         padding: 2rem;
@@ -90,7 +101,7 @@
       .spec-icon {
         width: 50px;
         height: 50px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid var(--text-color);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -171,7 +182,7 @@
           <a class="navbar-brand d-none d-md-block" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
           <a class="navbar-brand d-md-none" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-               <i class="hgi hgi-stroke hgi-more-02 text-white p-2"></i>
+               <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="mainNav">
@@ -428,7 +439,7 @@
           <a href="../contact.html" class="btn btn-secondary btn-lg px-4 py-3">
             <i class="bi bi-calendar-check me-2"></i>Schedule Tour
           </a>
-          <a href="../investment.html" class="btn btn-outline-light btn-lg px-4 py-3">
+          <a href="../investment.html" class="btn btn-outline-secondary btn-lg px-4 py-3">
             <i class="bi bi-graph-up me-2"></i>Investment Info
           </a>
         </div>
@@ -447,35 +458,42 @@
                     <h4>Halibiz Flexible & Smart Homes</h4>
                     <p>Providing sustainable, secure, and modern housing solutions. </p>
                       <div class="contact-detail d-flex align-items-center">
-                        <a href="../contact.html" class="btn btn-outline-light p-3 d-flex align-items-center">
+                        <a href="../contact.html" class="btn btn-secondary p-3 d-flex align-items-center">
                           <span>Get Started <i class="bi bi-arrow-right ms-2"></i></span>
                         </a>
                       </div>
                   </div>
               </div>
               <div class="col-lg-7">
-                  <div class="contact-links">
-                <h4 class="d-md-none mt-2">Quick Links</h4>
-                <div class="row">
-                  <div class="col-md-4">
+                  <!-- Map or contact form placeholder -->
+              <div class="contact-links">
+                <h4 class="d-md-none mt-2 text-primary">Quick Links</h4>
+                <div class="row g-4 g-lg-0">
+                  <div class="col-md-2">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="../about.html" class="text-white text-decoration-none underline-on-hover">Company</a></li>
-                      <li class="mb-2"><a href="../projects.html" class="text-white text-decoration-none underline-on-hover">Projects</a></li>
-                      <li class="mb-2"><a href="../contact.html" class="text-white text-decoration-none underline-on-hover">Book an Appointment</a></li>
-                      <li class="mb-2"><a href="../investment.html" class="text-white text-decoration-none underline-on-hover">Investment Opportunities</a></li>
+                      <li class="mb-2"><a href="../index.html" class="text-color text-decoration-none underline-on-hover">Home</a></li>
+                      <li class="mb-2"><a href="../about.html" class="text-color text-decoration-none underline-on-hover">About Us</a></li>
+                      <li class="mb-2"><a href="../projects.html" class="text-color text-decoration-none underline-on-hover">Our Projects</a></li>
                     </ul>
                   </div>
                   <div class="col-md-4">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="../resources.html" class="text-white text-decoration-none underline-on-hover">Resources</a></li>
-                      <li class="mb-2"><a href="../privacy-policy.html" class="text-white text-decoration-none underline-on-hover">Privacy Policy</a></li>
-                      <li class="mb-2"><a href="../terms-of-use.html" class="text-white text-decoration-none underline-on-hover">Terms of Use</a></li>
+                      <li class="mb-2"><a href="../contact.html" class="text-color text-decoration-none underline-on-hover">What We Build</a></li>
+                      <li class="mb-2"><a href="../investment.html" class="text-color text-decoration-none underline-on-hover">Investment Opportunities</a></li>
+                      <li class="mb-2"><a href="../contact.html" class="text-color text-decoration-none underline-on-hover">Book an Appointment</a></li>
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-white text-decoration-none underline-on-hover" aria-label="Instagram">Instagram</a></li>
-                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-white text-decoration-none underline-on-hover" aria-label="Facebook">Facebook</a></li>
+                      <li class="mb-2"><a href="../resources.html" class="text-color text-decoration-none underline-on-hover">Resources</a></li>
+                      <li class="mb-2"><a href="../privacy-policy.html" class="text-color text-decoration-none underline-on-hover">Privacy Policy</a></li>
+                      <li class="mb-2"><a href="../terms-of-use.html" class="text-color text-decoration-none underline-on-hover">Terms of Use</a></li>
+                    </ul>                   
+                  </div>
+                  <div class="col-md-3">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Instagram">Instagram</a></li>
+                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook">Facebook</a></li>
                     </ul>                   
                   </div>
                 </div>
@@ -486,8 +504,8 @@
   </section>
 
   <div class="text-center container py-4">
-      <hr>
-        <p class="mb-0">&copy; 2026 Halibiz Flexible Homes. All rights reserved. <br class="d-md-none"> Built by <a class="text-white" href="https://coresystech.ng">CORE-TECH <i class="bi bi-link-45deg"></i></a></p>
+      <hr class="text-color">
+        <p class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved. <br class="d-md-none"> Built by <a class="" href="https://coresystech.ng">CORE-TECH <i class="bi bi-link-45deg"></i></a></p>
     </div>
     
     <!-- Theme Toggle Button -->
