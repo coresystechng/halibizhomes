@@ -20,7 +20,7 @@
       [data-theme="dark"] {
         --bg-color: #000000;
         --text-color: #f8f9fa;
-        --overlay-color: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,1)); /* dark overlay */
+        --overlay-color: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.2), rgba(0,0,0,1)); /* dark overlay */
       }
 
       .hero-section {
@@ -29,8 +29,7 @@
         width: 100%;
         background:
           var(--overlay-color),
-         url('./assets/images/hero/2151317280.jpg') center center / cover no-repeat;
-        color: var(--text-color);
+          url('./assets/images/hero/construction_site_3.jpg') center center / cover no-repeat;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -143,7 +142,7 @@
           <a class="navbar-brand d-none d-md-block" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
           <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
             <button class="navbar-toggler border-0 text-color" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-               <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
+              <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="mainNav">
@@ -186,14 +185,12 @@
             </div>
         </div>
     </div>
-
-    <div class="container hero-footer"></div>
   </section>
 </header>
 
 <main>
   <!-- Investment Overview Section -->
-  <section class="content-section-alt" id="opportunities">
+  <section class="content-section" id="opportunities">
       <div class="container">
           <h2 class="section-title mb-4">Investment Opportunities</h2>
           <p class="section-subtitle mb-5">
@@ -201,69 +198,180 @@
           </p>
           
           <div class="row g-4">
-              <!-- Residential Investment -->
+              <!-- Joint Venture -->
               <div class="col-lg-4 col-md-6">
                   <div class="investment-card border-primary">
                       <div class="investment-icon">
-                          <i class="hgi hgi-stroke hgi-electric-home-01"></i>
+                          <i class="hgi hgi-stroke hgi-agreement-01"></i>
                       </div>
-                      <h3 class="mb-3">Smart Residential</h3>
-                      <div class="roi-badge mb-3">18-22% Annual ROI</div>
+                      <h3 class="mb-3">Joint Venture</h3>
+                      <!-- <div class="roi-badge mb-3">20-25% Annual ROI</div> -->
                       <p class="section-text mb-3">
-                          Invest in premium smart apartments and terrace duplexes equipped with cutting-edge automation systems and sustainable energy solutions.
+                          Join us as a partner in our prime real estate projects, sharing in the financial and operational benefits.
                       </p>
                       <ul class="feature-list">
-                          <li>Minimum Investment: ₦10M</li>
-                          <li>2-3 year lock-in period</li>
-                          <li>Quarterly profit distribution</li>
-                          <li>Capital appreciation potential</li>
+                          <li>Referral program for co-investors</li>
+                          <li>Share in project returns</li>
+                          <li>Access to exclusive opportunities</li>
                       </ul>
-                      <a href="contact.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
+                      <button type="button" class="btn btn-primary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#jointVentureModal">Learn More 
+                        <i class="bi bi-arrow-right ms-2"></i>
+                      </button>
                   </div>
               </div>
 
-              <!-- Commercial Investment -->
+              <!-- Discount Pricing for Early Buy-in -->
               <div class="col-lg-4 col-md-6">
                   <div class="investment-card border-primary">
                       <div class="investment-icon">
-                          <i class="hgi hgi-stroke hgi-office-chair"></i>
+                          <i class="hgi hgi-stroke hgi-auto-conversations"></i>
                       </div>
-                      <h3 class="mb-3">Commercial Spaces</h3>
-                      <div class="roi-badge mb-3">20-25% Annual ROI</div>
+                      <h3 class="mb-3">Discount Pricing</h3>
+                      <!-- <div class="roi-badge mb-3">22-28% Annual ROI</div> -->
                       <p class="section-text mb-3">
-                          High-yield commercial office suites and retail spaces in prime Abuja locations with guaranteed long-term leases.
+                          Invest early and receive substantial discounts on your investment to lock in exceptional returns.
                       </p>
                       <ul class="feature-list">
-                          <li>Minimum Investment: ₦15M</li>
-                          <li>3-5 year lock-in period</li>
-                          <li>Monthly rental income</li>
-                          <li>Professional property management</li>
+                          <li>Early buy-in discounts</li>
+                          <li>Exclusive access to project updates</li>
+                          <li>Priority in leasing opportunities</li>
                       </ul>
-                      <a href="contact.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
+                      <button type="button" class="btn btn-primary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#discountPricingModal">Learn More 
+                        <i class="bi bi-arrow-right ms-2"></i>
+                      </button>
                   </div>
               </div>
 
-              <!-- Mixed-Use Investment -->
+              <!-- Realtor -->
               <div class="col-lg-4 col-md-6">
                   <div class="investment-card border-primary">
                       <div class="investment-icon">
-                          <i class="hgi hgi-stroke hgi-store-location-02"></i>
+                          <i class="hgi hgi-stroke hgi-document-validation"></i>
                       </div>
-                      <h3 class="mb-3">Mixed-Use Developments</h3>
-                      <div class="roi-badge mb-3">22-28% Annual ROI</div>
+                      <h3 class="mb-3">Realtor</h3>
+                      <!-- <div class="roi-badge mb-3">25-30% Annual ROI</div> -->
                       <p class="section-text mb-3">
-                          Diversified investment in mixed-use projects combining residential, commercial, and retail spaces for balanced returns.
+                          Become a Halibiz realtor and earn a commission on every successful sale on our properties.
                       </p>
                       <ul class="feature-list">
-                          <li>Minimum Investment: ₦20M</li>
-                          <li>4-5 year lock-in period</li>
-                          <li>Multiple income streams</li>
-                          <li>High growth potential</li>
+                          <li>Commission on successful sales</li>
+                          <li>Exclusive access to project updates</li>
+                          <li>Opportunities to refer clients</li>
                       </ul>
-                      <a href="contact.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
+                      <button type="button" class="btn btn-primary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#realtorModal">Learn More 
+                        <i class="bi bi-arrow-right ms-2"></i>
+                      </button>
                   </div>
               </div>
           </div>
+      </div>
+      <!-- Realtor Modal -->
+      <div class="modal fade" id="realtorModal" tabindex="-1" aria-labelledby="realtorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content bg-black text-color">
+            <div class="modal-header px-5">
+              <h5 class="modal-title" id="realtorModalLabel">Realtor Application</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-5 content-section-alt rounded-2 text-white">
+              <p>Complete the form below to get started.</p>
+              <form action="" target="_self" method="POST" enctype="multipart/form-data" id="realtorForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="entry.1829051686" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="entry.1829051686" name="entry.1829051686" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="entry.1129610357" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="entry.1129610357" name="entry.1129610357" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="entry.1230072881" class="form-label">Phone</label>
+                    <input type="tel" class="form-control" id="entry.1230072881" name="entry.1230072881" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="entry.1089088000" class="form-label">Residency</label>
+                    <input type="text" class="form-control" id="entry.1089088000" name="entry.1089088000" required>
+                  </div>
+                  <div class="col-md-12">
+                    <label for="entry.2020644379" class="form-label">Why do you want to become a realtor?</label>
+                    <textarea class="form-control" id="entry.2020644379" name="entry.2020644379" rows="3" required></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Submit</button>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Joint Venture Modal -->
+      <div class="modal fade" id="jointVentureModal" tabindex="-1" aria-labelledby="jointVentureModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content bg-black text-color">
+            <div class="modal-header px-5">
+              <h5 class="modal-title" id="jointVentureModalLabel">Joint Venture (JV)</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-5 content-section-alt rounded-2 text-white">
+              <h6 class="text-primary mb-2">Definition</h6>
+              <p>
+                A Joint Venture is a partnership between two or more parties who combine resources—such as land, capital, expertise, or networks—to develop and profit from a real estate project.
+              </p>
+
+              <h6 class="text-primary mb-2 mt-4">Key Features</h6>
+              <ul class="mb-0">
+                <li>Shared ownership of the project between partners.</li>
+                <li>Profits and risks are distributed based on agreed contribution ratios.</li>
+                <li>One party may provide land while another provides funding or development expertise.</li>
+                <li>Clearly defined legal agreement outlining roles, responsibilities, and profit-sharing.</li>
+                <li>Suitable for large-scale developments such as estates, commercial buildings, or mixed-use projects.</li>
+                <li>Reduces individual financial burden by spreading costs among partners.</li>
+                <li>Encourages strategic collaboration and faster project execution.</li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <a href="contact.html" class="btn btn-primary">Contact Us</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discount Pricing Modal -->
+      <div class="modal fade" id="discountPricingModal" tabindex="-1" aria-labelledby="discountPricingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content bg-black text-color">
+            <div class="modal-header px-5">
+              <h5 class="modal-title" id="discountPricingModalLabel">Discounts on Early Buy-In</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-5 content-section-alt rounded-2 text-white">
+              <h6 class="text-primary mb-2">Definition</h6>
+              <p>
+                Early Buy-In allows investors or buyers to purchase property at a reduced price before or during early stages of development.
+              </p>
+
+              <h6 class="text-primary mb-2 mt-4">Key Features</h6>
+              <ul class="mb-0">
+                <li>Lower entry price compared to market value at completion.</li>
+                <li>Higher potential return on investment as property appreciates during development.</li>
+                <li>Flexible payment plans often available at pre-launch stages.</li>
+                <li>Priority selection of prime plots or units.</li>
+                <li>Secures property before public price increases.</li>
+                <li>Ideal for long-term investors seeking capital appreciation.</li>
+                <li>Encourages early commitment and investor confidence.</li>
+              </ul>
+            </div>
+            <div class="modal-footer">
+              <a href="contact.html" class="btn btn-primary">Contact Us</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
       </div>
   </section>
 
@@ -365,15 +473,15 @@
                           <i class="bi bi-quote" style="font-size: 2rem; color: #4CAF50;"></i>
                       </div>
                       <p class="section-text mb-3">
-                          "Investing with Halibiz has been one of my best financial decisions. The returns are consistent and the team is professional and transparent."
+                          "Investing in co-housing has been a fantastic experience. The community and shared spaces create a sense of belonging."
                       </p>
                       <div class="d-flex align-items-center">
                           <div class="investment-icon me-3" style="width: 40px; height: 40px; font-size: 1rem;">
                               <i class="hgi hgi-stroke hgi-user"></i>
                               </div>
                           <div>
-                              <h6 class="mb-0">Ahmed Ibrahim</h6>
-                              <small class="text-light-emphasis">Commercial Investor</small>
+                              <h6 class="mb-0">Chike Eke</h6>
+                              <small class="text-light-emphasis">Co-Housing Investor</small>
                           </div>
                       </div>
                   </div>
@@ -405,15 +513,15 @@
                           <i class="bi bi-quote" style="font-size: 2rem; color: #4CAF50;"></i>
                       </div>
                       <p class="section-text mb-3">
-                          "The mixed-use development investment provided diversified income streams. Excellent management and regular updates keep me confident."
+                          "The joint venture opportunity provided a great platform for financial returns. The team's expertise is impressive."
                       </p>
                       <div class="d-flex align-items-center">
                           <div class="investment-icon me-3" style="width: 40px; height: 40px; font-size: 1rem;">
                               <i class="hgi hgi-stroke hgi-user"></i>
                               </div>
                           <div>
-                              <h6 class="mb-0">Tunde Adebayo</h6>
-                              <small class="text-light-emphasis">Mixed-Use Investor</small>
+                              <h6 class="mb-0">Adeola Oluwole</h6>
+                              <small class="text-light-emphasis">Joint Venture Investor</small>
                           </div>
                       </div>
                   </div>
