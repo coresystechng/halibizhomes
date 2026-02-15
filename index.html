@@ -25,7 +25,7 @@
 
       .hero-section {
         position: relative;
-        height: 90vh;
+        height: 80vh;
         width: 100%;
         color: var(--text-color);
         display: flex;
@@ -201,6 +201,11 @@
       .main-navbar .nav-link:focus::after{
         transform: scaleX(1);
       }
+
+      .table > :not(caption) > * > * {
+        background-color: var(--section-alt-bg);
+        color: var(--text-color);
+      }
     </style>
 </head>
 <body>
@@ -218,11 +223,11 @@
         <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
       </div>
       <div class="carousel-inner">
-        <div class="carousel-item active" style="background-image: url('./assets/images/projects/IMG_6064.JPG')"></div>
-        <div class="carousel-item" style="background-image: url('./assets/images/projects/IMG_7953.JPG')"></div>
-        <div class="carousel-item" style="background-image: url('./assets/images/projects/IMG_7831.PNG')"></div>
-        <div class="carousel-item" style="background-image: url('./assets/images/hero/8234.jpg')"></div>
-        <div class="carousel-item" style="background-image: url('./assets/images/projects/IMG_5641.jpg')"></div>
+        <div class="carousel-item active" style="background-image: url('./assets/images/projects/site_4.JPG')"></div>
+        <div class="carousel-item" style="background-image: url('./assets/images/projects/xclusive_villas.jpg')"></div>
+        <div class="carousel-item" style="background-image: url('./assets/images/projects/Xplug_1.JPG')"></div>
+        <div class="carousel-item" style="background-image: url('./assets/images/hero/construction_site.jpg')"></div>
+        <div class="carousel-item" style="background-image: url('./assets/images/projects/House_17_3.PNG"></div>
       </div>
     </div>
 
@@ -280,85 +285,330 @@
 
 <main>
   <!-- Our Latest Offerings -->
-  <!-- Our Latest Offerings -->
   <section class="content-section">
       <div class="container">
           <h2 class="section-title mb-4">Our Latest Offerings</h2>
           <p class="section-subtitle mb-5">
-              Explore our premium projects that embody our commitment to innovation, sustainability, and smart living.
+              Explore our new and ongoing premium projects that embody our commitment to innovation, sustainability, and smart living.
           </p>
           <div class="row g-4">
               <!-- Project 1: XSPACE -->
-              <div class="col-12">
-                  <div class="project-card rounded-2">
-                      <div class="project-header">
-                        <img src="assets/images/projects/xspace/xspace_floor_plan_1.png" alt="" class="img-fluid rounded-2">
-                      </div>
-                      <div class="project-body p-4">
-                          <div class="d-flex align-items-center justify-content-between">
-                            <h3 class="mb-2">XSPACE</h3>
-                            <p class="mb-3"><span class="badge bg-white text-success">COMPLETED</span></p>
-                          </div>
-                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>3 Agege Crescent, Agege, Lagos</p>
-                          <p class="mb-3"><i class="bi bi-house me-1"></i>Terrace Duplex</p>
-                          <hr class="bg-white">
-                          <p class="section-text mb-3">
-                              XSPACE is a residential project that offers a luxurious lifestyle in a tranquil setting.
-                          </p>
-                          <a href="projects/xspace.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
-                      </div>
+              <div class="col-12 d-flex align-content-center my-2 my-md-5">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <img src="./assets/images/projects/xspace.jpeg" alt="" class="img-fluid rounded-2">
                   </div>
-              </div>
-              <!-- Project 2: XHUB -->
-              <div class="col-md-6">
-                  <div class="project-card rounded-2">
-                      <div class="project-header">
-                        <img src="assets/images/projects/xhub/" alt="" class="img-fluid rounded-2">
-                      </div>
-                      <div class="project-body p-4">
-                          <div class="d-flex align-items-center justify-content-between">
-                            <h3 class="mb-2">XHUB</h3>
-                            <p class="mb-3"><span class="badge bg-white text-success">COMPLETED</span></p>
+                  <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-between">
+                      <h3 class="mb-2">XSPACE By Halibiz</h3>
+                      <p class="mb-3"><span class="badge bg-warning text-dark">NOW SELLING!</span></p>
+                    </div>
+                    <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>No. 29 Lingu Crescent, off Aminu Kano Street, Wuse II, Abuja</p>
+                    <p class="mb-3"><i class="bi bi-house me-1"></i>Office & Workspaces</p>
+                    <hr class="bg-white">
+                    <p class="section-text mb-3">
+                        Occupying a highly sought-after address on Lingu Crescent, off the iconic Aminu Kano Street, XSPACE by Halibiz rises three floors above a full basement car park, delivering an exceptional volume of premium, technology-integrated office suites to one of the capital’s most vibrant and high-demand professional neighbourhoods.
+                    </p>
+                    <a href="projects/xspace.html" class="btn btn-sm btn-primary mt-3 me-2">Project Details <i class="bi bi-arrow-right ms-2"></i></a>
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-3 me-2" data-bs-toggle="modal" data-bs-target="#availabilityModal">
+                      See Availability<i class="bi bi-list ms-2"></i>
+                    </button>
+                    
+                    <!-- Modal -->
+                    <div class="modal fade" id="availabilityModal" tabindex="-1" aria-labelledby="availabilityModalLabel" aria-hidden="true">
+                      <div class="modal-dialog">
+                        <div class="modal-content bg-black text-color">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="availabilityModalLabel">Available Office Spaces</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                           </div>
-                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>28 Ademola Oniru Street, Ikeja, Lagos</p>
-                          <p class="mb-3"><i class="bi bi-house me-1"></i>Terrace Duplex</p>
-                          <hr class="bg-white">
-                          <p class="section-text mb-3">
-                              XHUB is a residential project that offers a luxurious lifestyle with smart home technology.
-                          </p>
-                          <a href="projects/xhub.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
-                      </div>
-                  </div>
-              </div>
-              <!-- Project 3: Halibiz Mall -->
-              <div class="col-md-6">
-                  <div class="project-card rounded-2">
-                      <div class="project-header">
-                        <img src="assets/images/projects/halibiz_mall/halibiz_mall_plan.JPG" alt="" class="img-fluid rounded-2">
-                      </div>
-                      <div class="project-body p-4">
-                          <div class="d-flex align-items-center justify-content-between">
-                            <h3 class="mb-2">Halibiz Mall</h3>
-                            <p class="mb-3"><span class="badge bg-white text-success">COMPLETED</span></p>
+                          <div class="modal-body ">
+                            <table class="table content-section-alt rounded-2 text-white">
+                              <thead>
+                                <tr>
+                                  <th scope="col">Floor</th>
+                                  <th scope="col">Allocation</th>
+                                  <th scope="col">Dimension</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <th scope="row">Ground Floor</th>
+                                  <td>XSPACE 1</td>
+                                  <td>89m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Ground Floor</th>
+                                  <td>XSPACE 17</td>
+                                  <td>24m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">-</th>
+                                  <td>-</td>
+                                  <td>-</td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 2</td>
+                                  <td>134m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 3</td>
+                                  <td>97m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 4</td>
+                                  <td>76m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 5</td>
+                                  <td>69m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 6</td>
+                                  <td>83m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">-</th>
+                                  <td>-</td>
+                                  <td>-</td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 7</td>
+                                  <td>134m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 8</td>
+                                  <td>97m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 9</td>
+                                  <td>76m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 10</td>
+                                  <td>76m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 11</td>
+                                  <td>83m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">-</th>
+                                  <td>-</td>
+                                  <td>-</td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Third Floor</th>
+                                  <td>XSPACE 12</td>
+                                  <td>134m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Third Floor</th>
+                                  <td>XSPACE 13</td>
+                                  <td>97m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Third Floor</th>
+                                  <td>XSPACE 14</td>
+                                  <td>76m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Third Floor</th>
+                                  <td>XSPACE 15</td>
+                                  <td>69m<sup>2</sup></td>
+                                </tr>
+                              </tbody>
+                            </table>
                           </div>
-                          <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>28 Ademola Oniru Street, Ikeja, Lagos</p>
-                          <p class="mb-3"><i class="bi bi-house me-1"></i>Terrace Duplex</p>
-                          <hr class="bg-white">
-                          <p class="section-text mb-3">
-                              Halibiz Mall is a retail and office space project that offers affordable housing options.
-                          </p>
-                          <a href="projects/halibiz_mall.html" class="btn btn-primary btn-sm mt-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
+                          <div class="modal-footer">
+                            <a href="tel:+2347067601555" class="btn btn-primary"><i class="bi bi-telephone me-1"></i>Call Now</a>
+                            <a href="https://wa.me/+2347067601555" target="_blank" class="btn btn-outline-primary"><i class="bi bi-whatsapp me-1"></i>Message Us</a>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                          </div>
+                        </div>
                       </div>
+                    </div>
                   </div>
+                </div>
               </div>
+              <hr class="bg-body">
+              <!-- Project 2: XHUB by Halibiz -->
+              <div class="col-12 d-flex align-content-center">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-between">
+                      <h3 class="mb-2">XHUB By Halibiz</h3>
+                      <p class="mb-3"><span class="badge bg-secondary text-color">PROPOSED</span></p>
+                    </div>
+                    <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i>Plot 645, Cadastral Zone B01, Gudu, Abuja</p>
+                    <p class="mb-3"><i class="bi bi-house me-1"></i>Office & Workspaces</p>
+                    <hr class="bg-white">
+                    <p class="section-text mb-3">
+                        XHUB by Halibiz is a boldly conceived commercial development set to redefine the professional landscape of Apo, one of Abuja’s fastest-growing and most strategically positioned districts. Rising across five thoughtfully designed floors, XHUB introduces an elevated standard of intelligent workspaces to a location ripe with commercial potential. 
+                    </p>
+                    <a href="projects/xhub.html" class="btn btn-sm btn-primary mt-3 me-2">Project Details <i class="bi bi-arrow-right ms-2"></i></a>
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-3 me-2" data-bs-toggle="modal" data-bs-target="#availabilityModal2">
+                      See Availability<i class="bi bi-list ms-2"></i>
+                    </button>
+                    
+                    <!-- Modal -->
+                    <div class="modal fade" id="availabilityModal2" tabindex="-1" aria-labelledby="availabilityModalLabel2" aria-hidden="true">
+                      <div class="modal-dialog">
+                        <div class="modal-content bg-black text-color">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="availabilityModalLabel2">Available Office Spaces</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                          </div>
+                          <div class="modal-body ">
+                            <table class="table content-section-alt rounded-2 text-white">
+                              <thead>
+                                <tr>
+                                  <th scope="col">Floor</th>
+                                  <th scope="col">Allocation</th>
+                                  <th scope="col">Dimension</th>
+                                </tr>
+                              </thead>
+                                <tbody>
+                                  <tr>
+                                    <th scope="row">-</th>
+                                    <th scope="row">-</th>
+                                    <th scope="row">-</th>
+                                  </tr>
+                                </tbody>
+                              <!-- <tbody>
+                                <tr>
+                                  <th scope="row">Ground Floor</th>
+                                  <td>XSPACE 1</td>
+                                  <td>89m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Ground Floor</th>
+                                  <td>XSPACE 17</td>
+                                  <td>24m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">-</th>
+                                  <td>-</td>
+                                  <td>-</td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 2</td>
+                                  <td>134m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 3</td>
+                                  <td>97m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 4</td>
+                                  <td>76m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 5</td>
+                                  <td>69m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">First Floor</th>
+                                  <td>XSPACE 6</td>
+                                  <td>83m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">-</th>
+                                  <td>-</td>
+                                  <td>-</td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 7</td>
+                                  <td>134m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 8</td>
+                                  <td>97m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 9</td>
+                                  <td>76m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 10</td>
+                                  <td>76m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Second Floor</th>
+                                  <td>XSPACE 11</td>
+                                  <td>83m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">-</th>
+                                  <td>-</td>
+                                  <td>-</td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Third Floor</th>
+                                  <td>XSPACE 12</td>
+                                  <td>134m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Third Floor</th>
+                                  <td>XSPACE 13</td>
+                                  <td>97m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Third Floor</th>
+                                  <td>XSPACE 14</td>
+                                  <td>76m<sup>2</sup></td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">Third Floor</th>
+                                  <td>XSPACE 15</td>
+                                  <td>69m<sup>2</sup></td>
+                                </tr>
+                              </tbody> -->
+                            </table>
+                          </div>
+                          <div class="modal-footer">
+                            <a href="tel:+2347067601555" class="btn btn-primary"><i class="bi bi-telephone me-1"></i>Call Now</a>
+                            <a href="https://wa.me/+2347067601555" target="_blank" class="btn btn-outline-primary"><i class="bi bi-whatsapp me-1"></i>Message Us</a>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <img src="./assets/images/projects/xhub.jpeg" alt="" class="img-fluid rounded-2">
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-      </div>
-  </section>
-  
+        </section>
+        
   <!-- Projects Section -->
   <section class="content-section">
-      <div class="container">
-          <h2 class="section-title mb-4">Our Projects</h2>
+          <div class="container">
+        <hr class="bg-body mt-5">
+          <h2 class="section-title mb-4">Available Projects</h2>
           <p class="section-subtitle mb-5">
               Explore our premium portfolio of residential, commercial, and mixed-use developments designed with cutting-edge smart technology and flexibility in mind.
           </p>
@@ -367,7 +617,7 @@
               <div class="col-lg-4 col-md-6">
                   <div class="project-card rounded-2">
                       <div class="project-header">
-                        <img src="assets/images/projects/IMG_5641.jpg" alt="" class="img-fluid rounded-2">
+                        <img src="assets/images/projects/Xbox-1.jpg" alt="" class="img-fluid rounded-2">
                       </div>
                       <div class="project-body p-4">
                           <div class="d-flex align-items-center justify-content-between">
@@ -389,7 +639,7 @@
               <div class="col-lg-4 col-md-6">
                   <div class="project-card">
                       <div class="project-header">
-                        <img src="assets/images/projects/xplug 9.jpg" alt="" class="img-fluid rounded-2">
+                        <img src="assets/images/projects/Xplug_1.JPG" alt="" class="img-fluid rounded-2">
                       </div>
                       <div class="project-body p-4">
                           <div class="d-flex align-items-center justify-content-between">
@@ -398,7 +648,6 @@
                           </div>
                           <p class="mb-3"><i class="bi bi-geo-alt-fill me-1"></i> 54 Nouakchott Street, Wuse Zone 1</p>
                           <p class="mb-3"><i class="bi bi-house me-1"></i>Office Suites</p>
-                         
                           <hr class="bg-white">
                           <p class="section-text mb-3">
                               Modern office space featuring smart infrastructure and modular layouts designed for high-efficiency professional use.
@@ -412,7 +661,7 @@
               <div class="col-lg-4 col-md-6">
                   <div class="project-card">
                       <div class="project-header">
-                        <img src="assets/images/projects/Halibiz mall 1.jpeg" alt="" class="img-fluid rounded-2">
+                        <img src="assets/images/projects/Halibiz_Mall_3D.jpeg" alt="" class="img-fluid rounded-2">
                       </div>
                       <div class="project-body p-4">
                           <div class="d-flex align-items-center justify-content-between">
@@ -449,7 +698,7 @@
           </div>
           <div class="col-lg-1"></div>
           <div class="col-lg-5">
-              <img src="assets/images/projects/IMG_5999.jpeg" alt="" class="img-fluid rounded-2">
+              <img src="assets/images/projects/site_2.jpeg" alt="" class="img-fluid rounded-2">
           </div>
       </div>
   </div>
@@ -548,7 +797,7 @@
           <div class="col-lg-3 col-md-6">
               <div class="feature-card">
                 <div class="card-img">
-                  <img src="assets/images/projects/1790.jpg" alt="" class="img-fluid">
+                  <img src="assets/images/projects/workspace.jpg" alt="" class="img-fluid">
                 </div>
                   <div class="card-body p-4">
                     <h3 class="d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-office-chair me-2"></i><span>Modern Workspaces</span></h3>
@@ -559,7 +808,7 @@
           <div class="col-lg-3 col-md-6">
               <div class="feature-card">
                 <div class="card-img">
-                  <img src="assets/images/projects/2151349283.jpg" alt="" class="img-fluid">
+                  <img src="assets/images/projects/smart_home.jpg" alt="" class="img-fluid">
                 </div>
                 <div class="card-body p-4">
                   <h3  class="d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-electric-home-01 me-2"></i><span>Smart Apartments</span></h3>
@@ -570,7 +819,7 @@
           <div class="col-lg-3 col-md-6">
               <div class="feature-card">
                   <div class="card-img">
-                    <img src="assets/images/projects/2151551214.jpg" alt="" class="img-fluid">
+                    <img src="assets/images/projects/shopping_mall.jpg" alt="" class="img-fluid">
                   </div>
                 <div class="card-body p-4">
                   <h3  class="d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-store-location-02 me-2"></i><span>Shopping Malls</span></h3>
@@ -581,7 +830,7 @@
           <div class="col-lg-3 col-md-6">
               <div class="feature-card">
                 <div class="card-img">
-                  <img src="assets/images/projects/2150528537.jpg" alt="" class="img-fluid">
+                  <img src="assets/images/projects/mixed_use.jpg" alt="" class="img-fluid">
                 </div>
                 <div class="card-body p-4">
                   <h3  class="d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-new-office me-2"></i><span>Mixed-Use Projects</span></h3>
@@ -685,12 +934,7 @@
             <p class="small text-light-emphasis mt-3">Business hours: Mon–Fri, 9:00am – 5:00pm. <br> Typical response within 1–2 business days.</p>
           <div class="map-wrapper mt-3">
             <div class="ratio ratio-16x9 rounded-4 overflow-hidden">
-              <iframe
-                src="https://www.google.com/maps?q=54+Nouakchott+Street+Wuse+Zone+1+Abuja+Nigeria&output=embed"
-                style="border:0;"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <iframe src="https://www.google.com/maps?q=54+Nouakchott+Street+Wuse+Zone+1+Abuja+Nigeria&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
             <p class="mt-2 mb-0">
               <a href="https://www.google.com/maps/search/?api=1&query=54+Nouakchott+Street+Wuse+Zone+1+Abuja+Nigeria" target="_blank" rel="noopener" class="text-white text-decoration-underline">Open in Google Maps <i class="bi bi-link-45deg ms-1"></i></a>
