@@ -181,10 +181,10 @@
   <section class="hero-section">
     <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
         <div class="container">
-          <a class="navbar-brand d-none d-md-block" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
-          <a class="navbar-brand d-md-none" href="#"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
+          <a class="navbar-brand d-none d-md-block" href="/"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
+          <a class="navbar-brand d-md-none" href="/"><img src="../assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-               <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
+              <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="mainNav">
@@ -219,9 +219,10 @@
         <div class="row mt-5 mt-md-0">
             <div class="col-lg-8 mt-5 mt-md-0">
                 <div class="d-flex align-items-center mb-3 mt-5 mt-md-0">
-                    <h1 class="hero-title me-3">XSPACE by Halibiz</h1>
-                    <span class="status-proposed">PROPOSED DEVELOPMENT</span>
+                  <h1 class="hero-title me-3">XSPACE by Halibiz</h1>
+                  <span class="badge bg-warning text-dark d-none d-md-block ms-4">ONGOING</span>
                 </div>
+                <p class="badge bg-warning text-dark d-md-none">ONGOING</p>
                 <p class="hero-subtitle">
                     Visionary workspace development poised to set a new benchmark for intelligent commercial real estate in the prestigious Wuse II district of Abuja.
                 </p>
@@ -441,11 +442,135 @@
           Secure your premium office space in Abuja's most prestigious commercial district. Contact us to learn more about investment opportunities.
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-          <a href="../contact.html#inquiry-form" class="btn btn-secondary btn-lg px-4 py-3">
-            <i class="bi bi-calendar-check me-2"></i>Schedule Consultation
-          </a>
+          <button type="button" class="btn btn-secondary btn-lg px-4 py-2" data-bs-toggle="modal" data-bs-target="#availabilityModal">
+              <i class="bi bi-info-circle me-2"></i>See Availability
+            </button>
+            
+            <!-- Modal -->
+            <div class="modal fade" id="availabilityModal" tabindex="-1" aria-labelledby="availabilityModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content bg-black text-color">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="availabilityModalLabel">Available Office Spaces</h5>
+                  </div>
+                  <div class="modal-body ">
+                    <table class="table table-dark content-section-alt rounded-2 text-white">
+                      <thead>
+                        <tr>
+                          <th scope="col">Floor</th>
+                          <th scope="col">Allocation</th>
+                          <th scope="col">Dimension</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Ground Floor</th>
+                          <td>XSPACE 1</td>
+                          <td>89m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Ground Floor</th>
+                          <td>XSPACE 17</td>
+                          <td>24m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">-</th>
+                          <td>-</td>
+                          <td>-</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">First Floor</th>
+                          <td>XSPACE 2</td>
+                          <td>134m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">First Floor</th>
+                          <td>XSPACE 3</td>
+                          <td>97m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">First Floor</th>
+                          <td>XSPACE 4</td>
+                          <td>76m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">First Floor</th>
+                          <td>XSPACE 5</td>
+                          <td>69m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">First Floor</th>
+                          <td>XSPACE 6</td>
+                          <td>83m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">-</th>
+                          <td>-</td>
+                          <td>-</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Second Floor</th>
+                          <td>XSPACE 7</td>
+                          <td>134m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Second Floor</th>
+                          <td>XSPACE 8</td>
+                          <td>97m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Second Floor</th>
+                          <td>XSPACE 9</td>
+                          <td>76m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Second Floor</th>
+                          <td>XSPACE 10</td>
+                          <td>76m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Second Floor</th>
+                          <td>XSPACE 11</td>
+                          <td>83m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">-</th>
+                          <td>-</td>
+                          <td>-</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Third Floor</th>
+                          <td>XSPACE 12</td>
+                          <td>134m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Third Floor</th>
+                          <td>XSPACE 13</td>
+                          <td>97m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Third Floor</th>
+                          <td>XSPACE 14</td>
+                          <td>76m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Third Floor</th>
+                          <td>XSPACE 15</td>
+                          <td>69m<sup>2</sup></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="modal-footer">
+                    <a href="tel:+2347067601555" class="btn btn-primary"><i class="bi bi-telephone me-1"></i>Call Now</a>
+                    <a href="https://wa.me/+2347067601555" target="_blank" class="btn btn-outline-primary"><i class="bi bi-whatsapp me-1"></i>Message Us</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           <button type="button" class="btn btn-outline-secondary btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#contactModal">
-            <i class="bi bi-info-circle me-2"></i>Check Availability
+            Contact Us Today <i class="bi bi-arrow-right ms-2"></i>
           </button>
 
           <!-- Contact Modal -->
