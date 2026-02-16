@@ -29,7 +29,7 @@
         width: 100%;
         background:
           var(--overlay-color),
-          url('./assets/images/hero/construction_site_3.jpg') center center / cover no-repeat;
+          url('./assets/images/hero/worker_3.jpg') center center / cover no-repeat;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -139,8 +139,8 @@
   <section class="hero-section">
     <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
         <div class="container">
-          <a class="navbar-brand d-none d-md-block" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
-          <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
+          <a class="navbar-brand d-none d-md-block" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
+          <a class="navbar-brand d-md-none" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
             <button class="navbar-toggler border-0 text-color" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
               <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
             </button>
@@ -176,7 +176,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-7 mt-5 mt-lg-0">
-                <h1 class="hero-title mt-4 mt-lg-0">Invest in <br> Future-Ready <br> Real Estate</h1>
+                <h1 class="hero-title mt-4 mt-lg-0">Invest in Prime <br> Real Estate</h1>
                 <p class="hero-subtitle">
                     Join us in shaping the future of smart living with high-yield investment opportunities in Abuja's prime real estate market.
                 </p>
@@ -268,13 +268,11 @@
       <!-- Realtor Modal -->
       <div class="modal fade" id="realtorModal" tabindex="-1" aria-labelledby="realtorModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-          <div class="modal-content bg-black text-color">
+          <div class="modal-content bg-body text-dark">
             <div class="modal-header px-5">
-              <h5 class="modal-title" id="realtorModalLabel">Realtor Application</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              <h5 class="modal-title text-black" id="realtorModalLabel">Realtor Application</h5>
             </div>
-            <div class="modal-body px-5 content-section-alt rounded-2 text-white">
-              <p>Complete the form below to get started.</p>
+            <div class="modal-body px-5 rounded-2">
               <form action="" target="_self" method="POST" enctype="multipart/form-data" id="realtorForm">
                 <div class="row g-3">
                   <div class="col-md-6">
@@ -285,17 +283,17 @@
                     <label for="entry.1129610357" class="form-label">Email</label>
                     <input type="email" class="form-control" id="entry.1129610357" name="entry.1129610357" required>
                   </div>
-                  <div class="col-md-6">
+                  <div class="col-md-3">
                     <label for="entry.1230072881" class="form-label">Phone</label>
                     <input type="tel" class="form-control" id="entry.1230072881" name="entry.1230072881" required>
                   </div>
-                  <div class="col-md-6">
-                    <label for="entry.1089088000" class="form-label">Residency</label>
+                  <div class="col-md-9">
+                    <label for="entry.1089088000" class="form-label">Address</label>
                     <input type="text" class="form-control" id="entry.1089088000" name="entry.1089088000" required>
                   </div>
                   <div class="col-md-12">
-                    <label for="entry.2020644379" class="form-label">Why do you want to become a realtor?</label>
-                    <textarea class="form-control" id="entry.2020644379" name="entry.2020644379" rows="3" required></textarea>
+                    <label for="entry.2020644379" class="form-label">Briefly Tell Us About Yourself</label>
+                    <textarea class="form-control" id="entry.2020644379" name="entry.2020644379" rows="3" required maxlength="100" placeholder="Your skills, your strengths and how we can collaborate together."></textarea>
                   </div>
                 </div>
                 <button type="submit" class="btn btn-primary mt-3">Submit</button>
@@ -311,12 +309,12 @@
       <!-- Joint Venture Modal -->
       <div class="modal fade" id="jointVentureModal" tabindex="-1" aria-labelledby="jointVentureModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-          <div class="modal-content bg-black text-color">
+          <div class="modal-content">
             <div class="modal-header px-5">
               <h5 class="modal-title" id="jointVentureModalLabel">Joint Venture (JV)</h5>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body px-5 content-section-alt rounded-2 text-white">
+            <div class="modal-body px-5 rounded-2">
               <h6 class="text-primary mb-2">Definition</h6>
               <p>
                 A Joint Venture is a partnership between two or more parties who combine resources—such as land, capital, expertise, or networks—to develop and profit from a real estate project.
@@ -344,12 +342,12 @@
       <!-- Discount Pricing Modal -->
       <div class="modal fade" id="discountPricingModal" tabindex="-1" aria-labelledby="discountPricingModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-          <div class="modal-content bg-black text-color">
+          <div class="modal-content">
             <div class="modal-header px-5">
               <h5 class="modal-title" id="discountPricingModalLabel">Discounts on Early Buy-In</h5>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body px-5 content-section-alt rounded-2 text-white">
+            <div class="modal-body px-5 rounded-2">
               <h6 class="text-primary mb-2">Definition</h6>
               <p>
                 Early Buy-In allows investors or buyers to purchase property at a reduced price before or during early stages of development.
@@ -540,7 +538,7 @@
               </p>
               <div class="d-flex justify-content-center gap-3 flex-wrap">
                   <a href="contact.html" class="btn btn-primary px-5 py-3">Schedule Consultation <i class="bi bi-arrow-right ms-2"></i></a>
-                  <a href="projects.html" class="btn btn-outline-light px-5 py-3">View Projects</a>
+                  <a href="projects.html" class="btn btn-outline-primary px-5 py-3">View Projects</a>
               </div>
           </div>
       </div>
@@ -548,7 +546,6 @@
 
 </main>
 
-<!-- Footer -->
 <!-- Footer -->
 <footer class="text-white">
   <section class="content-section">
