@@ -19,7 +19,7 @@ return [
             'host' => 'mail.halibizhomes.com',
             'username' => 'no-reply@halibizhomes.com',
             'password' => 'ti7N%sB&(xw0DcqL',
-            'port' => 465,
+            'port' => 587,
             'secure' => 'tls',
         ],
     ],

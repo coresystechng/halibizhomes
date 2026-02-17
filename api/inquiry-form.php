@@ -1,3 +1,0 @@
-<?php
-// Investment inquiry processor
-?>
