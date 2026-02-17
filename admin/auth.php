@@ -56,21 +56,21 @@ function admin_logout(): void
     session_destroy();
 }
 
- function admin_csrf_token(): string
- {
-     admin_session_start();
-     if (empty($_SESSION['csrf_token'])) {
-         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-     }
-     return (string)$_SESSION['csrf_token'];
- }
+function admin_csrf_token(): string
+{
+    admin_session_start();
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return (string)$_SESSION['csrf_token'];
+}
 
- function admin_csrf_validate(?string $token): bool
- {
-     admin_session_start();
-     $sessionToken = (string)($_SESSION['csrf_token'] ?? '');
-     if ($sessionToken === '' || $token === null || $token === '') {
-         return false;
-     }
-     return hash_equals($sessionToken, $token);
- }
+function admin_csrf_validate(?string $token): bool
+{
+    admin_session_start();
+    $sessionToken = (string)($_SESSION['csrf_token'] ?? '');
+    if ($sessionToken === '' || $token === null || $token === '') {
+        return false;
+    }
+    return hash_equals($sessionToken, $token);
+}

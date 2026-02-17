@@ -1021,6 +1021,7 @@
 
         <!-- Inquiry Form -->
         <div class="col-lg-6">
+		  <div id="formAlert" class="mb-3"></div>
           <form class="p-4 rounded-4 body-bg" action="admin/submit-contact.php" method="post" novalidate>
             <input type="hidden" name="source" value="index">
             <div class="mb-3">
@@ -1140,6 +1141,20 @@ document.addEventListener('DOMContentLoaded', function() {
         touch: true
     });
 });
+</script>
+
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var container = document.getElementById('formAlert');
+    if (!container) return;
+
+    if (params.get('success') === '1') {
+      container.innerHTML = '<div class="alert alert-success alert-dismissible fade show" role="alert">Your message was sent successfully. We will get back to you shortly.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+    } else if (params.get('error') === '1') {
+      container.innerHTML = '<div class="alert alert-danger alert-dismissible fade show" role="alert">Sorry, something went wrong. Please check your details and try again.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+    }
+  })();
 </script>
 </body>
 </html>
