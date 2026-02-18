@@ -809,7 +809,7 @@
           <div class="col-lg-8">
           <div class="faq-item">
               <button class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq1">
-              <i class="bi bi-question-circle me-2 text-primary"></i>
+              <i class="bi bi-question-circle me-2"></i>
               What types of properties do you offer?
               </button>
               <div class="collapse show" id="faq1">
@@ -821,7 +821,7 @@
           
           <div class="faq-item">
               <button class="faq-question collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
-              <i class="bi bi-question-circle me-2 text-primary"></i>
+              <i class="bi bi-question-circle me-2"></i>
               What payment plans are available?
               </button>
               <div class="collapse" id="faq2">
@@ -833,7 +833,7 @@
           
           <div class="faq-item">
               <button class="faq-question collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">
-              <i class="bi bi-question-circle me-2 text-primary"></i>
+              <i class="bi bi-question-circle me-2"></i>
               Do you manage properties for clients??
               </button>
               <div class="collapse" id="faq3">
@@ -845,8 +845,8 @@
           
           <div class="faq-item">
               <button class="faq-question collapsed" data-bs-toggle="collapse" data-bs-target="#faq5">
-              <i class="bi bi-question-circle me-2 text-primary"></i>
-              Are your properties duly inspected and approved?
+              <i class="bi bi-question-circle me-2"></i>
+              Are your properties duly approved?
               </button>
               <div class="collapse" id="faq5">
               <div class="faq-answer">
@@ -857,7 +857,7 @@
           
           <div class="faq-item">
               <button class="faq-question collapsed" data-bs-toggle="collapse" data-bs-target="#faq6">
-              <i class="bi bi-question-circle me-2 text-primary"></i>
+              <i class="bi bi-question-circle me-2"></i>
               How can I schedule a property viewing?
               </button>
               <div class="collapse" id="faq6">
@@ -899,51 +899,51 @@
 
         <!-- Inquiry Form -->
         <div class="col-lg-6">
-		  <div id="formAlert" class="mb-3"></div>
-          <form class="p-4 rounded-4 body-bg" action="admin/submit-contact.php" method="post" novalidate>
-            <input type="hidden" name="source" value="index">
-            <div class="mb-3">
-              <label for="contactName" class="form-label"><i class="bi bi-person me-2"></i>Name</label>
-              <input type="text" id="contactName" name="name" class="form-control body-bg" required>
-            </div>
-
-            <div class="row g-2">
-              <div class="col-md-6 mb-3">
-                <label for="contactEmail" class="form-label"><i class="bi bi-at me-2"></i>Email</label>
-                <input type="email" id="contactEmail" name="email" class="form-control body-bg" required>
+          <div id="formAlert" class="mb-3"></div>
+            <form class="p-4 rounded-4 body-bg" action="admin/submit-contact.php" method="post" novalidate>
+              <input type="hidden" name="source" value="index">
+              <div class="mb-3">
+                <label for="contactName" class="form-label"><i class="bi bi-person me-2"></i>Name</label>
+                <input type="text" id="contactName" name="name" class="form-control body-bg" required>
               </div>
-              <div class="col-md-6 mb-3">
-                <label for="contactPhone" class="form-label"><i class="bi bi-telephone me-2"></i>Phone</label>
-                <input type="tel" id="contactPhone" name="phone" class="form-control body-bg" required>
+
+              <div class="row g-2">
+                <div class="col-md-6 mb-3">
+                  <label for="contactEmail" class="form-label"><i class="bi bi-at me-2"></i>Email</label>
+                  <input type="email" id="contactEmail" name="email" class="form-control body-bg" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="contactPhone" class="form-label"><i class="bi bi-telephone me-2"></i>Phone</label>
+                  <input type="tel" id="contactPhone" name="phone" class="form-control body-bg" required>
+                </div>
               </div>
-            </div>
 
-            <div class="mb-3">
-              <label for="contactSubject" class="form-label"><i class="bi bi-chat-dots me-2"></i>Subject</label>
-              <select id="contactSubject" name="subject" class="form-select">
-                <option value="" selected>Select a subject</option>
-                <option value="General Inquiry">General Inquiry</option>
-                <option value="Payments">Payments</option>
-                <option value="Investments">Investments</option>
-                <option value="Projects">Projects</option>
-                <option value="Tours">Tours</option>
-                <option value="Appointment">Appointment</option>
-                <option value="Consultation">Consultation</option>
-              </select>
-            </div>
+              <div class="mb-3">
+                <label for="contactSubject" class="form-label"><i class="bi bi-chat-dots me-2"></i>Subject</label>
+                <select id="contactSubject" name="subject" class="form-select">
+                  <option value="" selected>Select a subject</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Payments">Payments</option>
+                  <option value="Investments">Investments</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Tours">Tours</option>
+                  <option value="Appointment">Appointment</option>
+                  <option value="Consultation">Consultation</option>
+                </select>
+              </div>
 
-            <div class="mb-3">
-              <label for="contactMessage" class="form-label"><i class="bi bi-chat-text me-2"></i>Message</label>
-              <textarea id="contactMessage" name="message" rows="4" class="form-control body-bg" required></textarea>
-            </div>
+              <div class="mb-3">
+                <label for="contactMessage" class="form-label"><i class="bi bi-chat-text me-2"></i>Message</label>
+                <textarea id="contactMessage" name="message" rows="4" class="form-control body-bg" required></textarea>
+              </div>
 
-            <div class="d-flex justify-content-center mt-4">
-              <button type="submit" class="btn btn-primary px-3 py-3">Send Inquiry <i class="bi bi-send ms-2"></i></button>
-            </div>
-          </form>
+              <div class="d-flex justify-content-center mt-4">
+                <button type="submit" class="btn btn-primary px-3 py-3">Send Inquiry <i class="bi bi-send ms-2"></i></button>
+              </div>
+            </form>
+          </div>
         </div>
-      	</div>
-    	</div>
+      </div>
   </section>
 
 </main>
@@ -1003,7 +1003,7 @@
 
   <div class="text-center container py-4">
       <hr class="text-color">
-        <p class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</p>
+        <small class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</small>
     </div>
 </footer>
 
