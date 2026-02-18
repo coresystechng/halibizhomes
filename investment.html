@@ -39,7 +39,7 @@
             :root {
         --bg-color: #f8f9fa;
         --text-color: #343a40;
-        --overlay-color: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,1));
+        --overlay-color: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0.1), rgba(255,255,255,1));
       }
 
       .hero-section {
@@ -153,14 +153,14 @@
 </head>
 <body>
 
-<!-- Hero Section -->
 <header>
+  <!-- Hero Section -->
   <section class="hero-section">
     <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
         <div class="container">
           <a class="navbar-brand d-none d-md-block" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="150px"></a>
-          <a class="navbar-brand d-md-none" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
-            <button class="navbar-toggler border-0 text-color" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
               <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
             </button>
 
@@ -169,23 +169,23 @@
                     <li class="nav-item">
                       <a class="nav-link" href="about.html">About Us</a>
                     </li>
-                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                    <li class="nav-item d-none d-lg-inline ms-3">
                       •
                     </li>
                     <li class="nav-item">
                       <a class="nav-link" href="projects.html">Projects</a>
                     </li>
-                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                    <li class="nav-item d-none d-lg-inline ms-3">
                       •
                     </li>
                     <li class="nav-item">
                       <a class="nav-link active" href="investment.html">Investments</a>
                     </li>
-                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                    <li class="nav-item d-none d-lg-inline ms-3">
                         •
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-bold" href="contact.html">Contact Us</a>
+                        <a class="nav-link" href="contact.html">Contact Us</a>
                     </li>
                 </ul>
             </div>
@@ -193,17 +193,20 @@
     </nav>
 
     <div class="container">
-        <div class="row">
+        <div class="row mt-5 mt-lg-0">
             <div class="col-lg-7 mt-5 mt-lg-0">
-                <h1 class="hero-title mt-4 mt-lg-0">Invest in Prime <br> Real Estate</h1>
-                <p class="hero-subtitle">
-                    Join us in shaping the future of smart living with high-yield investment opportunities in Abuja's prime real estate market.
+                <h1 class="hero-title d-inline-block mt-4 bg-white text-dark p-2 rounded-2">Invest in Prime <br> Real Estate</h1>
+                <p class="hero-subtitle d-inline-block bg-white text-dark p-2 rounded-2">
+                  Join us in shaping the future of smart living with high-yield investment opportunities in Abuja's prime real estate market.
                 </p>
-                <a href="#opportunities" class="btn btn-primary p-3 me-2">Explore Options<i class="bi bi-arrow-down ms-2"></i></a>
-                <a href="contact.html" class="btn btn-outline-primary p-3">Get Started</a>
+                <div>
+                  <a href="#opportunities" class="btn btn-primary p-3 me-2">Explore Options<i class="bi bi-arrow-down ms-2"></i></a>
+                  <a href="contact.html" class="btn btn-secondary p-3">Contact Us</a>
+                </div>
             </div>
         </div>
     </div>
+    <div class="container hero-footer"></div>
   </section>
 </header>
 
@@ -233,7 +236,7 @@
                           <li>Share in project returns</li>
                           <li>Access to exclusive opportunities</li>
                       </ul>
-                      <button type="button" class="btn btn-primary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#jointVentureModal">Learn More 
+                      <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#jointVentureModal">Learn More 
                         <i class="bi bi-arrow-right ms-2"></i>
                       </button>
                   </div>
@@ -255,7 +258,7 @@
                           <li>Exclusive access to project updates</li>
                           <li>Priority in leasing opportunities</li>
                       </ul>
-                      <button type="button" class="btn btn-primary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#discountPricingModal">Learn More 
+                      <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#discountPricingModal">Learn More 
                         <i class="bi bi-arrow-right ms-2"></i>
                       </button>
                   </div>
@@ -277,8 +280,8 @@
                           <li>Exclusive access to project updates</li>
                           <li>Opportunities to refer clients</li>
                       </ul>
-                      <button type="button" class="btn btn-primary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#realtorModal">Learn More 
-                        <i class="bi bi-arrow-right ms-2"></i>
+                      <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#realtorModal">Get Started 
+                        <i class="bi bi-list ms-2"></i>
                       </button>
                   </div>
               </div>
@@ -292,16 +295,17 @@
               <h5 class="modal-title text-black" id="realtorModalLabel">Realtor Application</h5>
             </div>
             <div class="modal-body px-5 rounded-2">
-              <div id="realtorFormAlert" class="mb-3"></div>
+              <p>Complete the form below to begin your realtor journey with us.</p>
+              <div id="realtorFormAlert" class="my-3"></div>
               <form action="admin/submit-realtor.php" target="_self" method="POST" enctype="multipart/form-data" id="realtorForm">
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label for="realtorName" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="realtorName" name="name" required>
+                    <input type="text" class="form-control" id="realtorName" name="name" required placeholder="e.g John Doe">
                   </div>
                   <div class="col-md-6">
                     <label for="realtorEmail" class="form-label">Email</label>
-                    <input type="email" class="form-control" id="realtorEmail" name="email" required>
+                    <input type="email" class="form-control" id="realtorEmail" name="email" required placeholder="johndoe@mail.com">
                   </div>
                   <div class="col-md-3">
                     <label for="realtorPhone" class="form-label">Phone</label>
@@ -316,7 +320,7 @@
                     <textarea class="form-control" id="realtorAbout" name="about" rows="3" required maxlength="100" placeholder="Yourself, your strength and how we can collaborate together."></textarea>
                   </div>
                 </div>
-                <button type="submit" class="btn btn-primary mt-3">Submit</button>
+                <button type="submit" class="btn btn-primary p-2 mt-3">Submit</button>
               </form>
             </div>
             <div class="modal-footer">
@@ -571,46 +575,46 @@
   <section class="content-section">
       <div class="container">
         <div class="row">
-          <div class="col-lg-5">
+          <div class="col-lg-4">
             <div class="contact-info">
                     <h4>Halibiz Flexible & Smart Homes</h4>
-                    <p>Providing sustainable, secure, and modern housing solutions. </p>
-                      <div class="contact-detail d-flex align-items-center">
+                    <p class="my-0">Ethical & Classical. Providing sustainable, secure, <br> and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center mt-2">
                         <a href="contact.html" class="btn btn-outline-primary p-3 d-flex align-items-center">
                           <span>Get Started <i class="bi bi-arrow-right ms-2"></i></span>
                         </a>
                       </div>
                   </div>
               </div>
-              <div class="col-lg-7">
+              <div class="col-lg-8">
                   <!-- Map or contact form placeholder -->
               <div class="contact-links">
                 <h4 class="d-md-none mt-2 text-primary">Quick Links</h4>
                 <div class="row g-4 g-lg-0">
-                  <div class="col-md-2">
+                  <div class="col-md-3">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="index.html" class="text-color text-decoration-none underline-on-hover">Home</a></li>
-                      <li class="mb-2"><a href="about.html" class="text-color text-decoration-none underline-on-hover">About Us</a></li>
-                      <li class="mb-2"><a href="projects.html" class="text-color text-decoration-none underline-on-hover">Our Projects</a></li>
-                    </ul>
-                  </div>
-                  <div class="col-md-4">
-                    <ul class="list-unstyled">
-                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover">What We Build</a></li>
-                      <li class="mb-2"><a href="investment.html" class="text-color text-decoration-none underline-on-hover">Investment Opportunities</a></li>
-                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover">Book an Appointment</a></li>
+                      <li class="mb-2"><a href="index.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-house me-1"></i>Home</a></li>
+                      <li class="mb-2"><a href="about.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-info-circle me-1"></i>About Us</a></li>
+                      <li class="mb-2"><a href="projects.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-building me-1"></i>Our Projects</a></li>
                     </ul>
                   </div>
                   <div class="col-md-3">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="privacy-policy.html" class="text-color text-decoration-none underline-on-hover">Privacy Policy</a></li>
-                      <li class="mb-2"><a href="terms-of-use.html" class="text-color text-decoration-none underline-on-hover">Terms of Use</a></li>
+                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-bullseye me-1"></i>Strategic Focus</a></li>
+                      <li class="mb-2"><a href="investment.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-briefcase me-1"></i>Investments Info</a></li>
+                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-headset me-1"></i>Appointments & Tours</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-3">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="privacy-policy.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-shield-check me-1"></i>Privacy Policy</a></li>
+                      <li class="mb-2"><a href="terms-of-use.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-file-earmark-text me-1"></i>Terms of Use</a></li>
                     </ul>                   
                   </div>
                   <div class="col-md-3">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Instagram">Instagram</a></li>
-                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook">Facebook</a></li>
+                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Instagram"><i class="bi bi-instagram me-1"></i>Instagram</a></li>
+                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook"><i class="bi bi-facebook me-1"></i>Facebook</a></li>
                     </ul>                   
                   </div>
                 </div>
@@ -622,9 +626,8 @@
 
   <div class="text-center container py-4">
       <hr class="text-color">
-        <p class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</p>
+        <small class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</small>
     </div>
-    
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

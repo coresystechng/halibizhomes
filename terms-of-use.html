@@ -39,7 +39,7 @@
       :root {
         --bg-color: #f8f9fa;
         --text-color: #343a40;
-        --overlay-color: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,1));
+        --overlay-color: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0.1), rgba(255,255,255,1));
       }
 
 
@@ -49,7 +49,7 @@
         width: 100%;
         background:
           var(--overlay-color),
-          url('./assets/images/hero/2147710929.jpg') center center / cover no-repeat;
+          url('./assets/images/hero/helmet_2.png') center center / cover no-repeat;
         color: var(--text-color);
         display: flex;
         flex-direction: column;
@@ -161,10 +161,10 @@
   <section class="hero-section">
     <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
         <div class="container">
-          <a class="navbar-brand d-none d-md-block" href="index.html"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="90px"></a>
+          <a class="navbar-brand d-none d-md-block" href="index.html"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="150px"></a>
           <a class="navbar-brand d-md-none" href="#"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-               <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
+              <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="mainNav">
@@ -198,13 +198,14 @@
     <div class="container">
         <div class="row mt-5 mt-md-0">
             <div class="col-lg-8 mt-5 mt-md-0">
-                <h1 class="hero-title mt-5 mt-md-0">Terms of Use</h1>
-                <p class="hero-subtitle">
+                <h1 class="hero-title mt-5 mt-md-0 d-inline-block mt-4 bg-white text-dark p-2 rounded-2">Terms of Use</h1>
+                <p class="hero-subtitle d-inline-block bg-white text-dark p-2 rounded-2">
                     These terms govern your use of Halibiz Homes' website and services in accordance with Nigerian real estate and construction laws.
                 </p>
             </div>
         </div>
     </div>
+    <div class="container hero-footer d-none d-md-block"></div>
   </section>
 </header>
 
@@ -519,51 +520,50 @@
   </section>
 </main>
 
-<!-- Footer -->
 <footer class="text-white">
   <section class="content-section">
       <div class="container">
         <div class="row">
-          <div class="col-lg-5">
+          <div class="col-lg-4">
             <div class="contact-info">
                     <h4>Halibiz Flexible & Smart Homes</h4>
-                    <p>Providing sustainable, secure, and modern housing solutions. </p>
-                      <div class="contact-detail d-flex align-items-center">
+                    <p class="my-0">Ethical & Classical. Providing sustainable, secure, <br> and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center mt-2">
                         <a href="contact.html" class="btn btn-outline-primary p-3 d-flex align-items-center">
                           <span>Get Started <i class="bi bi-arrow-right ms-2"></i></span>
                         </a>
                       </div>
                   </div>
               </div>
-              <div class="col-lg-7">
+              <div class="col-lg-8">
                   <!-- Map or contact form placeholder -->
               <div class="contact-links">
                 <h4 class="d-md-none mt-2 text-primary">Quick Links</h4>
                 <div class="row g-4 g-lg-0">
-                  <div class="col-md-2">
+                  <div class="col-md-3">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="index.html" class="text-color text-decoration-none underline-on-hover">Home</a></li>
-                      <li class="mb-2"><a href="about.html" class="text-color text-decoration-none underline-on-hover">About Us</a></li>
-                      <li class="mb-2"><a href="projects.html" class="text-color text-decoration-none underline-on-hover">Our Projects</a></li>
-                    </ul>
-                  </div>
-                  <div class="col-md-4">
-                    <ul class="list-unstyled">
-                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover">What We Build</a></li>
-                      <li class="mb-2"><a href="investment.html" class="text-color text-decoration-none underline-on-hover">Investment Opportunities</a></li>
-                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover">Book an Appointment</a></li>
+                      <li class="mb-2"><a href="index.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-house me-1"></i>Home</a></li>
+                      <li class="mb-2"><a href="about.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-info-circle me-1"></i>About Us</a></li>
+                      <li class="mb-2"><a href="projects.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-building me-1"></i>Our Projects</a></li>
                     </ul>
                   </div>
                   <div class="col-md-3">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="privacy-policy.html" class="text-color text-decoration-none underline-on-hover">Privacy Policy</a></li>
-                      <li class="mb-2"><a href="terms-of-use.html" class="text-color text-decoration-none underline-on-hover">Terms of Use</a></li>
+                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-bullseye me-1"></i>Strategic Focus</a></li>
+                      <li class="mb-2"><a href="investment.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-briefcase me-1"></i>Investments Info</a></li>
+                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-headset me-1"></i>Appointments & Tours</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-3">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="privacy-policy.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-shield-check me-1"></i>Privacy Policy</a></li>
+                      <li class="mb-2"><a href="terms-of-use.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-file-earmark-text me-1"></i>Terms of Use</a></li>
                     </ul>                   
                   </div>
                   <div class="col-md-3">
                     <ul class="list-unstyled">
-                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Instagram">Instagram</a></li>
-                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook">Facebook</a></li>
+                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Instagram"><i class="bi bi-instagram me-1"></i>Instagram</a></li>
+                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook"><i class="bi bi-facebook me-1"></i>Facebook</a></li>
                     </ul>                   
                   </div>
                 </div>
@@ -574,10 +574,9 @@
   </section>
 
   <div class="text-center container py-4">
-    <hr class="text-color">
-      <p class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</p>
+      <hr class="text-color">
+        <small class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</small>
     </div>
-    
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
