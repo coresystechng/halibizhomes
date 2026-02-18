@@ -455,6 +455,8 @@
 
 .faq-question:hover {
   background-color: var(--bg-primary);
+  color: white;
+  border: .5px;
 }
 
 .faq-answer {
