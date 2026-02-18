@@ -7,9 +7,7 @@ require __DIR__ . '/db-connect.php';
 
 admin_require_login();
 
-$pdo = admin_pdo();
-$stmt = $pdo->query('SELECT id, name, email, phone, address, about, created_at FROM realtor_applications ORDER BY created_at DESC LIMIT 200');
-$rows = $stmt->fetchAll();
+$rows = admin_db_query_all('SELECT id, name, email, phone, address, about, created_at FROM realtor_applications ORDER BY created_at DESC LIMIT 200');
 
 ?>
 

@@ -32,18 +32,17 @@ if ($name === '' || $email === '' || $phone === '' || $message === '' || !filter
 $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
 
-$pdo = admin_pdo();
-$stmt = $pdo->prepare('INSERT INTO contact_inquiries (source_page, name, email, phone, subject, message, ip_address, user_agent, created_at) VALUES (:source_page, :name, :email, :phone, :subject, :message, :ip_address, :user_agent, NOW())');
-$stmt->execute([
-    ':source_page' => $source !== '' ? $source : null,
-    ':name' => $name,
-    ':email' => $email,
-    ':phone' => $phone,
-    ':subject' => $subject !== '' ? $subject : null,
-    ':message' => $message,
-    ':ip_address' => $ip !== '' ? $ip : null,
-    ':user_agent' => $ua !== '' ? $ua : null,
-]);
+$sourcePage = $source !== '' ? $source : null;
+$subjectVal = $subject !== '' ? $subject : null;
+$ipVal = $ip !== '' ? $ip : null;
+$uaVal = $ua !== '' ? $ua : null;
+
+$stmt = admin_db_prepare('INSERT INTO contact_inquiries (source_page, name, email, phone, subject, message, ip_address, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())');
+$stmt->bind_param('ssssssss', $sourcePage, $name, $email, $phone, $subjectVal, $message, $ipVal, $uaVal);
+if (!$stmt->execute()) {
+    throw new RuntimeException('Database insert failed.');
+}
+$stmt->close();
 
 $mailSubject = 'New Inquiry: ' . ($subject !== '' ? $subject : 'Contact Form');
 $html = '<h2>New Inquiry</h2>'

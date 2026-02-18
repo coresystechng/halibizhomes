@@ -8,9 +8,7 @@ require __DIR__ . '/db-connect.php';
 
 admin_require_login();
 
-$pdo = admin_pdo();
-$stmt = $pdo->query('SELECT id, source_page, name, email, phone, subject, message, created_at FROM contact_inquiries ORDER BY created_at DESC LIMIT 200');
-$rows = $stmt->fetchAll();
+$rows = admin_db_query_all('SELECT id, source_page, name, email, phone, subject, message, created_at FROM contact_inquiries ORDER BY created_at DESC LIMIT 200');
 
 ?>
 

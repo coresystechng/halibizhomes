@@ -30,17 +30,15 @@ if ($name === '' || $email === '' || $phone === '' || $address === '' || $about 
 $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
 
-$pdo = admin_pdo();
-$stmt = $pdo->prepare('INSERT INTO realtor_applications (name, email, phone, address, about, ip_address, user_agent, created_at) VALUES (:name, :email, :phone, :address, :about, :ip_address, :user_agent, NOW())');
-$stmt->execute([
-    ':name' => $name,
-    ':email' => $email,
-    ':phone' => $phone,
-    ':address' => $address,
-    ':about' => $about,
-    ':ip_address' => $ip !== '' ? $ip : null,
-    ':user_agent' => $ua !== '' ? $ua : null,
-]);
+$ipVal = $ip !== '' ? $ip : null;
+$uaVal = $ua !== '' ? $ua : null;
+
+$stmt = admin_db_prepare('INSERT INTO realtor_applications (name, email, phone, address, about, ip_address, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, NOW())');
+$stmt->bind_param('sssssss', $name, $email, $phone, $address, $about, $ipVal, $uaVal);
+if (!$stmt->execute()) {
+    throw new RuntimeException('Database insert failed.');
+}
+$stmt->close();
 
 $mailSubject = 'New Realtor Application';
 $html = '<h2>New Realtor Application</h2>'

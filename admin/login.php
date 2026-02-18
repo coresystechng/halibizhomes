@@ -25,10 +25,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($username === '' || $password === '') {
             $error = 'Invalid username or password.';
         } else {
-            $pdo = admin_pdo();
-            $stmt = $pdo->prepare('SELECT id, username, password_hash FROM admin_users WHERE username = :username LIMIT 1');
-            $stmt->execute([':username' => $username]);
-            $user = $stmt->fetch();
+            $stmt = admin_db_prepare('SELECT id, username, password_hash FROM admin_users WHERE username = ? LIMIT 1');
+            $stmt->bind_param('s', $username);
+            if (!$stmt->execute()) {
+                throw new RuntimeException('Database query failed.');
+            }
+            $res = $stmt->get_result();
+            $user = $res ? $res->fetch_assoc() : null;
+            if ($res) {
+                $res->free();
+            }
+            $stmt->close();
 
             if (!$user || !password_verify($password, (string)$user['password_hash'])) {
                 $error = 'Invalid username or password.';

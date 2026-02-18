@@ -8,9 +8,8 @@ require __DIR__ . '/db-connect.php';
 
 admin_require_login();
 
-$pdo = admin_pdo();
-$inquiriesCount = (int)$pdo->query('SELECT COUNT(*) AS c FROM contact_inquiries')->fetch()['c'];
-$realtorsCount = (int)$pdo->query('SELECT COUNT(*) AS c FROM realtor_applications')->fetch()['c'];
+$inquiriesCount = (int)admin_db_query_value('SELECT COUNT(*) FROM contact_inquiries');
+$realtorsCount = (int)admin_db_query_value('SELECT COUNT(*) FROM realtor_applications');
 $username = (string)($_SESSION['admin_username'] ?? 'admin');
 
 ?>
