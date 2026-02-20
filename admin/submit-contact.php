@@ -45,14 +45,35 @@ if (!$stmt->execute()) {
 $stmt->close();
 
 $mailSubject = 'New Inquiry: ' . ($subject !== '' ? $subject : 'Contact Form');
-$html = '<h2>New Inquiry</h2>'
-    . '<p><strong>Source:</strong> ' . htmlspecialchars($source !== '' ? $source : 'unknown', ENT_QUOTES, 'UTF-8') . '</p>'
-    . '<p><strong>Name:</strong> ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</p>'
-    . '<p><strong>Email:</strong> ' . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . '</p>'
-    . '<p><strong>Phone:</strong> ' . htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') . '</p>'
-    . '<p><strong>Subject:</strong> ' . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . '</p>'
-    . '<p><strong>Message:</strong><br>' . nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8')) . '</p>';
-
+$html = '
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>' . htmlspecialchars($mailSubject, ENT_QUOTES, 'UTF-8') . '</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; margin-bottom: 20px; border-bottom: 2px solid #45a049; padding-bottom: 10px; }
+        .field { margin-bottom: 15px; }
+        .field strong { color: #555; display: inline-block; min-width: 80px; }
+        .field span { color: #000; }
+        .login-btn { display: inline-block; margin-top: 30px; padding: 12px 24px; background-color: #45a049; color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .login-btn:hover { background-color: #087708; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>New Inquiry</h2>
+        <div class="field"><strong>Name:</strong> <span>' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</span></div>
+        <div class="field"><strong>Email:</strong> <span>' . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . '</span></div>
+        <div class="field"><strong>Subject:</strong> <span>' . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . '</span></div>
+        <hr>
+        <a href="https://halibizhomes.com/admin/messages.php" class="login-btn">View in Admin Dashboard</a>
+    </div>
+</body>
+</html>
+';
 admin_send_mail($mailSubject, $html);
 
 header('Location: ' . ($source === 'contact' ? '../contact.html' : '../index.html') . '?success=1');
