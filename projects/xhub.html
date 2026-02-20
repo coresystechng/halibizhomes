@@ -40,16 +40,16 @@
     :root {
         --bg-color: #f8f9fa;
         --text-color: #343a40;
-        --overlay-color: linear-gradient(rgba(255,255,255,0.0), rgba(255,255,255,0.2), rgba(255,255,255,1));
+        --overlay-color: linear-gradient(rgba(255,255,255,0.0), rgba(255,255,255,0.1), rgba(255,255,255,1));
       }
 
       .hero-section {
         position: relative;
-        height: 80vh;
+        height: 70vh;
         width: 100%;
         background:
           var(--overlay-color),
-          url('../assets/images/projects/xhub.jpeg') center center / cover no-repeat;
+          url('../assets/images/projects/xhub-3.jpeg') center center / cover no-repeat;
         color: var(--text-color);
         display: flex;
         flex-direction: column;
@@ -130,7 +130,7 @@
         justify-content: center;
         margin-right: 1rem;
         font-size: 1.2rem;
-        color: var(--bg-secondary);
+        color: var(--bg-primary);
       }
       
       .gallery-item {
@@ -170,7 +170,7 @@
         top: 0;
         width: 2px;
         height: 100%;
-        background: var(--bg-secondary);
+        background: var(--bg-primary);
       }
       
       .timeline-dot {
@@ -179,13 +179,13 @@
         top: 0;
         width: 12px;
         height: 12px;
-        background: var(--bg-secondary);
+        background: var(--bg-primary);
         border-radius: 50%;
         border: 2px solid #000;
       }
       
       .status-proposed {
-        background: var(--bg-secondary);
+        background: var(--bg-primary);
         color: white;
         padding: 0.25rem 0.75rem;
         border-radius: 20px;
@@ -212,19 +212,19 @@
                     <li class="nav-item">
                       <a class="nav-link" href="../about.html">About Us</a>
                     </li>
-                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                    <li class="nav-item d-none d-lg-inline ms-3">
                       •
                     </li>
                     <li class="nav-item">
                       <a class="nav-link active" href="../projects.html">Projects</a>
                     </li>
-                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                    <li class="nav-item d-none d-lg-inline ms-3">
                       •
                     </li>
                     <li class="nav-item">
                       <a class="nav-link" href="../investment.html">Investments</a>
                     </li>
-                    <li class="nav-item d-none d-lg-inline text-white-50 ms-3">
+                    <li class="nav-item d-none d-lg-inline ms-3">
                         •
                     </li>
                     <li class="nav-item">
@@ -239,15 +239,15 @@
         <div class="row mt-5 mt-md-0">
             <div class="col-lg-8 mt-5 mt-md-0">
                 <div class="d-flex align-items-center mb-3 mt-5 mt-md-0">
-                    <h1 class="hero-title me-3">XHUB by Halibiz</h1>
-                    <span class="badge bg-primary p-2">APPROVED</span>
+                    <h1 class="hero-title d-inline-block mt-4 bg-white text-dark p-2 rounded-2">XHUB by Halibiz</h1>
                 </div>
-                <p class="hero-subtitle">
+                <p class="hero-subtitle d-inline-block bg-white text-dark p-2 rounded-2">
                     Boldly conceived commercial development set to redefine the professional landscape of Apo, one of Abuja's fastest-growing and most strategically positioned districts.
                 </p>
             </div>
         </div>
     </div>
+    <div class="container hero-footer"></div>
   </section>
 </header>
 
@@ -265,55 +265,53 @@
       </nav>
       
       <div class="my-3">
-        <span class="badge bg-primary text-white p-2">COMPLETED</span>
-        <span class="badge border border-primary text-primary p-2">NOW SELLING</span>
+        <span class="badge border border-dark text-dark p-2">APPROVED</span>
       </div>
       
       <div class="row">
         <div class="col-lg-8">
-          <h2 class="section-title text-secondary mb-4">Project Overview</h2>
+          <h2 class="section-title text-primary mb-4">Project Overview</h2>
           <p class="section-text mb-4">
             XHUB by Halibiz is a boldly conceived commercial development set to redefine the professional landscape of Apo, one of Abuja's fastest-growing and most strategically positioned districts. Rising across five thoughtfully designed floors, XHUB introduces an elevated standard of intelligent workspaces to a location ripe with commercial potential. Designed for the ambitious enterprise and the discerning investor alike, XHUB fuses architectural sophistication with the hallmark smart technology integration that defines every Halibiz development.
           </p>
           <p class="section-text mb-4">
             This development represents a unique opportunity to establish a presence in one of Abuja's most promising commercial corridors. XHUB combines cutting-edge infrastructure with flexible design principles, creating workspaces that adapt to the evolving needs of modern businesses while maintaining the highest standards of sustainability and efficiency.
           </p>
-          
-          <h3 class="text-secondary mb-4">Key Features</h3>
+          <p class="my-4"><a href="../contact.html" class="btn btn-primary p-2">Make An Inquiry <i class="bi bi-arrow-right ms-2"></i></a></p>
+          <h3 class="text-primary mb-4">Key Features</h3>
           <div class="row g-4">
             <div class="col-md-6">
               <div class="feature-highlight border">
-                <h4 class="text-secondary mb-3"><i class="bi bi-wifi me-2"></i>High-Speed Connectivity</h4>
-                <p>Building-wide fibre optic infrastructure delivering enterprise-grade internet access, with individually allocated bandwidth per suite and resilient backup systems engineered to ensure zero operational downtime.</p>
+                <h4 class="text-primary mb-3"><i class="bi bi-wifi me-2"></i>High-Speed Connectivity</h4>
+                <p>Building-wide fibre optic infrastructure delivering enterprise-grade internet access, with individually allocated bandwidth per suite.</p>
               </div>
             </div>
             <div class="col-md-6">
               <div class="feature-highlight border">
-                <h4 class="text-secondary mb-3"><i class="bi bi-grid-3x3-gap me-2"></i>Flexible Floor Layouts</h4>
-                <p>Generously proportioned floor plates designed with adaptability at their core — spaces may be redesigned, merged, or subdivided to precisely accommodate the evolving clientele demands.</p>
+                <h4 class="text-primary mb-3"><i class="bi bi-grid-3x3-gap me-2"></i>Flexible Floor Layouts</h4>
+                <p>Proportioned floor plates designed with adaptability at their core — spaces may be redesigned to precisely accommodate client demands.</p>
               </div>
             </div>
             <div class="col-md-6">
               <div class="feature-highlight border">
-                <h4 class="text-secondary mb-3"><i class="bi bi-shield-check me-2"></i>Comprehensive Security</h4>
+                <h4 class="text-primary mb-3"><i class="bi bi-shield-check me-2"></i>Comprehensive Security</h4>
                 <p>An integrated 24-hour security ecosystem encompassing high-definition CCTV surveillance, biometric and remote-based access control.</p>
               </div>
             </div>
             <div class="col-md-6">
               <div class="feature-highlight border">
-                <h4 class="text-secondary mb-3"><i class="bi bi-lightning-charge me-2"></i>Smart Infrastructure</h4>
+                <h4 class="text-primary mb-3"><i class="bi bi-lightning-charge me-2"></i>Smart Infrastructure</h4>
                 <p>Intelligent automated lighting systems paired with renewable energy technology to achieve peak energy efficiency and minimise operational costs.</p>
               </div>
             </div>
           </div>
-          <p class="my-4"><a href="../contact.html" class="btn btn-primary p-2">Make An Inquiry <i class="bi bi-arrow-right ms-2"></i></a></p>
         </div>
         
         <div class="col-lg-4">
-          <div class="feature-highlight">
-            <h3 class="text-secondary mb-4">Quick Facts</h3>
+          <div class="feature-highlight border">
+            <h3 class="text-primary mb-4">Quick Facts</h3>
             <div class="spec-item">
-              <div class="spec-icon">
+              <div class="spec-icon border-primary">
                 <i class="bi bi-building"></i>
               </div>
               <div>
@@ -322,7 +320,7 @@
               </div>
             </div>
             <div class="spec-item">
-              <div class="spec-icon">
+              <div class="spec-icon border-primary">
                 <i class="bi bi-grid"></i>
               </div>
               <div>
@@ -331,7 +329,7 @@
               </div>
             </div>
             <div class="spec-item">
-              <div class="spec-icon">
+              <div class="spec-icon border-primary">
                 <i class="hgi hgi-stroke hgi-carousel-vertical"></i>
               </div>
               <div>
@@ -340,7 +338,7 @@
               </div>
             </div>
             <div class="spec-item">
-              <div class="spec-icon">
+              <div class="spec-icon border-primary">
                 <i class="bi bi-geo-alt"></i>
               </div>
               <div>
@@ -350,13 +348,13 @@
             </div>
           </div>
           
-          <div class="feature-highlight mt-4">
-            <h4 class="text-secondary mb-3">Investment Highlights</h4>
+          <div class="feature-highlight border d-none d-lg-block mt-4">
+            <h4 class="text-primary mb-3">Investment Highlights</h4>
             <ul class="list-unstyled">
-              <li class="mb-2"><i class="bi bi-check-circle-fill text-secondary me-2"></i>Rapidly expanding Apo commercial corridor</li>
-              <li class="mb-2"><i class="bi bi-check-circle-fill text-secondary me-2"></i>Early-entry investment advantage</li>
-              <li class="mb-2"><i class="bi bi-check-circle-fill text-secondary me-2"></i>Future-ready smart infrastructure</li>
-              <li class="mb-2"><i class="bi bi-check-circle-fill text-secondary me-2"></i>Flexible and structured payment options</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Rapidly expanding Apo commercial corridor</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Early-entry investment advantage</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Future-ready smart infrastructure</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Flexible and structured payment options</li>
             </ul>
           </div>
         </div>
@@ -367,7 +365,7 @@
   <!-- Gallery Section -->
   <section class="content-section-alt">
     <div class="container">
-      <h2 class="section-title text-secondary mb-5">Project Gallery</h2>
+      <h2 class="section-title text-primary mb-5">Project Gallery</h2>
       <div class="row g-4">
         <div class="col-lg-7 col-md-6">
           <div class="gallery-item">
@@ -411,12 +409,12 @@
   <!-- Specifications -->
   <section class="project-details">
     <div class="container">
-      <h2 class="section-title text-secondary mb-5">Technical Specifications</h2>
+      <h2 class="section-title text-primary mb-5">Technical Specifications</h2>
       <div class="row">
         <div class="col-lg-6">
-          <h3 class="text-secondary mb-4">Building Specifications</h3>
+          <h3 class="text-primary mb-4">Building Specifications</h3>
           <div class="spec-item">
-            <div class="spec-icon">
+            <div class="spec-icon border-primary">
               <i class="bi bi-rulers"></i>
             </div>
             <div>
@@ -425,7 +423,7 @@
             </div>
           </div>
           <div class="spec-item">
-            <div class="spec-icon">
+            <div class="spec-icon border-primary">
               <i class="bi bi-layers"></i>
             </div>
             <div>
@@ -434,7 +432,7 @@
             </div>
           </div>
           <div class="spec-item">
-            <div class="spec-icon">
+            <div class="spec-icon border-primary">
               <i class="hgi hgi-stroke hgi-carousel-vertical"></i>
             </div>
             <div>
@@ -443,7 +441,7 @@
             </div>
           </div>
           <div class="spec-item">
-            <div class="spec-icon">
+            <div class="spec-icon border-primary">
               <i class="bi bi-lightning-charge"></i>
             </div>
             <div>
@@ -454,7 +452,7 @@
         </div>
         
         <div class="col-lg-6">
-          <h3 class="text-secondary mb-4">Map Location</h3>
+          <h3 class="text-primary mb-4">Map Location</h3>
           <div class="map-wrapper mt-3">
             <div class="ratio ratio-16x9 rounded-4 overflow-hidden">
               <iframe
@@ -477,22 +475,22 @@
   <section class="project-details content-section-alt">
     <div class="container">
       <div class="text-center">
-        <h2 class="section-title text-secondary mb-4">Interested in XHUB by Halibiz?</h2>
+        <h2 class="section-title text-primary mb-4">Interested in XHUB by Halibiz?</h2>
         <p class="section-subtitle mx-auto text-center mb-5">
           Secure your position in Abuja's emerging commercial powerhouse. Contact us to learn more about this early-entry investment opportunity.
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-          <a href="../contact.html#inquiry-form" class="btn btn-secondary btn-lg px-4 py-3">
+          <a href="../contact.html#inquiry-form" class="btn btn-primary btn-lg px-4 py-3">
             <i class="bi bi-calendar-check me-2"></i>Schedule Consultation
           </a>
-          <button type="button" class="btn btn-outline-secondary btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#contactModal">
+          <button type="button" class="btn btn-outline-primary btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#contactModal">
             <i class="bi bi-info-circle me-2"></i>Check Availability
           </button>
 
           <!-- Contact Modal -->
           <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
             <div class="modal-dialog">
-              <div class="modal-content bg-dark">
+              <div class="modal-content">
                 <div class="modal-header">
                   <h5 class="modal-title" id="contactModalLabel">Contact Information</h5>
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -500,9 +498,9 @@
                 <div class="modal-body">
                   <p>You can reach us via these channels</p>
                   <div class="text-center">
-                    <a href="tel:+2348168450707" class="btn btn-outline-secondary text-color p-2 mx-1"><i class="bi bi-telephone me-2"></i>Call Now</a>
-                    <a href="mailto:inquires@halibizhomes.com" class="btn btn-info text-color p-2 mx-1"><i class="bi bi-envelope me-2"></i>Email Us</a>
-                    <a href="https://wa.me/+2348168450707" class="btn btn-secondary text-color p-2 mx-1"><i class="bi bi-whatsapp me-2"></i>Send a Message</a>
+                    <a href="tel:+2348168450707" class="my-3 my-md-0 d-block d-md-inline btn btn-outline-primary text-color p-2 mx-1"><i class="bi bi-telephone me-2"></i>Call Now</a>
+                    <a href="malto:inquires@halibizhomes.com" class="my-3 my-md-0 d-block d-md-inline btn btn-outline-secondary p-2 mx-1"><i class="bi bi-envelope me-2"></i>Email Us</a>
+                    <a href="https://wa.me/+2348168450707" class="my-3 my-md-0 d-block d-md-inline btn btn-primary text-color p-2 mx-1"><i class="bi bi-whatsapp me-2"></i>Send a Message</a>
                   </div>
                 </div>
                 <div class="modal-footer">
@@ -515,6 +513,78 @@
       </div>
     </div>
   </section>
+    <!-- View Other Projects Section -->
+  <section class="content-section-alt py-5">
+    <div class="container">
+      <hr class="text-color my-4">
+      <div class="text-center mb-5">
+        <h2 class="section-title text-primary mb-3">Explore Other Projects</h2>
+        <p class="section-text">Discover more of Halibiz's premium developments</p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card border rounded-2 h-100">
+            <div class="project-header">
+              <img src="../assets/images/projects/Xbox-1.jpg" alt="XBOX by Halibiz" class="img-fluid rounded-2">
+            </div>
+            <div class="project-body px-3 py-4">
+              <div class="d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">XBOX by Halibiz</h5>
+                <span class="badge bg-primary">COMPLETED</span>
+              </div>
+              <p class="section-text mb-3">
+                Premium residential project featuring privacy, vertical convenience, and contemporary aesthetics in an established neighborhood.
+              </p>
+              <a href="xbox.html" class="btn btn-sm btn-outline-primary">View Details <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card border rounded-2 h-100">
+            <div class="project-header">
+              <img src="../assets/images/projects/Xplug_1.JPG" alt="XPLUG by Halibiz" class="img-fluid rounded-2">
+            </div>
+            <div class="project-body px-3 py-4">
+              <div class="d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">XPLUG By Halibiz</h5>
+                <span class="badge bg-primary">COMPLETED</span>
+              </div>
+              <p class="section-text mb-3">
+                Modern office space featuring smart infrastructure and modular layouts designed for high-efficiency professional use.
+              </p>
+              <a href="xplug.html" class="btn btn-sm btn-outline-primary">View Details <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card border rounded-2 h-100">
+            <div class="project-header">
+              <img src="../assets/images/projects/xspace.jpeg" alt="XSPACE by Halibiz" class="img-fluid rounded-2">
+            </div>
+            <div class="project-body px-3 py-4">
+              <div class="d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">XSPACE by Halibiz</h5>
+                <span class="badge bg-warning">CONSTRUCTION</span>
+              </div>
+              <p class="section-text mb-3">
+                A visionary workspace development for commercial real estate in the prestigious and highly sought-after Wuse II district of Abuja.
+              </p>
+              <a href="xspace.html" class="btn btn-sm btn-outline-primary">View Details <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-5">
+        <a href="../projects.html" class="btn btn-primary btn-lg">
+          <i class="bi bi-grid-3x3-gap me-2"></i>View All Projects
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 
@@ -523,21 +593,21 @@
   <section class="content-section">
       <div class="container">
         <div class="row">
-          <div class="col-lg-5">
+          <div class="col-lg-4">
             <div class="contact-info">
                     <h4>Halibiz Flexible & Smart Homes</h4>
-                    <p>Providing sustainable, secure, and modern housing solutions. </p>
-                      <div class="contact-detail d-flex align-items-center">
-                        <a href="../contact.html" class="btn btn-outline-secondary p-3 d-flex align-items-center">
+                    <p class="my-0">Ethical & Classical. Providing sustainable, secure, <br> and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center mt-2">
+                        <a href="../contact.html" class="btn btn-outline-primary p-3 d-flex align-items-center">
                           <span>Get Started <i class="bi bi-arrow-right ms-2"></i></span>
                         </a>
                       </div>
                   </div>
               </div>
-              <div class="col-lg-7">
+              <div class="col-lg-8">
                   <!-- Map or contact form placeholder -->
               <div class="contact-links">
-                <h4 class="d-md-none mt-2 text-secondary">Quick Links</h4>
+                <h4 class="d-md-none mt-2 text-primary">Quick Links</h4>
                 <div class="row g-4 g-lg-0">
                   <div class="col-md-3">
                     <ul class="list-unstyled">
@@ -565,43 +635,18 @@
                       <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook"><i class="bi bi-facebook me-1"></i>Facebook</a></li>
                     </ul>                   
                   </div>
-                  <ul class="list-unstyled">
-                    <li class="mb-2"><a href="../index.html" class="text-color text-decoration-none underline-on-hover">Home</a></li>
-                    <li class="mb-2"><a href="../about.html" class="text-color text-decoration-none underline-on-hover">About Us</a></li>
-                    <li class="mb-2"><a href="../projects.html" class="text-color text-decoration-none underline-on-hover">Our Projects</a></li>
-                  </ul>
-                </div>
-                <div class="col-md-4">
-                  <ul class="list-unstyled">
-                    <li class="mb-2"><a href="../contact.html" class="text-color text-decoration-none underline-on-hover">What We Build</a></li>
-                    <li class="mb-2"><a href="../investment.html" class="text-color text-decoration-none underline-on-hover">Investment Opportunities</a></li>
-                    <li class="mb-2"><a href="../contact.html" class="text-color text-decoration-none underline-on-hover">Book an Appointment</a></li>
-                  </ul>
-                </div>
-                <div class="col-md-3">
-                  <ul class="list-unstyled">
-                    <li class="mb-2"><a href="../privacy-policy.html" class="text-color text-decoration-none underline-on-hover">Privacy Policy</a></li>
-                    <li class="mb-2"><a href="../terms-of-use.html" class="text-color text-decoration-none underline-on-hover">Terms of Use</a></li>
-                  </ul>                   
-                </div>
-                <div class="col-md-3">
-                  <ul class="list-unstyled">
-                    <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Instagram"><i class="bi bi-instagram"></i> Instagram</a></li>
-                    <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook"><i class="bi bi-facebook"></i> Facebook</a></li>
-                  </ul>                   
                 </div>
               </div>
             </div>
           </div>
-        </div>
       </div>
-    </section>
+  </section>
 
-    <div class="text-center container py-4">
+  <div class="text-center container py-4">
       <hr class="text-color">
-      <small class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</small>
+        <small class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</small>
     </div>
-  </footer>
+</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
   <script src="../assets/js/project-gallery-lightbox.js"></script>
