@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Gallery - Halibiz Homes</title>
+    
+    <!-- GLightbox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/css/glightbox.min.css">
+    
+    <!-- Bootstrap CSS for layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="shortcut icon" href="assets/images/logo/logo_cropped.ico" type="image/x-icon">
+    
+    <style>
+      :root {
+        --bg-color: #f8f9fa;
+        --text-color: #343a40;
+        --overlay-color: linear-gradient( rgba(255,255,255,0.0), rgba(255,255,255,0.1), rgba(255,255,255,1));
+      }
+
+      .hero-section {
+        position: relative;
+        height: 70vh;
+        width: 100%;
+        background:
+          var(--overlay-color),
+          url('./assets/images/hero/camera.jpg') center center / cover no-repeat;
+        color: var(--text-color);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2rem 0;
+      }
+
+      /* Underline Effect on Nav Links on Hover */
+      .main-navbar .nav-link{
+        position: relative;
+        display: inline-block;
+        padding-bottom: 4px;
+        transition: color .2s ease;
+      }
+
+      .main-navbar .nav-link.active {
+        color: #B85042 !important;
+        font-weight: bold !important;
+      }
+      .main-navbar .nav-link::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s ease;
+      }
+      .main-navbar .nav-link:hover::after,
+      .main-navbar .nav-link:focus::after{
+        transform: scaleX(1);
+      }
+      
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            aspect-ratio: 4/3;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px 15px 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-overlay h5 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .gallery-overlay p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<header>
+  <section class="hero-section">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
+    <div class="container">
+      <a class="navbar-brand d-none d-md-block" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="150px"></a>
+      <a class="navbar-brand d-md-none" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav align-items-end align-items-lg-center ms-lg-4">
+              <li class="nav-item">
+                <a class="nav-link fw-bold" href="index.html">Home</a>
+              </li>
+              <li class="nav-item d-none d-lg-inline ms-3">
+                •
+              </li>
+              <li class="nav-item">
+                <a class="nav-link fw-bold" href="about.html">About Us</a>
+              </li>
+              <li class="nav-item d-none d-lg-inline ms-3">
+                •
+              </li>
+              <li class="nav-item">
+                <a class="nav-link fw-bold active" href="gallery.html">Gallery</a>
+              </li>
+              <li class="nav-item d-none d-lg-inline ms-3">
+                  •
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link fw-bold" href="contact.html">Contact Us</a>
+              </li>
+          </ul>
+      </div>
+    </div>
+    </nav>
+
+    <div class="container">
+        <div class="row mt-5 mt-md-0">
+            <div class="col-lg-7 mt-5 mt-md-0">
+                <h1 class="hero-title d-inline-block mt-4 bg-white text-dark p-2 rounded-2">Our Gallery</h1>
+                <p class="hero-subtitle d-inline-block bg-white text-dark p-2 rounded-1">
+                    Explore our projects and achievements through stunning visuals
+                </p>
+                <div>
+                  <a href="#gallery" class="btn btn-primary p-3 me-2">View Gallery<i class="bi bi-arrow-down ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hero-footer"></div>
+  </section>
+</header>
+
+<main>
+  <!-- Gallery Section -->
+  <section id="gallery" class="content-section">
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h2 class="section-title">Project Showcase</h2>
+                <p class="section-subtitle mx-auto text-center">Browse through our completed projects and ongoing developments</p>
+            </div>
+        
+            <!-- Projects Gallery -->
+            <div class="gallery-grid" id="projects-grid">
+                <!-- Project images will be inserted here -->
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- CTA Section -->
+<section class="content-section-alt">
+  <div class="container text-center">
+    <h2 class="section-title mb-3">Ready to Build With Us?</h2>
+    <p class="section-subtitle mx-auto mb-4">Tell us what you want to develop and we'll recommend the best path <br>  —from design to delivery.</p>
+    <a href="contact.html" class="btn btn-primary px-5 py-3">Contact Us <i class="bi bi-arrow-right ms-2"></i></a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-white">
+  <section class="content-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="contact-info">
+                    <h4>Halibiz Flexible & Smart Homes</h4>
+                    <p class="my-0">Ethical & Classical. Providing sustainable, secure, <br> and modern housing solutions. </p>
+                      <div class="contact-detail d-flex align-items-center mt-2">
+                        <a href="contact.html" class="btn btn-outline-primary p-3 d-flex align-items-center">
+                          <span>Get Started <i class="bi bi-arrow-right ms-2"></i></span>
+                        </a>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-lg-8">
+                  <!-- Map or contact form placeholder -->
+              <div class="contact-links">
+                <h4 class="d-md-none mt-2 text-primary">Quick Links</h4>
+                <div class="row g-4 g-lg-0">
+                  <div class="col-md-3">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="index.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-house me-1"></i>Home</a></li>
+                      <li class="mb-2"><a href="about.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-info-circle me-1"></i>About Us</a></li>
+                      <li class="mb-2"><a href="projects.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-building me-1"></i>Our Projects</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-3">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="gallery.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-images me-1"></i>Our Gallery</a></li>
+                      <li class="mb-2"><a href="investment.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-briefcase me-1"></i>Investments Info</a></li>
+                      <li class="mb-2"><a href="contact.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-headset me-1"></i>Appointments & Tours</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-md-3">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="privacy-policy.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-shield-check me-1"></i>Privacy Policy</a></li>
+                      <li class="mb-2"><a href="terms-of-use.html" class="text-color text-decoration-none underline-on-hover"><i class="bi bi-file-earmark-text me-1"></i>Terms of Use</a></li>
+                    </ul>                   
+                  </div>
+                  <div class="col-md-3">
+                    <ul class="list-unstyled">
+                      <li class="mb-2"><a href="https://www.instagram.com/halibizhomes/" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Instagram"><i class="bi bi-instagram me-1"></i>Instagram</a></li>
+                      <li class="mb-2"><a href="https://facebook.com/profile.php?id=61559610693267" target="_blank" class="text-color text-decoration-none underline-on-hover" aria-label="Facebook"><i class="bi bi-facebook me-1"></i>Facebook</a></li>
+                    </ul>                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+  </section>
+
+  <div class="text-center container py-4">
+      <hr class="text-color">
+        <small class="mb-0 text-color">&copy; 2026 Halibiz Flexible Homes. All rights reserved.</small>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/js/glightbox.min.js"></script>
+    
+    <script>
+        // Image data organized by category
+        const galleryData = {
+            projects: [
+                { src: 'assets/images/projects/17R_Apartment_3D_1.jpeg', title: '17R Apartment 3D View 1', category: 'projects' },
+                { src: 'assets/images/projects/17R_Apartment_3D_2.jpeg', title: '17R Apartment 3D View 2', category: 'projects' },
+                { src: 'assets/images/projects/Halibiz_Mall_3D-2.jpeg', title: 'Halibiz Mall 3D View 2', category: 'projects' },
+                { src: 'assets/images/projects/Halibiz_Mall_3D.jpeg', title: 'Halibiz Mall 3D View', category: 'projects' },
+                { src: 'assets/images/projects/Halibiz_mall_4.jpeg', title: 'Halibiz Mall View 4', category: 'projects' },
+                { src: 'assets/images/projects/Halibiz_mall_site_2.jpeg', title: 'Halibiz Mall Site 2', category: 'projects' },
+                { src: 'assets/images/projects/Halibiz_mall_site_3.jpeg', title: 'Halibiz Mall Site 3', category: 'projects' },
+                { src: 'assets/images/projects/Halibiz_mall_site_5.jpeg', title: 'Halibiz Mall Site 5', category: 'projects' },
+                { src: 'assets/images/projects/House_17R_1.jpeg', title: 'House 17R View 1', category: 'projects' },
+                { src: 'assets/images/projects/House_17R_2.jpeg', title: 'House 17R View 2', category: 'projects' },
+                { src: 'assets/images/projects/House_17R_3.jpeg', title: 'House 17R View 3', category: 'projects' },
+                { src: 'assets/images/projects/House_17R_4.jpeg', title: 'House 17R View 4', category: 'projects' },
+                { src: 'assets/images/projects/House_17R_5.jpeg', title: 'House 17R View 5', category: 'projects' },
+                { src: 'assets/images/projects/House_17_1.PNG', title: 'House 17 View 1', category: 'projects' },
+                { src: 'assets/images/projects/House_17_2.PNG', title: 'House 17 View 2', category: 'projects' },
+                { src: 'assets/images/projects/House_17_3.PNG', title: 'House 17 View 3', category: 'projects' },
+                { src: 'assets/images/projects/XSPACE_3D.jpeg', title: 'XSPACE 3D View', category: 'projects' },
+                { src: 'assets/images/projects/Xbox-1.jpg', title: 'Xbox Project', category: 'projects' },
+                { src: 'assets/images/projects/Xclusive_Villas_2.jpg', title: 'Xclusive Villas', category: 'projects' },
+                { src: 'assets/images/projects/Xplug_1.JPG', title: 'Xplug Project', category: 'projects' },
+                { src: 'assets/images/projects/balcony.jpeg', title: 'Balcony Design', category: 'projects' },
+                { src: 'assets/images/projects/bathroom.jpg', title: 'Bathroom Design', category: 'projects' },
+                { src: 'assets/images/projects/bedroom.jpeg', title: 'Bedroom Design', category: 'projects' },
+                { src: 'assets/images/projects/conference_room.jpg', title: 'Conference Room', category: 'projects' },
+                { src: 'assets/images/projects/halibiz_mall_3.jpeg', title: 'Halibiz Mall View 3', category: 'projects' },
+                { src: 'assets/images/projects/halibiz_mall_5.jpeg', title: 'Halibiz Mall View 5', category: 'projects' },
+                { src: 'assets/images/projects/halibiz_mall_site_1.jpg', title: 'Halibiz Mall Site 1', category: 'projects' },
+                { src: 'assets/images/projects/kitchen.jpeg', title: 'Kitchen Design', category: 'projects' },
+                { src: 'assets/images/projects/living_room.jpeg', title: 'Living Room Design', category: 'projects' },
+                { src: 'assets/images/projects/mixed_use.jpg', title: 'Mixed Use Building', category: 'projects' },
+                { src: 'assets/images/projects/office_1.jpg', title: 'Office Space 1', category: 'projects' },
+                { src: 'assets/images/projects/office_2.jpg', title: 'Office Space 2', category: 'projects' },
+                { src: 'assets/images/projects/shopping_mall.jpg', title: 'Shopping Mall', category: 'projects' },
+                { src: 'assets/images/projects/site_1.jpeg', title: 'Construction Site 1', category: 'projects' },
+                { src: 'assets/images/projects/site_2.jpeg', title: 'Construction Site 2', category: 'projects' },
+                { src: 'assets/images/projects/site_3.JPG', title: 'Construction Site 3', category: 'projects' },
+                { src: 'assets/images/projects/site_4.JPG', title: 'Construction Site 4', category: 'projects' }
+            ]
+        };
+        
+        // Function to create gallery items
+        function createGalleryItem(image) {
+            return `
+                <div class="gallery-item" data-category="${image.category}">
+                    <a href="${image.src}" class="glightbox" data-gallery="${image.category}" data-title="${image.title}">
+                        <img src="${image.src}" alt="${image.title}" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h5>${image.title}</h5>
+                            <p>${image.category.charAt(0).toUpperCase() + image.category.slice(1)}</p>
+                        </div>
+                    </a>
+                </div>
+            `;
+        }
+        
+        // Populate gallery grid
+        function populateGallery() {
+            const projectsGrid = document.getElementById('projects-grid');
+            projectsGrid.innerHTML = galleryData.projects.map(createGalleryItem).join('');
+        }
+        
+        // Initialize GLightbox
+        function initLightbox() {
+            const lightbox = GLightbox({
+                selector: '.glightbox',
+                touchNavigation: true,
+                loop: true,
+                autoplayVideos: true,
+                plyr: {
+                    config: {
+                        ratio: '16:9',
+                        muted: false,
+                        hideControls: true,
+                    }
+                },
+                openEffect: 'zoom',
+                closeEffect: 'zoom',
+                slideEffect: 'slide',
+                moreLength: 0,
+                closeOnOutsideClick: false,
+                startAt: 0,
+                preload: true,
+                descPosition: 'bottom'
+            });
+        }
+        
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            populateGallery();
+            initLightbox();
+        });
+    </script>
+</body>
+</html>
