@@ -488,58 +488,9 @@
           Be part of Abuja's premier commercial destination. Contact us to learn about retail space leasing and investment opportunities.
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-          <a href="#" class="btn btn-primary btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#allotmentModal">
+          <a href="#" class="btn btn-primary btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#mallInventoryModal">
             <i class="bi bi-info-circle me-2"></i>Check Availability
           </a>
-
-          <!-- Allotment Modal -->
-          <div class="modal fade" id="allotmentModal" tabindex="-1" aria-labelledby="allotmentModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-scrollable">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="allotmentModalLabel">Available Allotments</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                  <table class="table table-light table-striped">
-                    <thead>
-                      <tr>
-                        <th>Floor</th>
-                        <th>Type</th>
-                        <th>Units</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Ground</td>
-                        <td>Retail</td>
-                        <td>20</td>
-                      </tr>
-                      <tr>
-                        <td>First</td>
-                        <td>Retail</td>
-                        <td>24</td>
-                      </tr>
-                      <tr>
-                        <td>Second</td>
-                        <td>Retail</td>
-                        <td>24</td>
-                      </tr>
-                      <tr>
-                        <td>Third</td>
-                        <td>Office</td>
-                        <td>8</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="modal-footer">
-                  <a href="tel:+234" class="btn btn-primary me-2"><i class="bi bi-telephone me-2"></i>Call Now</a>
-                  <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
-                </div>
-              </div>
-            </div>
-          </div>
           <button type="button" class="btn btn-outline-primary btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#contactModal">
             Contact Us Today <i class="bi bi-arrow-right ms-2"></i>
           </button>
@@ -704,8 +655,538 @@
     </div>
 </footer>
 
+  <!-- Mall Inventory Modal -->
+  <div class="modal fade" id="mallInventoryModal" tabindex="-1" aria-labelledby="mallInventoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+          
+        <!-- Modal Header -->
+        <div class="modal-header p-4"">
+            <h5 class="modal-title text-primary" id="mallInventoryModalLabel">Available Units</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+          
+        <!-- Modal Body -->
+        <div class="modal-body p-4">
+          <div class="accordion accordion-flush" id="floorAccordion">
+              
+            <!-- Ground Floor -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#groundFloor" aria-expanded="true" aria-controls="groundFloor"></i> Ground Floor (20 Units)</button>
+                </h2>
+                <div id="groundFloor" class="accordion-collapse collapse show" data-bs-parent="#floorAccordion">
+                    <div class="accordion-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover inventory-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 20%;">Unit #</th>
+                                        <th style="width: 50%;">Shop/Office</th>
+                                        <th style="width: 30%; text-align: center;">Unit Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><span class="shop-name">Shop G1</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td><span class="shop-name">Shop G2</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td><span class="shop-name">Shop G3</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td><span class="shop-name">Shop G4</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td><span class="shop-name">Shop G5</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td><span class="shop-name">Shop G6</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td><span class="shop-name">Shop G7</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td><span class="shop-name">Shop G8</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td><span class="shop-name">Shop G9</span></td>
+                                        <td class="text-center"><span class="area-badge">68 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td><span class="shop-name">Shop G10</span></td>
+                                        <td class="text-center"><span class="area-badge">13 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td><span class="shop-name">Shop G11</span></td>
+                                        <td class="text-center"><span class="area-badge">13 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td><span class="shop-name">Shop G12</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td><span class="shop-name">Shop G13</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td><span class="shop-name">Shop G14</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td><span class="shop-name">Shop G15</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td><span class="shop-name">Shop G16</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td><span class="shop-name">Shop G17</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td><span class="shop-name">Shop G18</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td><span class="shop-name">Shop G19</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td><span class="shop-name">Shop G20</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+              
+            <!-- First Floor -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#firstFloor" aria-expanded="false" aria-controls="firstFloor"> First Floor (24 Units)</button>
+                </h2>
+                <div id="firstFloor" class="accordion-collapse collapse" data-bs-parent="#floorAccordion">
+                    <div class="accordion-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover inventory-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 20%;">Unit #</th>
+                                        <th style="width: 50%;">Shop/Office</th>
+                                        <th style="width: 30%; text-align: center;">Unit Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><span class="shop-name">Shop F1</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td><span class="shop-name">Shop F2</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td><span class="shop-name">Shop F3</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td><span class="shop-name">Shop F4</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td><span class="shop-name">Shop F5</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td><span class="shop-name">Shop F6</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td><span class="shop-name">Shop F7</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td><span class="shop-name">Shop F8</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td><span class="shop-name">Shop F9</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td><span class="shop-name">Shop F10</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td><span class="shop-name">Shop F11</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td><span class="shop-name">Shop F12</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td><span class="shop-name">Shop F13</span></td>
+                                        <td class="text-center"><span class="area-badge">56 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td><span class="shop-name">Shop F14</span></td>
+                                        <td class="text-center"><span class="area-badge">17 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td><span class="shop-name">Shop F15</span></td>
+                                        <td class="text-center"><span class="area-badge">17 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td><span class="shop-name">Shop F16</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td><span class="shop-name">Shop F17</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td><span class="shop-name">Shop F18</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td><span class="shop-name">Shop F19</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td><span class="shop-name">Shop F20</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td><span class="shop-name">Shop F21</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td><span class="shop-name">Shop F22</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td><span class="shop-name">Shop F23</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td><span class="shop-name">Shop F24</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+              
+            <!-- 2nd Floor -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#secondFloor" aria-expanded="false" aria-controls="secondFloor"></i> 2nd Floor (24 Units)</button>
+                </h2>
+                <div id="secondFloor" class="accordion-collapse collapse" data-bs-parent="#floorAccordion">
+                    <div class="accordion-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover inventory-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 20%;">Unit #</th>
+                                        <th style="width: 50%;">Shop/Office</th>
+                                        <th style="width: 30%; text-align: center;">Unit Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><span class="shop-name">Shop 1</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td><span class="shop-name">Shop 2</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td><span class="shop-name">Shop 3</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td><span class="shop-name">Shop 4</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td><span class="shop-name">Shop 5</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td><span class="shop-name">Shop 6</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td><span class="shop-name">Shop 7</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td><span class="shop-name">Shop 8</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td><span class="shop-name">Shop 9</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td><span class="shop-name">Shop 10</span></td>
+                                        <td class="text-center"><span class="area-badge">11 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td><span class="shop-name">Shop 11</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td><span class="shop-name">Shop 12</span></td>
+                                        <td class="text-center"><span class="area-badge">22 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td><span class="shop-name">Shop 13</span></td>
+                                        <td class="text-center"><span class="area-badge">56 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td><span class="shop-name">Shop 14</span></td>
+                                        <td class="text-center"><span class="area-badge">17 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td><span class="shop-name">Shop 15</span></td>
+                                        <td class="text-center"><span class="area-badge">17 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td><span class="shop-name">Shop 16</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td><span class="shop-name">Shop 17</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td><span class="shop-name">Shop 18</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td><span class="shop-name">Shop 19</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td><span class="shop-name">Shop 20</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td><span class="shop-name">Shop 21</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td><span class="shop-name">Shop 22</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td><span class="shop-name">Shop 23</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td><span class="shop-name">Shop 24</span></td>
+                                        <td class="text-center"><span class="area-badge">15 m²</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+              
+            <!-- 3rd Floor -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#thirdFloor" aria-expanded="false" aria-controls="thirdFloor"></i> 3rd Floor (9 Units)</button>
+                </h2>
+                <div id="thirdFloor" class="accordion-collapse collapse" data-bs-parent="#floorAccordion">
+                    <div class="accordion-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover inventory-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 20%;">Unit #</th>
+                                        <th style="width: 50%;">Shop/Office</th>
+                                        <th style="width: 30%; text-align: center;">Unit Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>
+                                            <span class="shop-name">Office 1</span>
+                                        </td>
+                                        <td class="text-center"><span class="area-badge">105 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>
+                                            <span class="shop-name">Office 2</span>
+                                        </td>
+                                        <td class="text-center"><span class="area-badge">72.5 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>
+                                            <span class="shop-name">Office 3</span>
+                                        </td>
+                                        <td class="text-center"><span class="area-badge">46 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>
+                                            <span class="shop-name">Office 4</span>
+                                        </td>
+                                        <td class="text-center"><span class="area-badge">45 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>
+                                            <span class="shop-name">Office 5</span>
+                                        </td>
+                                        <td class="text-center"><span class="area-badge">50 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>
+                                            <span class="shop-name">Office 6</span>
+                                        </td>
+                                        <td class="text-center"><span class="area-badge">70 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>
+                                            <span class="shop-name">Office 7</span>
+                                        </td>
+                                        <td class="text-center"><span class="area-badge">79 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>
+                                            <span class="shop-name">Office 8</span>
+                                        </td>
+                                        <td class="text-center"><span class="area-badge">82 m²</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td><span class="shop-name">Shop 9</span></td>
+                                        <td class="text-center"><span class="area-badge">105 m²</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+              
+          </div>
+        </div>    
+      </div>
+    </div>
+  </div>
 <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
 <script src="../assets/js/project-gallery-lightbox.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Optional: Add smooth scroll behavior for accordion
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+            
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Optional: Add custom behavior here if needed
+                });
+            });
+        });
+    </script>
 </body>
 </html>
