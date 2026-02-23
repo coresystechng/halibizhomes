@@ -45,7 +45,7 @@
 
       .hero-section {
         position: relative;
-        height: 85vh;
+        height: 100vh;
         width: 100%;
         color: var(--text-color);
         display: flex;
@@ -64,7 +64,7 @@
       }
 
       .hero-carousel .carousel-item {
-        height: 80vh;
+        height: 100vh;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -219,7 +219,7 @@
   <section class="hero-section">
     <!-- Hero Carousel -->
     <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
-      <div class="carousel-indicators">
+      <div class="carousel-indicators d-none d-xl-block text-center">
         <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
         <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
         <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
@@ -240,7 +240,7 @@
     <div class="hero-content">
       <nav class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar">
         <div class="container">
-          <a class="navbar-brand d-none d-md-block" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="150px"></a>
+          <a class="navbar-brand d-none d-md-block" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="120px"></a>
           <a class="navbar-brand d-md-none" href="/"><img src="assets/images/logo/halibz_logo.PNG" alt="" class="" width="60px"></a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
               <i class="hgi hgi-stroke hgi-more-02 text-color p-2"></i>
@@ -276,16 +276,14 @@
 
     <div class="container">
         <div class="row mt-5">
-            <div class="col-lg-7 mt-5 mt-md-3">
-                <h1 class="hero-title d-inline-block mt-4 bg-white text-dark p-2 rounded-1">Ethical</h1>
-                <br>
-                <h1 class="hero-title d-inline-block my-0 bg-white text-dark p-2 rounded-1">& Classical</h1>
-                <p class="d-inline-block my-3 bg-white text-dark p-2 rounded-1">
+            <div class="col-lg-7 mt-5 mt-md-0">
+                <h1 class="hero-title d-inline-block mt-4 bg-white text-dark p-2 rounded-3 opacity-75">Ethical & Classical</h1>
+                <p class="d-inline-block bg-white text-dark p-2 rounded-3 opacity-75">
                     Providing sustainable, secure, and modern housing solutions. 
                 </p>
                 <div>
                   <a href="contact.html" class="btn btn-primary p-3 me-2">Get Started<i class="bi bi-arrow-right ms-2"></i></a>
-                  <a href="projects.html" class="btn btn-secondary p-3"><i class="bi bi-house me-2"></i>View Projects</a>
+                  <a href="projects.html" class="btn btn-outline-light p-3"><i class="bi bi-house me-2"></i>View Projects</a>
                 </div>
             </div>
         </div>
@@ -293,7 +291,7 @@
   </section>
 </header>
 
-<main>
+<main class="mt-0 mt-lg-5">
   <div id="formAlert" class="mb-3"></div>
   <!-- Our Latest Offerings -->
   <section class="content-section">
@@ -514,6 +512,11 @@
                           <th scope="row">Third Floor</th>
                           <td>XSPACE 15</td>
                           <td>69m<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Third Floor</th>
+                          <td>XSPACE 16</td>
+                          <td>83m<sup>2</sup></td>
                         </tr>
                       </tbody>
                     </table>
