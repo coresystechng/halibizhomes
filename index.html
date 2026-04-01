@@ -33,6 +33,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+    <!-- GLightbox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/css/glightbox.min.css">
     <link rel="shortcut icon" href="assets/images/logo/logo_cropped.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/style.css">
     
@@ -710,7 +712,7 @@
                   <img src="assets/images/projects/workspace.jpg" alt="" class="img-fluid">
                 </div>
                   <div class="card-body p-4">
-                    <h3 class="d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-office-chair me-2"></i><span>Modern Workspaces</span></h3>
+                    <h3 class="d-flex align-items-center text-primary"><i class="hgi hgi-stroke hgi-office-chair me-2"></i><span>Sleek Workspaces</span></h3>
                     <p>Grade-A office spaces designed for modern businesses with flexible layouts and smart technology.</p>
                   </div>
               </div>
@@ -751,6 +753,64 @@
       </div>
       <div class="text-center my-5">
         <a href="what-we-build.html" class="btn btn-primary p-3">Learn More <i class="bi bi-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Preview Section -->
+  <section class="content-section-alt">
+    <div class="container">
+      <h2 class="section-title mb-4 text-center">Project Gallery</h2>
+      <p class="section-subtitle mb-5 text-center">Get a glimpse of our completed projects and ongoing developments</p>
+      
+      <div class="row g-4 mb-5">
+        <!-- Gallery Item 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-preview-item position-relative overflow-hidden rounded-3">
+            <a href="assets/images/projects/Xplug_1.JPG" class="glightbox" data-gallery="index-gallery" data-title="XPLUG - Office Spaces">
+              <img src="assets/images/projects/Xplug_1.JPG" alt="XPLUG Front View" class="img-fluid w-100" style="height: 250px; object-fit: cover;">
+              <div class="gallery-overlay position-absolute bottom-0 start-0 end-0 bg-gradient-to-t from-dark to-transparent p-3">
+                <h5 class="text-white mb-1">XPLUG (Completed)</h5>
+                <p class="text-white-50 small mb-0">Office & Workspaces</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-preview-item position-relative overflow-hidden rounded-3">
+            <a href="assets/images/projects/halibiz_mall_site_1.jpg" class="glightbox" data-gallery="index-gallery" data-title="Halibiz Mall">
+              <img src="assets/images/projects/halibiz_mall_site_1.jpg" alt="Halibiz Mall Site" class="img-fluid w-100" style="height: 250px; object-fit: cover;">
+              <div class="gallery-overlay position-absolute bottom-0 start-0 end-0 bg-gradient-to-t from-dark to-transparent p-3">
+                <h5 class="text-white mb-1">Halibiz Mall (Ongoing) </h5>
+                <p class="text-white-50 small mb-0">Mixed Use Development</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="gallery-preview-item position-relative overflow-hidden rounded-3">
+            <a href="assets/images/projects/Xbox-1.jpg" class="glightbox" data-gallery="index-gallery" data-title="XBOX by Halibiz - Terrace Duplex">
+              <img src="assets/images/projects/Xbox-1.jpg" alt="XBOX Project" class="img-fluid w-100" style="height: 250px; object-fit: cover;">
+              <div class="gallery-overlay position-absolute bottom-0 start-0 end-0 bg-gradient-to-t from-dark to-transparent p-3">
+                <h5 class="text-white mb-1">XBOX by Halibiz (Completed)</h5>
+                <p class="text-white-50 small mb-0">Terrace Duplex</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Gallery CTA -->
+      <div class="text-center">
+        <p class="mb-4 text-muted">Explore our complete collection of project photos and videos</p>
+        <a href="gallery.html" class="btn btn-primary btn-lg px-5 py-3">
+          <i class="bi bi-images me-2"></i>View Full Gallery
+          <i class="bi bi-arrow-right ms-2"></i>
+        </a>
       </div>
     </div>
   </section>
@@ -1485,13 +1545,13 @@
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="videoModalLabel">XSPACE Promotional Video</h5>
+          <h5 class="modal-title" id="videoModalLabel">Halibiz Mall Update</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-0">
           <div class="ratio ratio-16x9">
             <video id="promoVideo" controls autoplay muted>
-              <source src="assets/videos/xpace-promo-video.mp4" type="video/mp4">
+              <source src="assets/videos/halibiz-mall-update.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
           </div>
@@ -1566,6 +1626,35 @@ document.addEventListener('DOMContentLoaded', function() {
         video.play();
       });
     }, 3000); // 5000 milliseconds = 5 seconds
+  });
+</script>
+
+<!-- GLightbox JS -->
+<script src="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/js/glightbox.min.js"></script>
+
+<!-- Initialize GLightbox -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const lightbox = GLightbox({
+      selector: '.glightbox',
+      touchNavigation: true,
+      loop: true,
+      autoplayVideos: true,
+      plyr: {
+        config: {
+          ratio: '16:9',
+          muted: false,
+          hideControls: true,
+        }
+      },
+      openEffect: 'zoom',
+      closeEffect: 'zoom',
+      slideEffect: 'slide',
+      moreLength: 0,
+      closeOnOutsideClick: false,
+      preload: true,
+      descPosition: 'bottom'
+    });
   });
 </script>
 </body>
