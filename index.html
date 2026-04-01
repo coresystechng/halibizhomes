@@ -1480,6 +1480,30 @@
     </div>
   </div>
 
+  <!-- Video Modal -->
+  <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="videoModalLabel">XSPACE Promotional Video</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="ratio ratio-16x9">
+            <video id="promoVideo" controls autoplay muted>
+              <source src="assets/videos/xpace-promo-video.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="gallery.html#videos-grid" class="btn btn-success me-2">More videos <i class="bi bi-arrow-right ms-2"></i></a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- Initialize Carousel -->
@@ -1517,6 +1541,31 @@ document.addEventListener('DOMContentLoaded', function() {
               // Optional: Add custom behavior here if needed
           });
       });
+  });
+</script>
+
+<!-- Video Modal Timer Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Show video modal after 5 seconds
+    setTimeout(function() {
+      const videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
+      videoModal.show();
+      
+      // Optional: Pause video when modal is hidden
+      const video = document.getElementById('promoVideo');
+      const modalElement = document.getElementById('videoModal');
+      
+      modalElement.addEventListener('hidden.bs.modal', function () {
+        video.pause();
+        video.currentTime = 0;
+      });
+      
+      // Optional: Play video when modal is shown
+      modalElement.addEventListener('shown.bs.modal', function () {
+        video.play();
+      });
+    }, 3000); // 5000 milliseconds = 5 seconds
   });
 </script>
 </body>

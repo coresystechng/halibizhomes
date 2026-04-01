@@ -83,6 +83,17 @@
             gap: 1.5rem;
             margin-bottom: 3rem;
         }
+
+        .gallery-subsection-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1rem 0 1.25rem;
+        }
+
+        .gallery-empty {
+            margin: 0 0 2rem;
+            color: #6c757d;
+        }
         
         .gallery-item {
             position: relative;
@@ -202,7 +213,10 @@
                     Explore our projects and achievements through stunning visuals
                 </p>
                 <div>
-                  <a href="#gallery" class="btn btn-primary p-3 me-2">View Gallery<i class="bi bi-arrow-down ms-2"></i></a>
+                  <div class="d-flex">
+                    <a href="#pictures" class="btn btn-primary p-3 me-2 d-flex align-content-center"><i class="bi bi-image me-2"></i><span>See Pictures</span></a>
+                    <a href="#videos" class="btn btn-secondary p-3 d-flex align-content-center"><i class="bi bi-camera-video me-2"></i><span> Watch Videos</span></a>
+                  </div>
                 </div>
             </div>
         </div>
@@ -220,11 +234,17 @@
                 <h2 class="section-title">Project Showcase</h2>
                 <p class="section-subtitle mx-auto text-center">Browse through our completed projects and ongoing developments</p>
             </div>
-        
-            <!-- Projects Gallery -->
-            <div class="gallery-grid" id="projects-grid">
-                <!-- Project images will be inserted here -->
+            <hr id="pictures">
+            <h3 class="gallery-subsection-title">Pictures</h3>
+            <div class="gallery-grid" id="pictures-grid">
+                <!-- Pictures will be inserted here -->
             </div>
+            <hr id="videos">
+            <h3 class="gallery-subsection-title">Videos</h3>
+            <div class="gallery-grid" id="videos-grid">
+                <!-- Videos will be inserted here -->
+            </div>
+            <p id="videos-empty" class="gallery-empty d-none">Videos will appear here soon.</p>
         </div>
     </section>
 </main>
@@ -344,6 +364,12 @@
                 { src: 'assets/images/projects/site_2.jpeg', title: 'Construction Site 2', category: 'projects' },
                 { src: 'assets/images/projects/site_3.JPG', title: 'Construction Site 3', category: 'projects' },
                 { src: 'assets/images/projects/site_4.JPG', title: 'Construction Site 4', category: 'projects' }
+            ],
+            videos: [
+                // Example:
+                // { src: 'https://www.youtube.com/watch?v=VIDEO_ID', title: 'Project Walkthrough', category: 'videos', thumbnail: 'assets/images/projects/site_1.jpeg' }
+                { src: 'assets/videos/xpace-promo-video.mp4', title: 'X-SPACE Promo Video', category: 'videos', thumbnail: 'assets/images/projects/XSPACE_3D.jpeg' },
+                // { src: 'assets/videos/halibiz-mall-site-update.mov', title: 'Halibiz Mall Site Update', category: 'videos', thumbnail: 'assets/images/projects/Halibiz_Mall_3D.jpeg' }
             ]
         };
         
@@ -361,11 +387,38 @@
                 </div>
             `;
         }
+
+        // Function to create video gallery items
+        function createVideoItem(video) {
+            const fallbackThumb = 'assets/images/hero/camera.jpg';
+            return `
+                <div class="gallery-item" data-category="${video.category}">
+                    <a href="${video.src}" class="glightbox" data-gallery="${video.category}" data-type="video" data-title="${video.title}">
+                        <img src="${video.thumbnail || fallbackThumb}" alt="${video.title}" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h5><i class="bi bi-play-circle me-1"></i>${video.title}</h5>
+                            <p>Video</p>
+                        </div>
+                    </a>
+                </div>
+            `;
+        }
         
         // Populate gallery grid
         function populateGallery() {
-            const projectsGrid = document.getElementById('projects-grid');
-            projectsGrid.innerHTML = galleryData.projects.map(createGalleryItem).join('');
+            const picturesGrid = document.getElementById('pictures-grid');
+            const videosGrid = document.getElementById('videos-grid');
+            const videosEmpty = document.getElementById('videos-empty');
+
+            picturesGrid.innerHTML = galleryData.projects.map(createGalleryItem).join('');
+
+            if (galleryData.videos.length > 0) {
+                videosGrid.innerHTML = galleryData.videos.map(createVideoItem).join('');
+                videosEmpty.classList.add('d-none');
+            } else {
+                videosGrid.innerHTML = '';
+                videosEmpty.classList.remove('d-none');
+            }
         }
         
         // Initialize GLightbox
