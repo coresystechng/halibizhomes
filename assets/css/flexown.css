@@ -1,0 +1,56 @@
+.hero-section.flexown-hero {
+  --hero-image: url("../images/hero/hand.jpg");
+  --hero-image-position: right center;
+  height: auto;
+  min-height: 80vh;
+}
+
+.flexown-steps {
+  --flow-gap: 2.5rem;
+  display: grid;
+  gap: var(--flow-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flexown-steps > li {
+  position: relative;
+}
+
+.flexown-step-arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--flow-gap);
+  height: var(--flow-gap);
+  font-size: 1.5rem;
+  line-height: 1;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+@media (max-width: 991.98px) {
+  #main-content,
+  #eligibility-flow,
+  #eligibility-form {
+    scroll-margin-top: 4rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .flexown-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .flexown-step-arrow {
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+  }
+}
+
+.nav-item, .nav-link {
+  color: grey !important;
+}

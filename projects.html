@@ -66,67 +66,11 @@
 			href="assets/images/logo/logo_cropped.ico"
 			type="image/x-icon"
 		/>
-
-		<style>
-			:root {
-				--bg-color: #f8f9fa;
-				--text-color: #343a40;
-				--overlay-color: linear-gradient(
-					rgba(255, 255, 255, 0),
-					rgba(255, 255, 255, 0.1),
-					rgba(255, 255, 255, 1)
-				);
-			}
-
-			.hero-section {
-				position: relative;
-				height: 80vh;
-				width: 100%;
-				background:
-					var(--overlay-color),
-					url("./assets/images/hero/construction_site.jpg") center center /
-						cover no-repeat;
-				color: var(--text-color);
-				display: flex;
-				flex-direction: column;
-				justify-content: space-between;
-				padding: 2rem 0;
-			}
-
-			/* Underline Effect on Nav Links on Hover */
-			.main-navbar .nav-link {
-				position: relative;
-				display: inline-block;
-				padding-bottom: 4px;
-				transition: color 0.2s ease;
-			}
-
-			.main-navbar .nav-link.active {
-				color: #b85042 !important;
-				font-weight: bold !important;
-			}
-			.main-navbar .nav-link::after {
-				content: "";
-				position: absolute;
-				left: 0;
-				bottom: 0;
-				height: 2px;
-				width: 100%;
-				background: currentColor;
-				transform: scaleX(0);
-				transform-origin: left;
-				transition: transform 0.25s ease;
-			}
-			.main-navbar .nav-link:hover::after,
-			.main-navbar .nav-link:focus::after {
-				transform: scaleX(1);
-			}
-		</style>
 	</head>
 	<body>
 		<header>
 			<!-- Hero Section -->
-			<section class="hero-section">
+			<section class="hero-section project-hero">
 				<nav
 					class="navbar navbar-expand-lg navbar-dark bg-transparent main-navbar"
 				>
@@ -174,6 +118,10 @@
 								<li class="nav-item d-none d-lg-inline ms-3">•</li>
 								<li class="nav-item">
 									<a class="nav-link" href="investment.html">Investments</a>
+								</li>
+								<li class="nav-item d-none d-lg-inline ms-3">•</li>
+								<li class="nav-item">
+									<a class="nav-link" href="flexown.html">Flexown</a>
 								</li>
 								<li class="nav-item d-none d-lg-inline ms-3">•</li>
 								<li class="nav-item">

@@ -269,6 +269,12 @@
                         •
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="flexown.html">Flexown</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-inline ms-3">
+                        •
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="contact.html">Contact Us</a>
                     </li>
                 </ul>
@@ -1541,21 +1547,20 @@
     </div>
   </div>
 
-  <!-- Video Modal -->
-  <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+  <!-- Flexown programme modal -->
+  <div class="modal fade" id="flexownModal" tabindex="-1" aria-labelledby="flexownModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="videoModalLabel">Halibiz Flexown Programme</h5>
+          <h2 class="modal-title h5" id="flexownModalLabel">Halibiz Flexown Programme</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-0">
-          <div class="ratio ratio-16x9">
-            <img src="assets/images/hero/flexown-banner.jpeg" alt="Halibiz Flexown Banner">
-          </div>
+        <div class="modal-body">
+          <img src="assets/images/hero/flexown-banner.jpeg" alt="Halibiz Flexown Banner" class="img-fluid mb-3">
+          <p>Buy an eligible Halibiz property with a minimum 40% deposit and pay the balance over 12 or 24 months.</p>
         </div>
         <div class="modal-footer">
-          <a href="gallery.html#videos-grid" class="btn btn-success me-2">Get Started <i class="bi bi-arrow-right ms-2"></i></a>
+          <a href="flexown.html" class="btn btn-success">Get Started <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
@@ -1602,28 +1607,13 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 </script>
 
-<!-- Video Modal Timer Script -->
+<!-- Flexown programme modal timer -->
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    // Show video modal after 5 seconds
+    const flexownModal = new bootstrap.Modal(document.getElementById('flexownModal'));
     setTimeout(function() {
-      const videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
-      videoModal.show();
-      
-      // Optional: Pause video when modal is hidden
-      const video = document.getElementById('promoVideo');
-      const modalElement = document.getElementById('videoModal');
-      
-      modalElement.addEventListener('hidden.bs.modal', function () {
-        video.pause();
-        video.currentTime = 0;
-      });
-      
-      // Optional: Play video when modal is shown
-      modalElement.addEventListener('shown.bs.modal', function () {
-        video.play();
-      });
-    }, 3000); // 5000 milliseconds = 5 seconds
+      flexownModal.show();
+    }, 3000);
   });
 </script>
 

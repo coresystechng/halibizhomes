@@ -391,6 +391,57 @@
     margin-bottom: 1.5rem;
   }
 
+  /* Projects hero layout */
+  .hero-section.project-hero {
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    background:
+      linear-gradient(transparent, rgba(255, 255, 255, 0.1), var(--body-bg)),
+      var(--hero-image, url("../images/hero/construction_site.jpg"))
+      var(--hero-image-position, center center) / cover no-repeat;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem 0;
+  }
+
+  /* Underline Effect on Nav Links on Hover */
+  .project-hero .main-navbar .nav-link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+    transition: color 0.2s ease;
+  }
+
+  .project-hero .main-navbar .nav-link.active {
+    color: var(--bg-secondary) !important;
+    font-weight: bold !important;
+  }
+  .project-hero .main-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .project-hero .main-navbar .nav-link:hover::after,
+  .project-hero .main-navbar .nav-link:focus::after {
+    transform: scaleX(1);
+  }
+
+  @media (min-width: 992px) {
+    .project-hero .main-navbar {
+        position: relative;
+    }
+  }
+
   /* Responsive Styles */
   @media (max-width: 992px) {
     .content-section, .content-section-alt {
