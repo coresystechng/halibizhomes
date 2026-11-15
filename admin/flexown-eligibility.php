@@ -3,15 +3,23 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/admin-ui.php';
 require_once __DIR__ . '/flexown-data.php';
 
 admin_require_login();
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 header('Cache-Control: no-store');
 
-function flexown_escape($value): string
+function flexown_render_status(string $status): void
 {
-    return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $colors = [
+        'received' => 'secondary',
+        'needs_follow_up' => 'warning',
+        'approved' => 'success',
+        'declined' => 'danger',
+    ];
+    echo '<span class="badge text-bg-' . ($colors[$status] ?? 'secondary') . '">'
+        . admin_escape(FLEXOWN_STATUSES[$status] ?? $status) . '</span>';
 }
 
 function flexown_request_string(array $request, string $name): string
@@ -115,46 +123,48 @@ if ($hasNext) {
 ?>
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Flexown Eligibility | Halibiz Admin</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../assets/css/style.css" rel="stylesheet">
-  <link rel="icon" href="../assets/images/logo/logo_cropped.ico">
-</head>
+<?php admin_render_head('Flexown Eligibility'); ?>
 <body class="bg-light">
+  <?php admin_render_header("flexown-eligibility.php"); ?>
   <main class="container py-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-      <h1 class="h2 mb-0">Flexown Eligibility</h1>
-      <div class="d-flex flex-wrap gap-2">
-        <?php if ($entry !== null): ?>
-          <a class="btn btn-sm btn-outline-secondary" href="flexown-eligibility.php">Back to queue</a>
-        <?php endif; ?>
-        <a class="btn btn-sm btn-outline-secondary" href="index.php">Dashboard</a>
-      </div>
+      <h1 class="h2 my-2">Eligibility Details</h1>
+      <?php if ($entry !== null): ?>
+        <a class="btn btn-outline-secondary" href="flexown-eligibility.php"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Back <span class="d-none d-md-inline">to queue</span></a>
+      <?php endif; ?>
     </div>
 
     <?php if ($alert !== ''): ?>
-      <p class="alert alert-warning" role="alert"><?= flexown_escape($alert) ?></p>
+      <p class="alert alert-warning" role="alert"><?= admin_escape($alert) ?></p>
     <?php endif; ?>
 
     <?php if ($ready && $entry !== null): ?>
       <?php if ($notice !== null): ?>
-        <p class="alert alert-<?= flexown_escape($notice[0]) ?>" role="status"><?= flexown_escape($notice[1]) ?></p>
+        <p class="alert alert-<?= admin_escape($notice[0]) ?>" role="status"><?= admin_escape($notice[1]) ?></p>
       <?php endif; ?>
       <div class="row g-3 mb-4">
         <section class="col-lg-7" aria-labelledby="submission-title">
           <div class="card shadow-sm">
             <div class="card-body">
-              <h2 id="submission-title" class="h5"><?= flexown_escape($entry['reference']) ?></h2>
-              <p class="text-muted">Submitted <?= flexown_escape($entry['created_at']) ?></p>
+              <h2 id="submission-title" class="h2 text-primary pt-2 d-flex justify-content-between">
+                <span><?= admin_escape($entry['reference']) ?></span>
+                <span class="small h5"><?php flexown_render_status($entry['status']); ?></span>
+              </h2>
+              <p class="text-muted small"><i class="bi bi-calendar3 me-2"></i><?php admin_render_date($entry['created_at']); ?></p>
+              <hr class="py-1">
               <dl class="row mb-0">
                 <?php foreach (FLEXOWN_FIELDS as $field => $definition): ?>
                   <?php $value = $entry[$field]; ?>
-                  <dt class="col-sm-6"><?= flexown_escape($definition['label']) ?></dt>
-                  <dd class="col-sm-6 text-break"><?= flexown_escape($value === null ? '—' : ($definition['options'][$value] ?? $value)) ?></dd>
+                  <dt class="col-sm-6"><?= admin_escape($definition['label']) ?></dt>
+                  <dd class="col-sm-6 text-break">
+                    <?php if ($field === 'email' || $field === 'phone'): ?>
+                      <?php admin_render_contact_value($field, $value); ?>
+                    <?php elseif ($field === 'preferred_handover_date'): ?>
+                      <?php admin_render_date($value); ?>
+                    <?php else: ?>
+                      <?= admin_escape($value === null ? '—' : ($definition['options'][$value] ?? $value)) ?>
+                    <?php endif; ?>
+                  </dd>
                 <?php endforeach; ?>
               </dl>
             </div>
@@ -164,17 +174,16 @@ if ($hasNext) {
           <div class="card shadow-sm">
             <div class="card-body">
               <h2 id="review-title" class="h5">Eligibility review</h2>
-              <p>Current status <strong><?= flexown_escape(FLEXOWN_STATUSES[$entry['status']]) ?></strong></p>
               <form method="post" action="flexown-eligibility.php">
-                <input type="hidden" name="csrf_token" value="<?= flexown_escape(admin_csrf_token()) ?>">
-                <input type="hidden" name="reference" value="<?= flexown_escape($entry['reference']) ?>">
-                <input type="hidden" name="previous_status" value="<?= flexown_escape($entry['status']) ?>">
-                <input type="hidden" name="version" value="<?= flexown_escape($entry['review_version']) ?>">
-                <label class="form-label" for="review-status">Review status</label>
+                <input type="hidden" name="csrf_token" value="<?= admin_escape(admin_csrf_token()) ?>">
+                <input type="hidden" name="reference" value="<?= admin_escape($entry['reference']) ?>">
+                <input type="hidden" name="previous_status" value="<?= admin_escape($entry['status']) ?>">
+                <input type="hidden" name="version" value="<?= admin_escape($entry['review_version']) ?>">
+                <label class="form-label" for="review-status">Set current status</label>
                 <select class="form-select mb-3" id="review-status" name="status" required>
                   <?php foreach (FLEXOWN_STATUSES as $status => $label): ?>
-                    <option value="<?= flexown_escape($status) ?>" <?= $entry['status'] === $status ? 'selected' : '' ?>>
-                      <?= flexown_escape($label) ?>
+                    <option value="<?= admin_escape($status) ?>" <?= $entry['status'] === $status ? 'selected' : '' ?>>
+                      <?= admin_escape($label) ?>
                     </option>
                   <?php endforeach; ?>
                 </select>
@@ -192,14 +201,14 @@ if ($hasNext) {
         <?php else: ?>
           <div class="table-responsive">
             <table class="table table-striped align-middle">
-              <thead><tr><th scope="col">Date and time</th><th scope="col">Staff member</th><th scope="col">From</th><th scope="col">To</th></tr></thead>
+              <thead><tr><th scope="col">Date</th><th scope="col">Staff</th><th scope="col">From</th><th scope="col">To</th></tr></thead>
               <tbody>
                 <?php foreach ($history as $review): ?>
                   <tr>
-                    <td><?= flexown_escape($review['created_at']) ?></td>
-                    <td><?= flexown_escape($review['reviewer_username']) ?></td>
-                    <td><?= flexown_escape(FLEXOWN_STATUSES[$review['previous_status']]) ?></td>
-                    <td><?= flexown_escape(FLEXOWN_STATUSES[$review['status']]) ?></td>
+                    <td><?= admin_escape(date('d/m/Y H:i', strtotime((string) $review['created_at']))) ?></td>
+                    <td><?= admin_escape($review['reviewer_username']) ?></td>
+                    <td><?php flexown_render_status($review['previous_status']); ?></td>
+                    <td><?php flexown_render_status($review['status']); ?></td>
                   </tr>
                 <?php endforeach; ?>
               </tbody>
@@ -214,7 +223,7 @@ if ($hasNext) {
             <form class="col-md-6" method="get" action="flexown-eligibility.php">
               <label class="form-label" for="lookup-reference">Find by reference</label>
               <div class="input-group">
-                <input type="text" class="form-control" id="lookup-reference" name="reference" value="<?= flexown_escape($reference) ?>" maxlength="15" placeholder="FX-…" required>
+                <input type="text" class="form-control" id="lookup-reference" name="reference" value="<?= admin_escape($reference) ?>" maxlength="15" placeholder="FX-…" required>
                 <button type="submit" class="btn btn-primary">Find</button>
               </div>
             </form>
@@ -224,8 +233,8 @@ if ($hasNext) {
                 <select class="form-select" id="status-filter" name="status">
                   <option value="">All statuses</option>
                   <?php foreach (FLEXOWN_STATUSES as $status => $label): ?>
-                    <option value="<?= flexown_escape($status) ?>" <?= $statusFilter === $status ? 'selected' : '' ?>>
-                      <?= flexown_escape($label) ?>
+                    <option value="<?= admin_escape($status) ?>" <?= $statusFilter === $status ? 'selected' : '' ?>>
+                      <?= admin_escape($label) ?>
                     </option>
                   <?php endforeach; ?>
                 </select>
@@ -241,15 +250,26 @@ if ($hasNext) {
       <?php else: ?>
         <div class="table-responsive">
           <table class="table table-striped align-middle">
-            <thead><tr><th scope="col">Reference</th><th scope="col">Applicant</th><th scope="col">Property type</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead>
+            <thead>
+              <tr>
+                <th scope="col">Reference<span class="d-md-none"> / Name</span></th>
+                <th scope="col" class="d-none d-md-table-cell">Applicant</th>
+                <th scope="col" class="d-none d-md-table-cell">Property type</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="d-none d-md-table-cell">Submitted</th>
+              </tr>
+            </thead>
             <tbody>
               <?php foreach ($rows as $row): ?>
                 <tr>
-                  <th scope="row"><a href="?reference=<?= rawurlencode($row['reference']) ?>"><?= flexown_escape($row['reference']) ?></a></th>
-                  <td class="text-break"><?= flexown_escape($row['full_name']) ?></td>
-                  <td><?= flexown_escape(FLEXOWN_FIELDS['property_type']['options'][$row['property_type']] ?? $row['property_type']) ?></td>
-                  <td><?= flexown_escape(FLEXOWN_STATUSES[$row['status']]) ?></td>
-                  <td><?= flexown_escape($row['created_at']) ?></td>
+                  <th scope="row">
+                    <a class="text-break" href="?reference=<?= rawurlencode($row['reference']) ?>"><?= admin_escape($row['reference']) ?></a>
+                    <span class="d-block d-md-none small fw-normal text-break"><?= admin_escape($row['full_name']) ?></span>
+                  </th>
+                  <td class="d-none d-md-table-cell text-break"><?= admin_escape($row['full_name']) ?></td>
+                  <td class="d-none d-md-table-cell"><?= admin_escape(FLEXOWN_FIELDS['property_type']['options'][$row['property_type']] ?? $row['property_type']) ?></td>
+                  <td><?php flexown_render_status($row['status']); ?></td>
+                  <td class="d-none d-md-table-cell"><?php admin_render_date($row['created_at']); ?></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
@@ -259,11 +279,11 @@ if ($hasNext) {
       <?php if ($page > 1 || $hasNext): ?>
         <nav class="d-flex gap-2 align-items-center" aria-label="Eligibility queue pages">
           <?php if ($page > 1): ?>
-            <a class="btn btn-sm btn-outline-secondary" href="?<?= flexown_escape(http_build_query(['status' => $statusFilter, 'page' => $page - 1])) ?>">Previous</a>
+            <a class="btn btn-sm btn-outline-secondary" href="?<?= admin_escape(http_build_query(['status' => $statusFilter, 'page' => $page - 1])) ?>">Previous</a>
           <?php endif; ?>
           <span>Page <?= $page ?></span>
           <?php if ($hasNext): ?>
-            <a class="btn btn-sm btn-outline-secondary" href="?<?= flexown_escape(http_build_query(['status' => $statusFilter, 'page' => $page + 1])) ?>">Next</a>
+            <a class="btn btn-sm btn-outline-secondary" href="?<?= admin_escape(http_build_query(['status' => $statusFilter, 'page' => $page + 1])) ?>">Next</a>
           <?php endif; ?>
         </nav>
       <?php endif; ?>

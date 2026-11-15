@@ -6,7 +6,7 @@ require_once __DIR__ . '/db-connect.php';
 
 const FLEXOWN_STATUSES = [
     'received' => 'Received',
-    'needs_follow_up' => 'Needs follow-up',
+    'needs_follow_up' => 'Pending',
     'approved' => 'Approved',
     'declined' => 'Declined',
 ];

@@ -1,70 +1,60 @@
 <?php
-// Admin dashboard
 
 declare(strict_types=1);
 
-require __DIR__ . '/auth.php';
-require __DIR__ . '/db-connect.php';
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/admin-ui.php';
+require_once __DIR__ . '/flexown-data.php';
 
 admin_require_login();
+header('Cache-Control: no-store');
 
 $inquiriesCount = (int)admin_db_query_value('SELECT COUNT(*) FROM contact_inquiries');
 $realtorsCount = (int)admin_db_query_value('SELECT COUNT(*) FROM realtor_applications');
-$username = (string)($_SESSION['admin_username'] ?? 'admin');
+$flexownCount = null;
+try {
+    if (flexown_storage_ready()) {
+        $flexownCount = (int)admin_db_query_value(
+            "SELECT COUNT(*) FROM flexown_eligibility WHERE status IN ('received', 'needs_follow_up')"
+        );
+    }
+} catch (Throwable $error) {
+    error_log('Flexown dashboard count unavailable (' . (int)$error->getCode() . ')');
+}
 
+$username = $_SESSION['admin_username'] ?? 'admin';
+$cards = [
+    ['Contact Inquiries', $inquiriesCount, 'total', 'messages.php', 'View Inquiries'],
+    ['Realtor Applications', $realtorsCount, 'total', 'realtors.php', 'View Applications'],
+    ['Flexown Eligibility', $flexownCount, 'awaiting review', 'flexown-eligibility.php', 'View Queue'],
+];
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <link href="../assets/css/style.css" rel="stylesheet">
-  <link rel="shortcut icon" href="../assets/images/logo/logo_cropped.ico" type="image/x-icon">
-</head>
+<?php admin_render_head('Dashboard'); ?>
 <body class="bg-light">
-  <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-3 py-2">
-      <h1 class="h2 mb-0"><i class="bi bi-house-door-fill me-2"></i>Admin Dashboard</h1>
-      <div class="">
-        <a class="btn btn-sm btn-outline-danger" href="logout.php">Logout</a>
-      </div>
-    </div>
+  <?php admin_render_header('index.php'); ?>
+  <main class="container py-4">
+    <h1 class="h2 mb-2">Admin Dashboard</h1>
+    <p class="text-muted mb-4">Welcome, <?= admin_escape($username) ?>.</p>
 
-    <h1 class="h5 text-muted text-primary py-3"> Welcome, <?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?></h1>
-
-    <div class="row g-3">
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm py-3">
-          <div class="card-body">
-            <h2 class="h6">Contact Inquiries</h2>
-            <p class="mb-2"><strong><?php echo $inquiriesCount; ?></strong> total</p>
-            <a class="btn btn-primary btn-sm" href="messages.php">View Inquiries <i class="bi bi-arrow-right ms-2"></i></a>
-          </div>
+    <div class="row row-cols-1 row-cols-lg-3 g-3">
+      <?php foreach ($cards as [$title, $count, $label, $url, $action]): ?>
+        <div class="col">
+          <section class="card shadow-sm h-100">
+            <div class="card-body d-flex flex-column align-items-start">
+              <h2 class="h5"><?= admin_escape($title) ?></h2>
+              <?php if ($count !== null): ?>
+                <p class="mb-3"><strong><?= $count ?></strong> <?= admin_escape($label) ?></p>
+              <?php else: ?>
+                <p class="mb-3 text-muted">Queue count unavailable.</p>
+              <?php endif; ?>
+              <a class="btn btn-primary btn-sm mt-auto" href="<?= admin_escape($url) ?>"><?= admin_escape($action) ?> <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+            </div>
+          </section>
         </div>
-      </div>
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm py-3">
-          <div class="card-body">
-            <h2 class="h6">Realtor Applications</h2>
-            <p class="mb-2"><strong><?php echo $realtorsCount; ?></strong> total</p>
-            <a class="btn btn-primary btn-sm" href="realtors.php">View Applications <i class="bi bi-arrow-right ms-2"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 col-md-6">
-        <div class="card shadow-sm py-3">
-          <div class="card-body">
-            <h2 class="h6">Flexown Eligibility</h2>
-            <p class="mb-2">Review and track eligibility submissions.</p>
-            <a class="btn btn-primary btn-sm" href="flexown-eligibility.php">View Queue <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
+      <?php endforeach; ?>
     </div>
-  </div>
+  </main>
 </body>
 </html>
