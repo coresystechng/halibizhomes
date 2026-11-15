@@ -1,8 +1,16 @@
 .hero-section.flexown-hero {
-  --hero-image: url("../images/hero/hand.jpg");
-  --hero-image-position: right center;
-  height: auto;
-  min-height: 80vh;
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    background:
+      linear-gradient(transparent, rgba(255, 255, 255, 0.1), var(--body-bg)),
+      var(--hero-image, url("../images/hero/hand.jpg"))
+      var(--hero-image-position, center center) / cover no-repeat;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem 0;
 }
 
 .flexown-steps {
@@ -44,6 +52,17 @@
   }
 }
 
+@media (max-width: 767.98px) {
+  .hero-section.flexown-hero {
+    --hero-image: url("../images/hero/handling-keys.jpg");
+    --hero-image-position: 60% top;
+    height: auto;
+    min-height: 80vh;
+    justify-content: flex-end;
+    padding-top: clamp(12rem, 28vh, 15rem);
+  }
+}
+
 @media (min-width: 992px) {
   .flexown-steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -57,5 +76,5 @@
 }
 
 .nav-item, .nav-link {
-  color: grey !important;
+  color: black !important;
 }
