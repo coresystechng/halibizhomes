@@ -5,10 +5,18 @@ declare(strict_types=1);
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 
-function admin_send_mail(string $subject, string $htmlBody, string $textBody = ''): bool
-{
+function admin_send_mail(
+    string $subject,
+    string $htmlBody,
+    string $textBody = '',
+    ?int $smtpTimeout = null,
+    ?string $recipient = null
+): bool {
     $config = require __DIR__ . '/config.php';
-    $to = $config['mail']['to'] ?? '';
+    $to = $recipient ?? ($config['mail']['to'] ?? '');
+    if ($recipient !== null && !filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
 
     if ($to === '') {
         return false;
@@ -39,6 +47,9 @@ function admin_send_mail(string $subject, string $htmlBody, string $textBody = '
 
         if (!empty($config['mail']['use_smtp'])) {
             $mail->isSMTP();
+            if ($smtpTimeout !== null) {
+                $mail->Timeout = $smtpTimeout;
+            }
             $mail->Host = (string)($config['mail']['smtp']['host'] ?? '');
             $mail->SMTPAuth = true;
             $mail->Username = (string)($config['mail']['smtp']['username'] ?? '');

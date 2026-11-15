@@ -55,6 +55,15 @@ $username = (string)($_SESSION['admin_username'] ?? 'admin');
           </div>
         </div>
       </div>
+      <div class="col-12 col-md-6">
+        <div class="card shadow-sm py-3">
+          <div class="card-body">
+            <h2 class="h6">Flexown Eligibility</h2>
+            <p class="mb-2">Review and track eligibility submissions.</p>
+            <a class="btn btn-primary btn-sm" href="flexown-eligibility.php">View Queue <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </body>

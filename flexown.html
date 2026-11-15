@@ -12,8 +12,7 @@
   <meta property="og:description" content="Check eligibility for flexible instalment payments on selected Halibiz properties.">
   <meta property="og:url" content="https://halibizhomes.com/flexown.html">
   <meta property="og:image" content="https://halibizhomes.com/assets/images/hero/happy-home.jpg">
-  <!-- Keep form submissions blocked while eligibility is available for review. -->
-  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'self'">
   <link rel="icon" href="assets/images/logo/logo_cropped.ico">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -170,8 +169,13 @@
         <!-- <p class="text-center mb-4"><a class="text-color underline-on-hover" href="contact.html#inquiry-form">Ask about eligible properties</a></p> -->
         <div class="row justify-content-center">
           <div class="col-lg-8">
-            <form class="p-4 rounded-4 body-bg" method="post" aria-labelledby="eligibility-form-title" aria-describedby="eligibility-form-status">
-              <p id="eligibility-form-status" class="border rounded-3 p-3 text-warning border-warning border-1">The eligibility form is available for review. Online submissions are currently closed.</p>
+            <form id="flexown-eligibility-form" class="p-4 rounded-4 body-bg" action="admin/submit-flexown.php" method="post" aria-labelledby="eligibility-form-title">
+              <p id="eligibility-form-status" class="alert alert-warning" role="status" tabindex="-1">Online eligibility submissions are currently closed.</p>
+              <input type="hidden" name="submission_token">
+              <div hidden>
+                <label for="flexown-website">Website</label>
+                <input type="text" id="flexown-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
               <p class="small">Fields marked * are required.</p>
 
               <fieldset>
@@ -187,7 +191,8 @@
                   </div>
                   <div class="col-sm-6">
                     <label class="form-label" for="flexown-email">Email address</label>
-                    <input class="form-control" type="email" id="flexown-email" name="email" maxlength="190" autocomplete="email">
+                    <input class="form-control" type="email" id="flexown-email" name="email" maxlength="190" autocomplete="email" aria-describedby="flexown-email-help">
+                    <div class="form-text" id="flexown-email-help">Optional. Add an email address to receive a copy of your reference number.</div>
                   </div>
                   <div class="col-sm-6">
                     <label class="form-label" for="flexown-applicant-type">Applicant type</label>
@@ -219,8 +224,18 @@
                     </select>
                   </div>
                   <div class="col-sm-6">
-                    <label class="form-label" for="flexown-project">Preferred project or unit</label>
-                    <input class="form-control" type="text" id="flexown-project" name="preferred_property" maxlength="190">
+                    <label class="form-label" for="flexown-project">Preferred Project</label>
+                    <select class="form-select" id="flexown-project" name="preferred_property">
+                      <option value="">Select a project</option>
+                      <option value="XBOX by Halibiz">XBOX by Halibiz</option>
+                      <option value="XPLUG by Halibiz">XPLUG by Halibiz</option>
+                      <option value="XSPACE By Halibiz">XSPACE By Halibiz</option>
+                      <option value="Halibiz Mall">Halibiz Mall</option>
+                      <option value="25 Arusha Residences">25 Arusha Residences</option>
+                      <option value="17R Apartment By Halibiz">17R Apartment By Halibiz</option>
+                      <option value="XHUB By Halibiz">XHUB By Halibiz</option>
+                      <option value="Halibiz XCLUSIVE VILLAS">Halibiz XCLUSIVE VILLAS</option>
+                    </select>
                   </div>
                   <div class="col-sm-6">
                     <label class="form-label" for="flexown-use">Intended use</label>
@@ -269,11 +284,16 @@
                 </div>
               </fieldset>
 
+              <div class="form-check mt-4">
+                <input class="form-check-input" type="checkbox" id="flexown-acknowledgement" name="acknowledgement" value="1" required>
+                <label class="form-check-label" for="flexown-acknowledgement">I confirm that the details I provided are accurate and understand that this submission starts an eligibility review. *</label>
+              </div>
+
               <div class="d-flex justify-content-center mt-4">
                 <button class="btn btn-primary px-3 py-3" type="submit" disabled>Submit Eligibility Form</button>
               </div>
             </form>
-            <p class="small text-center mt-4 mb-3">When submissions open, Halibiz will use your details to review eligibility and contact you about your enquiry. <br> Read our <a class="text-color underline-on-hover" href="privacy-policy.html">Privacy Policy</a>.</p>
+            <p class="small text-center mt-4 mb-3">Halibiz will use your details to review eligibility and contact you about your enquiry. <br> Read our <a class="text-color underline-on-hover" href="privacy-policy.html">Privacy Policy</a>.</p>
           </div>
         </div>
       </div>
@@ -373,6 +393,31 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section bg-primary" aria-label="Explore Halibiz Homes">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <a class="value-card d-block text-color text-decoration-none" href="about.html">
+              <h3 class="mb-2"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>About Us</h3>
+              <p class="mb-0">Get to know Halibiz and how we develop homes and commercial spaces.</p>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a class="value-card d-block text-color text-decoration-none" href="projects.html">
+              <h3 class="mb-2"><i class="bi bi-buildings me-2" aria-hidden="true"></i>Our Projects</h3>
+              <p class="mb-0">Browse our residential, commercial and mixed-use developments.</p>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a class="value-card d-block text-color text-decoration-none" href="contact.html">
+              <h3 class="mb-2"><i class="bi bi-telephone me-2" aria-hidden="true"></i>Contact Us</h3>
+              <p class="mb-0">Ask the team about Flexown or schedule a property viewing.</p>
+            </a>
           </div>
         </div>
       </div>
@@ -516,6 +561,25 @@
     </div>
   </footer>
 
+  <div class="modal fade" id="flexown-submission-success" tabindex="-1" aria-labelledby="flexown-success-title" aria-describedby="flexown-success-message" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="flexown-success-title">Eligibility form received</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="flexown-success-message">
+          <p>Your reference number is <strong id="flexown-success-reference"></strong>.</p>
+          <p class="mb-0">The Halibiz team will review your details and contact you with the outcome. Keep your reference handy if you get in touch.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="tel:+2347067601555" class="btn btn-primary"><i class="bi bi-telephone me-2" aria-hidden="true"></i>Call Us</a>
+          <a href="https://wa.me/2347067601555" target="_blank" rel="noopener" class="btn btn-outline-primary"><i class="bi bi-whatsapp me-2" aria-hidden="true"></i>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal fade" id="flexown-payment-plan" tabindex="-1" aria-labelledby="flexown-terms-title" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content">
@@ -544,5 +608,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/flexown.js" defer></script>
 </body>
 </html>
