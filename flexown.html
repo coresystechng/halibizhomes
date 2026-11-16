@@ -89,7 +89,8 @@
         <div class="row">
           <div class="col-lg-7">
             <h1 id="flexown-title" class="hero-title d-inline-block mt-4 bg-white text-dark p-2 rounded-1">Halibiz Flexown</h1>
-            <p class="hero-subtitle d-inline-block bg-white text-dark p-2 rounded-1">Buy a selected Halibiz property over 12 or 24 months. <span class="d-none d-md-inline">Early possession is subject to approval and handover conditions.</span></p>
+            <p class="hero-subtitle d-inline-block bg-white text-dark p-2 rounded-1">Buy a selected Halibiz property over 6 to 24 months. <span class="d-none d-md-inline">Move in after your initial deposit. <br> View <button class="btn btn-link p-0 border-0 align-baseline text-primary" type="button"
+            data-bs-toggle="modal" data-bs-target="#flexown-payment-plan" aria-haspopup="dialog"> payment options. <i class="bi bi-info-circle"></i></button></p>
             <div class="d-flex flex-wrap gap-2">
               <a href="#eligibility-form" class="btn btn-primary p-3">Check Eligibility<i class="bi bi-arrow-down ms-2" aria-hidden="true"></i></a>
               <a href="#eligibility-flow" class="btn btn-secondary p-3">How It Works</a>
@@ -109,7 +110,8 @@
         <div class="row d-flex align-items-center justify-content-center">
           <div class="col-lg-6">
             <h2 id="flexown-introduction-title" class="section-title">What is Halibiz Flexown?</h2>
-            <p class="section-text mb-5">Flexown is a flexible ownership programme for selected Halibiz offices, shops, apartments and other commercial spaces. Eligible buyers pay an initial deposit and spread the balance over an agreed term. Early possession is subject to approval and handover conditions.</p>
+            <p class="section-text ">Flexown is a flexible ownership programme for selected Halibiz offices, shops, apartments and other commercial spaces. This programme allows you <span class="text-danger fw-bold text-decoration-underline">to move in after your first deposit</span> while you spread the subsquent payments over an agreed term.</p>
+              <a href="#eligibility-form" class="btn btn-primary p-3">Check Eligibility<i class="bi bi-arrow-down ms-2" aria-hidden="true"></i></a>
           </div>
           <div class="col-lg-4">
             <img src="assets/images/hero/couple-home.jpg" alt="" class="img-fluid rounded">
@@ -136,7 +138,7 @@
               <span class="badge rounded-pill bg-primary text-white px-3 py-2 flex-shrink-0" aria-hidden="true">2</span>
               <h3 class="h5 mb-0">Get Eligibility Approval</h3>
             </div>
-            <p class="mb-0">If you qualify, we’ll reach out to you.</p>
+            <p class="mb-0">If you qualify, our team will reach out to you.</p>
             <span class="flexown-step-arrow text-color" aria-hidden="true">&rarr;</span>
           </li>
           <li class="content-section-alt border rounded-3 p-4">
@@ -152,7 +154,7 @@
               <span class="badge rounded-pill bg-primary text-white px-3 py-2 flex-shrink-0" aria-hidden="true">4</span>
               <h3 class="h5 mb-0">Inspect Property</h3>
             </div>
-            <p class="mb-0">View the property with the Halibiz team.</p>
+            <p class="mb-0">Inspect your preferred property with the Halibiz team.</p>
           </li>
         </ol>
       </div>
@@ -164,7 +166,7 @@
         <p class="section-subtitle text-center mx-auto mb-3">
           Tell us what you’re looking for so we can review your eligibility and discuss suitable properties.
           <button class="btn btn-link p-0 border-0 align-baseline text-color" type="button"
-            data-bs-toggle="modal" data-bs-target="#flexown-payment-plan" aria-haspopup="dialog">View the payment plan</button>.
+            data-bs-toggle="modal" data-bs-target="#flexown-payment-plan" aria-haspopup="dialog">View payment plans <i class="bi bi-info-circle"></i></button>.
         </p>
         <!-- <p class="text-center mb-4"><a class="text-color underline-on-hover" href="contact.html#inquiry-form">Ask about eligible properties</a></p> -->
         <div class="row justify-content-center">
@@ -227,14 +229,12 @@
                     <label class="form-label" for="flexown-project">Preferred Project</label>
                     <select class="form-select" id="flexown-project" name="preferred_property">
                       <option value="">Select a project</option>
-                      <option value="XBOX by Halibiz">XBOX by Halibiz</option>
                       <option value="XPLUG by Halibiz">XPLUG by Halibiz</option>
-                      <option value="XSPACE By Halibiz">XSPACE By Halibiz</option>
+                      <option value="XSPACE By Halibiz">Westminster Residence</option>
                       <option value="Halibiz Mall">Halibiz Mall</option>
                       <option value="25 Arusha Residences">25 Arusha Residences</option>
                       <option value="17R Apartment By Halibiz">17R Apartment By Halibiz</option>
                       <option value="XHUB By Halibiz">XHUB By Halibiz</option>
-                      <option value="Halibiz XCLUSIVE VILLAS">Halibiz XCLUSIVE VILLAS</option>
                     </select>
                   </div>
                   <div class="col-sm-6">
@@ -244,7 +244,7 @@
                       <option value="owner_occupation">Owner occupation</option>
                       <option value="business">Business use</option>
                       <option value="residential">Residential use</option>
-                      <option value="short_stay">Short stay (subject to consent)</option>
+                      <option value="short_stay">Sublet or short stay(Airbnb)</option>
                     </select>
                   </div>
                   <div class="col-sm-6">
@@ -261,6 +261,7 @@
                     <label class="form-label" for="flexown-term">Preferred term</label>
                     <select class="form-select" id="flexown-term" name="preferred_term_months">
                       <option value="">Select a term</option>
+                      <option value="6">6 months</option>
                       <option value="12">12 months</option>
                       <option value="24">24 months</option>
                     </select>
@@ -277,7 +278,9 @@
                     <label class="form-label" for="flexown-deposit">Deposit readiness</label>
                     <select class="form-select" id="flexown-deposit" name="deposit_readiness">
                       <option value="">Select an option</option>
-                      <option value="ready">Ready to pay the minimum 40%</option>
+                      <option value="15-percent">Ready to pay the minimum 15%</option>
+                      <option value="30-percent">Ready to pay the minimum 30%</option>
+                      <option value="40-percent">Ready to pay the minimum 40%</option>
                       <option value="planning">Still planning the deposit</option>
                     </select>
                   </div>
@@ -379,17 +382,6 @@
               <div class="collapse" id="flexown-faq-7">
                 <div class="faq-answer">
                   Short stays and subletting require prior written consent and are subject to the agreement, building rules and applicable approvals.
-                </div>
-              </div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flexown-faq-8" aria-expanded="false" aria-controls="flexown-faq-8">
-                <i class="bi bi-question-circle me-2" aria-hidden="true"></i>
-                What happens if I miss a payment or need to cancel?
-              </button>
-              <div class="collapse" id="flexown-faq-8">
-                <div class="faq-answer">
-                  Review the written agreement for the notice process, any applicable charges and how a refund or deduction would be worked out. Contact Halibiz if you expect difficulty making an instalment.
                 </div>
               </div>
             </div>
