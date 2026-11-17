@@ -10,39 +10,56 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$source = isset($_POST['source']) ? trim((string)$_POST['source']) : '';
-$source = in_array($source, ['index', 'contact'], true) ? $source : '';
+function contact_field(string $name): string
+{
+    $value = $_POST[$name] ?? '';
+    return is_string($value) ? trim($value) : '';
+}
 
-$name = trim((string)($_POST['name'] ?? ''));
-$email = trim((string)($_POST['email'] ?? ''));
-$phone = trim((string)($_POST['phone'] ?? ''));
-$subject = trim((string)($_POST['subject'] ?? ''));
-$message = trim((string)($_POST['message'] ?? ''));
-
-$name = mb_substr($name, 0, 120);
-$email = mb_substr($email, 0, 190);
-$phone = mb_substr($phone, 0, 50);
-$subject = mb_substr($subject, 0, 120);
-
-if ($name === '' || $email === '' || $phone === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    header('Location: ' . ($source === 'contact' ? '../contact.html' : '../index.html') . '?error=1');
+function contact_respond(string $source, bool $success): void
+{
+    $page = $source === 'contact' ? '../contact.html' : '../index.html';
+    header('Location: ' . $page . ($success ? '?success=1' : '?error=1'));
     exit;
 }
 
-$ip = $_SERVER['REMOTE_ADDR'] ?? '';
-$ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+$source = contact_field('source');
+if ($source === 'flexown') {
+    // Forward cached versions of the previous Flexown form to its own endpoint.
+    header('Location: submit-joint-venture.php', true, 307);
+    exit;
+}
+$source = in_array($source, ['index', 'contact'], true) ? $source : '';
+
+$name = mb_substr(contact_field('name'), 0, 120);
+$email = mb_substr(contact_field('email'), 0, 190);
+$phone = mb_substr(contact_field('phone'), 0, 50);
+$subject = mb_substr(contact_field('subject'), 0, 120);
+$message = contact_field('message');
+
+if ($name === '' || $phone === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    contact_respond($source, false);
+}
 
 $sourcePage = $source !== '' ? $source : null;
 $subjectVal = $subject !== '' ? $subject : null;
+$ip = $_SERVER['REMOTE_ADDR'] ?? '';
+$ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
 $ipVal = $ip !== '' ? $ip : null;
 $uaVal = $ua !== '' ? $ua : null;
 
-$stmt = admin_db_prepare('INSERT INTO contact_inquiries (source_page, name, email, phone, subject, message, ip_address, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())');
-$stmt->bind_param('ssssssss', $sourcePage, $name, $email, $phone, $subjectVal, $message, $ipVal, $uaVal);
-if (!$stmt->execute()) {
-    throw new RuntimeException('Database insert failed.');
+try {
+    $stmt = admin_db_prepare('INSERT INTO contact_inquiries (source_page, name, email, phone, subject, message, ip_address, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())');
+    $stmt->bind_param('ssssssss', $sourcePage, $name, $email, $phone, $subjectVal, $message, $ipVal, $uaVal);
+    if (!$stmt->execute()) {
+        throw new RuntimeException('Database insert failed.');
+    }
+    $id = (int)$stmt->insert_id;
+    $stmt->close();
+} catch (Throwable $error) {
+    error_log('Contact inquiry save failed (' . (int)$error->getCode() . ')');
+    contact_respond($source, false);
 }
-$stmt->close();
 
 $mailSubject = 'New Inquiry: ' . ($subject !== '' ? $subject : 'Contact Form');
 $html = '
@@ -74,7 +91,10 @@ $html = '
 </body>
 </html>
 ';
-admin_send_mail($mailSubject, $html);
+try {
+    admin_send_mail($mailSubject, $html);
+} catch (Throwable $error) {
+    error_log('Contact inquiry notification failed for inquiry ' . $id);
+}
 
-header('Location: ' . ($source === 'contact' ? '../contact.html' : '../index.html') . '?success=1');
-exit;
+contact_respond($source, true);

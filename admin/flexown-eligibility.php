@@ -120,17 +120,27 @@ $hasNext = count($rows) > 50;
 if ($hasNext) {
     array_pop($rows);
 }
+
+$showEntry = $ready && $entry !== null;
+$fieldGroups = [
+    'personal-information' => ['Personal Information', ['full_name', 'phone', 'email', 'applicant_type', 'company_name']],
+    'property-details' => ['Property Details', ['property_type', 'preferred_property', 'intended_use', 'preferred_handover_date']],
+    'payment-details' => ['Payment Details', ['preferred_term_months', 'preferred_payment_frequency', 'deposit_readiness']],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <?php admin_render_head('Flexown Eligibility'); ?>
-<body class="bg-light">
+<body class="bg-light<?= $showEntry ? ' flexown-detail-page' : '' ?>">
   <?php admin_render_header("flexown-eligibility.php"); ?>
   <main class="container py-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-      <h1 class="h2 my-2">Eligibility Details</h1>
-      <?php if ($entry !== null): ?>
-        <a class="btn btn-outline-secondary" href="flexown-eligibility.php"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Back <span class="d-none d-md-inline">to queue</span></a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4<?= $showEntry ? ' d-print-none' : '' ?>">
+      <h1 class="h2 my-2"><?= $showEntry ? 'Flexown Eligibility Details' : 'Eligibility Details' ?></h1>
+      <?php if ($showEntry): ?>
+        <div class="d-print-none d-flex flex-wrap gap-2">
+          <a class="btn btn-outline-secondary" href="flexown-eligibility.php"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Back <span class="d-none d-md-inline">to queue</span></a>
+          <button class="btn btn-outline-primary" type="button" onclick="window.print()"><i class="bi bi-printer me-2" aria-hidden="true"></i>Print</button>
+        </div>
       <?php endif; ?>
     </div>
 
@@ -138,39 +148,50 @@ if ($hasNext) {
       <p class="alert alert-warning" role="alert"><?= admin_escape($alert) ?></p>
     <?php endif; ?>
 
-    <?php if ($ready && $entry !== null): ?>
+    <?php if ($showEntry): ?>
+      <img src="../assets/images/logo/halibz_logo.PNG" alt="Halibiz" width="105" class="d-none d-print-block mb-4">
       <?php if ($notice !== null): ?>
-        <p class="alert alert-<?= admin_escape($notice[0]) ?>" role="status"><?= admin_escape($notice[1]) ?></p>
+        <p class="d-print-none alert alert-<?= admin_escape($notice[0]) ?>" role="status"><?= admin_escape($notice[1]) ?></p>
       <?php endif; ?>
-      <div class="row g-3 mb-4">
-        <section class="col-lg-7" aria-labelledby="submission-title">
+      <div class="row g-3 mb-4 flexown-record-layout">
+        <section class="col-lg-7 flexown-record" aria-labelledby="submission-title">
           <div class="card shadow-sm">
             <div class="card-body">
-              <h2 id="submission-title" class="h2 text-primary pt-2 d-flex justify-content-between">
-                <span><?= admin_escape($entry['reference']) ?></span>
-                <span class="small h5"><?php flexown_render_status($entry['status']); ?></span>
-              </h2>
-              <p class="text-muted small"><i class="bi bi-calendar3 me-2"></i><?php admin_render_date($entry['created_at']); ?></p>
-              <hr class="py-1">
-              <dl class="row mb-0">
-                <?php foreach (FLEXOWN_FIELDS as $field => $definition): ?>
-                  <?php $value = $entry[$field]; ?>
-                  <dt class="col-sm-6"><?= admin_escape($definition['label']) ?></dt>
-                  <dd class="col-sm-6 text-break">
-                    <?php if ($field === 'email' || $field === 'phone'): ?>
-                      <?php admin_render_contact_value($field, $value); ?>
-                    <?php elseif ($field === 'preferred_handover_date'): ?>
-                      <?php admin_render_date($value); ?>
-                    <?php else: ?>
-                      <?= admin_escape($value === null ? '—' : ($definition['options'][$value] ?? $value)) ?>
-                    <?php endif; ?>
-                  </dd>
-                <?php endforeach; ?>
-              </dl>
+              <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+                <h2 id="submission-title" class="h3 text-primary mb-0"><?= admin_escape($entry['reference']) ?></h2>
+                <span class="small d-inline-flex align-items-center gap-2">
+                  <i class="bi bi-clipboard-check" role="img" aria-label="Eligibility status"></i>
+                  <?php flexown_render_status($entry['status']); ?>
+                </span>
+              </div>
+              <p class="text-muted small"><i class="bi bi-calendar3 me-2" role="img" aria-label="Submission date"></i><?php admin_render_date($entry['created_at']); ?></p>
+              <?php foreach ($fieldGroups as $id => [$heading, $fields]): ?>
+                <section class="flexown-record-group border-top pt-3 mt-3" aria-labelledby="<?= admin_escape($id) ?>">
+                  <h3 id="<?= admin_escape($id) ?>" class="small text-primary fw-semibold mb-3"><?= admin_escape($heading) ?></h3>
+                  <dl class="row mb-0">
+                    <?php foreach ($fields as $field): ?>
+                      <?php
+                      $definition = FLEXOWN_FIELDS[$field];
+                      $value = $entry[$field];
+                      ?>
+                      <dt class="col-sm-6"><?= admin_escape($definition['label']) ?></dt>
+                      <dd class="col-sm-6 text-break">
+                        <?php if ($field === 'email' || $field === 'phone'): ?>
+                          <?php admin_render_contact_value($field, $value); ?>
+                        <?php elseif ($field === 'preferred_handover_date'): ?>
+                          <?php admin_render_date($value); ?>
+                        <?php else: ?>
+                          <?= admin_escape($value === null ? '—' : ($definition['options'][$value] ?? $value)) ?>
+                        <?php endif; ?>
+                      </dd>
+                    <?php endforeach; ?>
+                  </dl>
+                </section>
+              <?php endforeach; ?>
             </div>
           </div>
         </section>
-        <section class="col-lg-5" aria-labelledby="review-title">
+        <section class="col-lg-5 d-print-none" aria-labelledby="review-title">
           <div class="card shadow-sm">
             <div class="card-body">
               <h2 id="review-title" class="h5">Eligibility review</h2>
@@ -194,7 +215,7 @@ if ($hasNext) {
         </section>
       </div>
 
-      <section aria-labelledby="history-title">
+      <section class="d-print-none" aria-labelledby="history-title">
         <h2 id="history-title" class="h5">Review history</h2>
         <?php if ($history === []): ?>
           <p>No status changes recorded.</p>

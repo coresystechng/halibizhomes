@@ -115,3 +115,76 @@
     showStatus('The eligibility form is temporarily unavailable. Please try again later.', 'warning');
   });
 })();
+
+(() => {
+  const form = document.getElementById('flexown-joint-venture-form');
+  if (!form) return;
+
+  const status = document.getElementById('flexown-jv-status');
+  const submit = form.querySelector('button[type="submit"]');
+  const submissionKey = form.elements.namedItem('submission_key');
+  const successMessage = 'Thanks for your interest in Flexown. The Halibiz team has received your joint venture enquiry.';
+  const errorMessage = 'We could not send your enquiry. Check your details or try again.';
+
+  function showMessage(message, variant) {
+    status.className = 'alert alert-' + variant;
+    status.textContent = message;
+    status.hidden = false;
+  }
+
+  function confirmSubmission(reference) {
+    const validReference = typeof reference === 'string' && /^JV-(?:[0-9A-F]{12}|L[0-9A-F]{8})$/.test(reference);
+    showMessage(validReference ? successMessage + ' Your reference is ' + reference + '.' : successMessage, 'success');
+  }
+
+  function refreshSubmissionKey() {
+    if (submissionKey && window.crypto?.getRandomValues) {
+      const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+      submissionKey.value = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+  }
+
+  refreshSubmissionKey();
+  const params = new URLSearchParams(window.location.search);
+  const result = params.get('joint_venture');
+  if (result === 'success' || result === 'error') {
+    if (result === 'success') {
+      confirmSubmission(params.get('reference'));
+    } else {
+      showMessage(errorMessage, 'warning');
+    }
+    const dialog = document.getElementById('flexown-joint-venture-modal');
+    if (dialog && window.bootstrap?.Modal) {
+      dialog.addEventListener('shown.bs.modal', () => status.focus(), { once: true });
+      window.bootstrap.Modal.getOrCreateInstance(dialog).show();
+    }
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+
+    submit.disabled = true;
+    showMessage('Sending your enquiry…', 'info');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      const result = await response.json();
+      if (response.ok && result.success === true) {
+        form.reset();
+        refreshSubmissionKey();
+        confirmSubmission(result.reference);
+      } else {
+        showMessage(result.message || errorMessage, 'warning');
+      }
+    } catch {
+      showMessage(errorMessage, 'warning');
+    } finally {
+      submit.disabled = false;
+      status.focus();
+    }
+  });
+})();

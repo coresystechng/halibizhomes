@@ -70,10 +70,6 @@
               </li>
               <li class="nav-item d-none d-lg-inline ms-3" aria-hidden="true">•</li>
               <li class="nav-item">
-                <a class="nav-link" href="investment.html">Investments</a>
-              </li>
-              <li class="nav-item d-none d-lg-inline ms-3" aria-hidden="true">•</li>
-              <li class="nav-item">
                 <a class="nav-link active" href="flexown.html" aria-current="page">Flexown</a>
               </li>
               <li class="nav-item d-none d-lg-inline ms-3" aria-hidden="true">•</li>
@@ -230,7 +226,7 @@
                     <select class="form-select" id="flexown-project" name="preferred_property">
                       <option value="">Select a project</option>
                       <option value="XPLUG by Halibiz">XPLUG by Halibiz</option>
-                      <option value="XSPACE By Halibiz">Westminster Residence</option>
+                      <option value="Westminster Residence">Westminster Residence</option>
                       <option value="Halibiz Mall">Halibiz Mall</option>
                       <option value="25 Arusha Residences">25 Arusha Residences</option>
                       <option value="17R Apartment By Halibiz">17R Apartment By Halibiz</option>
@@ -244,7 +240,7 @@
                       <option value="owner_occupation">Owner occupation</option>
                       <option value="business">Business use</option>
                       <option value="residential">Residential use</option>
-                      <option value="short_stay">Sublet or short stay(Airbnb)</option>
+                      <option value="short_stay">Sublet or short stay (Airbnb)</option>
                     </select>
                   </div>
                   <div class="col-sm-6">
@@ -391,29 +387,13 @@
       </div>
     </section>
 
-    <section class="content-section" aria-label="Explore Halibiz Homes">
+    <section class="content-section" id="joint-venture" aria-labelledby="joint-venture-title">
       <div class="container">
-        <h1 class="text-center">Learn More About Us</h1>
-        <p class="mb-4 text-center">We are a Real Estate development group focused on building modern workspaces,<br> smart residential and commercial properties. Tap a card below to learn more.</p>
-        <div class="row g-3">
-          <div class="col-md-4">
-            <a class="value-card bg-primary text-white d-block text-decoration-none" href="about.html">
-              <h3 class="mb-2"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>About Us</h3>
-              <p class="mb-0">Get to know Halibiz and how we develop homes and commercial spaces.</p>
-            </a>
-          </div>
-          <div class="col-md-4">
-            <a class="value-card bg-primary text-white d-block text-decoration-none" href="projects.html">
-              <h3 class="mb-2"><i class="bi bi-buildings me-2" aria-hidden="true"></i>Our Projects</h3>
-              <p class="mb-0">Browse our residential, commercial and mixed-use developments.</p>
-            </a>
-          </div>
-          <div class="col-md-4">
-            <a class="value-card bg-primary text-white d-block text-decoration-none" href="contact.html">
-              <h3 class="mb-2"><i class="bi bi-telephone me-2" aria-hidden="true"></i>Contact Us</h3>
-              <p class="mb-0">Ask the team about Flexown or schedule a property viewing.</p>
-            </a>
-          </div>
+        <h2 id="joint-venture-title" class="section-title text-center">Sell Your Property Through Flexown</h2>
+        <p class="section-subtitle text-center mx-auto mb-4">Partner with Halibiz Home through a joint venture to offer eligible properties to buyers on Flexown payment plans. Tell us about your property and our team will get in touch to discuss the partnership.</p>
+
+        <div class="text-center">
+          <button class="btn btn-primary px-4 py-3" type="button" data-bs-toggle="modal" data-bs-target="#flexown-joint-venture-modal" aria-haspopup="dialog">Get Started <i class="bi bi-chevron-bar-right ms-2"></i></button>
         </div>
       </div>
     </section>
@@ -556,6 +536,67 @@
     </div>
   </footer>
 
+  <div class="modal fade" id="flexown-joint-venture-modal" tabindex="-1" aria-labelledby="flexown-jv-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <form id="flexown-joint-venture-form" class="modal-content" method="post" action="admin/submit-joint-venture.php" aria-labelledby="flexown-jv-modal-title">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="flexown-jv-modal-title">Flexown Joint Venture Enquiry</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="submission_key" value="">
+          <div hidden>
+            <label for="flexown-jv-website">Website</label>
+            <input type="text" id="flexown-jv-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div id="flexown-jv-status" role="status" tabindex="-1" hidden></div>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label" for="flexown-jv-name">Full name</label>
+              <input class="form-control" type="text" id="flexown-jv-name" name="name" maxlength="120" autocomplete="name" required>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="flexown-jv-company">Company name <span class="text-muted">(optional)</span></label>
+              <input class="form-control" type="text" id="flexown-jv-company" name="company_name" maxlength="190" autocomplete="organization">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="flexown-jv-email">Email address</label>
+              <input class="form-control" type="email" id="flexown-jv-email" name="email" maxlength="190" autocomplete="email" required>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="flexown-jv-phone">Phone number</label>
+              <input class="form-control" type="tel" id="flexown-jv-phone" name="phone" maxlength="50" autocomplete="tel" required>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="flexown-jv-property">Property type</label>
+              <select class="form-select" id="flexown-jv-property" name="property_type" required>
+                <option value="">Select property type</option>
+                <option value="Apartments">Apartments</option>
+                <option value="Office">Office</option>
+                <option value="Shop">Shop</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="flexown-jv-location">Property location</label>
+              <input class="form-control" type="text" id="flexown-jv-location" name="property_location" maxlength="190" placeholder="Area, city or state" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="flexown-jv-message">Additional details <span class="text-muted">(optional)</span></label>
+              <textarea class="form-control" id="flexown-jv-message" name="message" rows="4" maxlength="3000" placeholder="Tell us about the property, available units or the partnership you have in mind."></textarea>
+            </div>
+          </div>
+
+          <p class="small mt-4 mb-0">Halibiz will use your details to follow up on this enquiry. <a class="text-color underline-on-hover" href="privacy-policy.html">Read our Privacy Policy</a>.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary px-3 py-2" type="submit">Submit Enquiry <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="modal fade" id="flexown-submission-success" tabindex="-1" aria-labelledby="flexown-success-title" aria-describedby="flexown-success-message" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -564,7 +605,8 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body" id="flexown-success-message">
-          <p>Your reference number is <strong id="flexown-success-reference"></strong>.</p>
+          <p>Your reference number is:</p>
+          <p class="text-center font-monospace my-3 border border-success p-2"><strong id="flexown-success-reference"></strong></p>
           <p class="mb-0">The Halibiz team will review your details and contact you with the outcome. Keep your reference handy if you get in touch.</p>
         </div>
         <div class="modal-footer">
@@ -585,16 +627,16 @@
         <div class="modal-body">
           <dl class="row gy-3 mb-0 text-center">
             <div class="col-sm-4">
-              <dt>Minimum deposit</dt>
+              <dt>Minimum deposit options</dt>
+              <dd>15% of the purchase price</dd>
+              <dd>30% of the purchase price</dd>
               <dd>40% of the purchase price</dd>
             </div>
             <div class="col-sm-4">
-              <dt>Instalment term</dt>
-              <dd>12 or 24 months</dd>
-            </div>
-            <div class="col-sm-4">
-              <dt>Early settlement</dt>
-              <dd>Pay off the balance without a penalty</dd>
+              <dt>Instalment terms</dt>
+              <dd>6 months</dd>
+              <dd>12 months</dd>
+              <dd>24 months</dd>
             </div>
           </dl>
         </div>

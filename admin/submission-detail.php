@@ -22,6 +22,14 @@ if ($record === null) {
     http_response_code(404);
 }
 $isContact = $submissionType === 'contact';
+if ($isContact && $record !== null && $record['source_page'] === 'flexown'
+    && $record['subject'] === 'Flexown Joint Venture' && joint_venture_storage_ready()) {
+    $reference = joint_venture_reference_for_contact((int)$record['id']);
+    if ($reference !== null) {
+        header('Location: ' . admin_submission_url('joint-venture-details.php', ['reference' => $reference]));
+        exit;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -53,7 +61,7 @@ $isContact = $submissionType === 'contact';
                 <dd class="col-sm-8"><?php admin_render_contact_value('phone', $record['phone']); ?></dd>
                 <?php if ($isContact): ?>
                   <dt class="col-sm-4">Source</dt>
-                  <?php $sources = ['contact' => 'Contact page', 'index' => 'Homepage']; ?>
+                  <?php $sources = ['contact' => 'Contact page', 'index' => 'Homepage', 'flexown' => 'Flexown joint venture']; ?>
                   <dd class="col-sm-8 text-break"><?= admin_escape($sources[$record['source_page']] ?? $record['source_page'] ?? '—') ?></dd>
                 <?php else: ?>
                   <dt class="col-sm-4">Address</dt>

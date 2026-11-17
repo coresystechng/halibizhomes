@@ -19,6 +19,92 @@ function admin_render_head(string $title): void
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
       <link rel="stylesheet" href="../assets/css/style.css">
       <link rel="icon" href="../assets/images/logo/logo_cropped.ico">
+      <style media="print">
+        .flexown-detail-page {
+          background: #fff !important;
+          color: #000;
+        }
+
+        .flexown-detail-page > header,
+        .flexown-detail-page .d-print-none {
+          display: none !important;
+        }
+
+        .flexown-detail-page > main {
+          width: 100%;
+          max-width: none;
+          padding: 0 !important;
+          font-size: 10.5pt;
+          line-height: 1.35;
+        }
+
+        .flexown-detail-page > main > img {
+          display: block !important;
+          width: 85px;
+          margin-bottom: 0.75rem !important;
+        }
+
+        .flexown-record-layout {
+          display: block;
+          margin: 0 !important;
+        }
+
+        .flexown-record {
+          width: 100%;
+          margin: 0;
+          padding: 0;
+        }
+
+        .flexown-record .card {
+          border: 0;
+          box-shadow: none !important;
+        }
+
+        .flexown-record .card-body {
+          padding: 0;
+        }
+
+        .flexown-record h2 {
+          color: inherit !important;
+          font-size: 14pt;
+        }
+
+        .flexown-record .badge {
+          background: transparent !important;
+          color: inherit !important;
+          border: 1px solid currentColor;
+        }
+
+        .flexown-record-group {
+          break-inside: avoid;
+          margin-top: 0.625rem !important;
+          padding-top: 0.625rem !important;
+        }
+
+        .flexown-record-group h3 {
+          margin-bottom: 0.5rem !important;
+          print-color-adjust: exact;
+        }
+
+        .flexown-record-group dl {
+          display: grid;
+          grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+          gap: 0.25rem 1.5rem;
+          margin: 0;
+        }
+
+        .flexown-record-group dt,
+        .flexown-record-group dd {
+          width: auto;
+          margin: 0;
+          padding: 0;
+        }
+
+        .flexown-record a {
+          color: inherit;
+          text-decoration: none;
+        }
+      </style>
     </head>
     <?php
 }
@@ -30,6 +116,7 @@ function admin_render_header(string $currentPage): void
         'messages.php' => ['Contact Inquiries', 'Inquiries', 'envelope'],
         'realtors.php' => ['Realtor Applications', 'Realtors', 'briefcase'],
         'flexown-eligibility.php' => ['Flexown Eligibility', 'Flexown', 'clipboard-check'],
+        'joint-ventures.php' => ['Joint Ventures', 'Ventures', 'people'],
     ];
     ?>
     <header class="body-bg border-bottom">

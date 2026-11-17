@@ -11,6 +11,19 @@ const FLEXOWN_STATUSES = [
     'declined' => 'Declined',
 ];
 
+const FLEXOWN_PROJECTS = [
+    'XPLUG by Halibiz' => 'XPLUG by Halibiz',
+    'Westminster Residence' => 'Westminster Residence',
+    'Halibiz Mall' => 'Halibiz Mall',
+    '25 Arusha Residences' => '25 Arusha Residences',
+    '17R Apartment By Halibiz' => '17R Apartment By Halibiz',
+    'XHUB By Halibiz' => 'XHUB By Halibiz',
+    // Previously displayed choices still resolve for older submissions and open forms.
+    'XSPACE By Halibiz' => 'Westminster Residence',
+    'XBOX by Halibiz' => 'XBOX by Halibiz',
+    'Halibiz XCLUSIVE VILLAS' => 'Halibiz XCLUSIVE VILLAS',
+];
+
 const FLEXOWN_FIELDS = [
     'full_name' => ['label' => 'Full name', 'limit' => 120, 'required' => true],
     'phone' => ['label' => 'Phone number', 'limit' => 30, 'required' => true],
@@ -23,30 +36,25 @@ const FLEXOWN_FIELDS = [
         'office' => 'Office', 'shop' => 'Shop', 'apartment' => 'Apartment',
         'other_commercial' => 'Other commercial space',
     ]],
-    'preferred_property' => ['label' => 'Preferred Project', 'limit' => 190],
+    'preferred_property' => ['label' => 'Preferred Project', 'options' => FLEXOWN_PROJECTS],
     'intended_use' => ['label' => 'Intended use', 'options' => [
         'owner_occupation' => 'Owner occupation', 'business' => 'Business use',
-        'residential' => 'Residential use', 'short_stay' => 'Short stay',
+        'residential' => 'Residential use', 'short_stay' => 'Sublet or short stay (Airbnb)',
     ]],
     'preferred_handover_date' => ['label' => 'Preferred handover date', 'limit' => 10],
-    'preferred_term_months' => ['label' => 'Preferred term', 'options' => ['12' => '12 months', '24' => '24 months']],
+    'preferred_term_months' => ['label' => 'Preferred term', 'options' => [
+        '6' => '6 months', '12' => '12 months', '24' => '24 months',
+    ]],
     'preferred_payment_frequency' => ['label' => 'Preferred instalment frequency', 'options' => [
         'monthly' => 'Monthly', 'quarterly' => 'Quarterly',
     ]],
     'deposit_readiness' => ['label' => 'Deposit readiness', 'options' => [
-        'ready' => 'Ready to pay the minimum 40%', 'planning' => 'Still planning the deposit',
+        '15-percent' => 'Ready to pay the minimum 15%',
+        '30-percent' => 'Ready to pay the minimum 30%',
+        '40-percent' => 'Ready to pay the minimum 40%',
+        'planning' => 'Still planning the deposit',
+        'ready' => 'Ready to pay the minimum 40%',
     ]],
-];
-
-const FLEXOWN_PROJECTS = [
-    'XBOX by Halibiz',
-    'XPLUG by Halibiz',
-    'XSPACE By Halibiz',
-    'Halibiz Mall',
-    '25 Arusha Residences',
-    '17R Apartment By Halibiz',
-    'XHUB By Halibiz',
-    'Halibiz XCLUSIVE VILLAS',
 ];
 
 function flexown_storage_ready(): bool
@@ -111,8 +119,8 @@ function flexown_validate_fields(array $input): array
         }
     }
 
-    if (isset($fields['preferred_property']) && !in_array($fields['preferred_property'], FLEXOWN_PROJECTS, true)) {
-        $errors['preferred_property'] = 'Choose a project from the list.';
+    if (isset($fields['preferred_property'])) {
+        $fields['preferred_property'] = FLEXOWN_PROJECTS[$fields['preferred_property']];
     }
     if (($input['acknowledgement'] ?? '') !== '1') {
         $errors['acknowledgement'] = 'Confirm the acknowledgement to submit your form.';

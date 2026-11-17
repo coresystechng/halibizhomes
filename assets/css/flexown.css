@@ -47,7 +47,8 @@
 
   #main-content,
   #eligibility-flow,
-  #eligibility-form {
+  #eligibility-form,
+  #joint-venture {
     scroll-margin-top: 4rem;
   }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/db-connect.php';
+require_once __DIR__ . '/joint-venture-data.php';
 
 const ADMIN_SUBMISSION_TYPES = [
     'contact' => [
@@ -53,6 +53,13 @@ function admin_submission_url(string $file, array $query = []): string
     return $file . ($query ? '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986) : '');
 }
 
+function admin_contact_listing_filter(): string
+{
+    return joint_venture_storage_ready()
+        ? 'NOT EXISTS (SELECT 1 FROM joint_ventures WHERE legacy_contact_id = contact_inquiries.id)'
+        : '';
+}
+
 function admin_load_submissions(string $type, array $query): array
 {
     $resource = ADMIN_SUBMISSION_TYPES[$type];
@@ -60,7 +67,14 @@ function admin_load_submissions(string $type, array $query): array
     $table = $resource['table'];
     $summary = $resource['summary_sql'];
     $search = $query['q'];
-    $where = $search === '' ? '' : " WHERE name LIKE ? ESCAPE '!' OR email LIKE ? ESCAPE '!'";
+    $filters = [];
+    if ($search !== '') {
+        $filters[] = "(name LIKE ? ESCAPE '!' OR email LIKE ? ESCAPE '!')";
+    }
+    if ($type === 'contact' && ($jointVentureFilter = admin_contact_listing_filter()) !== '') {
+        $filters[] = $jointVentureFilter;
+    }
+    $where = $filters === [] ? '' : ' WHERE ' . implode(' AND ', $filters);
     $match = '%' . strtr($search, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
 
     $count = admin_db_prepare('SELECT COUNT(*) FROM ' . $table . $where);
