@@ -444,7 +444,7 @@
     width: 100%;
     background:
       linear-gradient(transparent, rgba(255, 255, 255, 0.1), var(--body-bg)),
-      var(--hero-image, url("../images/hero/construction_site.jpg"))
+      var(--hero-image, url("../images/hero/construction_site.jpg.webp"))
       var(--hero-image-position, center center) / cover no-repeat;
     color: var(--text-color);
     display: flex;

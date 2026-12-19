@@ -4,7 +4,7 @@
     width: 100%;
     background:
       linear-gradient(transparent, rgba(255, 255, 255, 0.1), var(--body-bg)),
-      var(--hero-image, url("../images/hero/hand.jpg"))
+      var(--hero-image, url("../images/hero/hand.jpg.webp"))
       var(--hero-image-position, center center) / cover no-repeat;
     color: var(--text-color);
     display: flex;
@@ -55,7 +55,7 @@
 
 @media (max-width: 767.98px) {
   .hero-section.flexown-hero {
-    --hero-image: url("../images/hero/handling-keys.jpg");
+    --hero-image: url("../images/hero/handling-keys.jpg.webp");
     --hero-image-position: 60% top;
     height: auto;
     min-height: 80vh;
